@@ -10,10 +10,10 @@ public class Carport {
 	private final int maxPostDistanceDepth = 310;
 
 	// === Material Specifications ===
-	private double postSideLength = 7.5; // Posts are 75x75 mm
+	private double postSideLength = 9.7; // Posts are 97x97 mm
 	private double[] sternDimensions = {2.5, 20}; // Smallest number first. Stern boards are 25x200 mm.
-	private double[] rafterDimensions = {2.5, 20}; // Smallest number first. Rafter boards are 25x200 mm.
-	private double[] purlinDimensions = {2.5, 20}; // Smallest number first. Purlin boards are 25x200 mm.
+	private double[] rafterDimensions = {4.5, 19.5}; // Smallest number first. Rafter boards are 25x200 mm.
+	private double[] purlinDimensions = {4.5, 19.5}; // Smallest number first. Purlin boards are 25x200 mm.
 
 	private int postQuantity;
 	private int postLength;
