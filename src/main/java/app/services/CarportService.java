@@ -45,10 +45,8 @@ public class CarportService {
 	}
 
 	public int calcPostLength(Carport carport) {
-		// rafter's width is currently always 200mm.
-		// If this changes, find rafter material's height and width and use the longer measurement
-		int rafterWidth = 20;
-		return carport.getHeight() + 90 - rafterWidth;
+		double[] rafterDimensions = carport.getRafterDimensions();
+		return (int) Math.ceil(carport.getHeight() + 90 - rafterDimensions[1]); // Rounding up
 	}
 
 	public int calcPurlinLength(Carport carport) {

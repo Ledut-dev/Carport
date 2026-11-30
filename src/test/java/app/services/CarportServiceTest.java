@@ -109,7 +109,7 @@ class CarportServiceTest {
 	public void calcPostLengthHeight210() {
 		carport.setHeight(210);
 
-		int expectedLength = 280;
+		int expectedLength = 281;
 		assertEquals(expectedLength, carportService.calcPostLength(carport));
 	}
 
@@ -117,7 +117,7 @@ class CarportServiceTest {
 	public void calcPostLengthHeight0() {
 		carport.setHeight(0);
 
-		int expectedLength = 70;
+		int expectedLength = 71;
 		assertEquals(expectedLength, carportService.calcPostLength(carport));
 	}
 
@@ -125,7 +125,7 @@ class CarportServiceTest {
 	public void calcPostLengthHeight1() {
 		carport.setHeight(1);
 
-		int expectedLength = 71;
+		int expectedLength = 72;
 		assertEquals(expectedLength, carportService.calcPostLength(carport));
 	}
 
