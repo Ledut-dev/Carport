@@ -1,6 +1,8 @@
 package app.persistence;
 
 import app.entities.Order;
+import app.entities.OrderWithDimensionsDTO;
+import app.entities.Status;
 import app.exceptions.DatabaseException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,13 +21,13 @@ public class OrderMapper {
         this.connectionPool = connectionpool;
     }
 
-    public Order getOrderById(int id) throws DatabaseException{
+    public OrderWithDimensionsDTO getOrderById(int id) throws DatabaseException{
 
-        Order order = null;
+        OrderWithDimensionsDTO orderWithDimensions = null;
         String query = """
-                
-                
-                
+                SELECT o.depth, o.width, o.height, o.status, o.order_date, o.sale_price, o.suggested_price
+                FROM orders o
+                WHERE o.id = ?
                 """;
 
         try (Connection connection = connectionPool.getConnection();
@@ -35,19 +37,28 @@ public class OrderMapper {
             try (ResultSet rs = stm.executeQuery()){
                 while (rs.next()){
                     LocalDate date = rs.getDate("order_date").toLocalDate();
-                    Status status = rs.getString("status");
+                    Status status = Status.valueOf(rs.getString("status"));
                     double salePrice = rs.getDouble("sale_price");
                     double suggestedPrice = rs.getDouble("suggested_price");
+                    int depth = rs.getInt("depth");
+                    int width = rs.getInt("width");
+                    int height = rs.getInt("height");
 
-                    order = new Order(id, status, salePrice, suggestedPrice);
+                    Order order = new Order(id, date, status, salePrice, suggestedPrice);
+
+                    //Couple of options on how to handle our carport width, height, and depth being in our orders table.
+                    //1. we create our "base" carport as we're creating our order, directly in the OrderMapper
+                    //2. We can have getOrderById() return the ResultSet/row itself, then construct both carport and order in our orderService.
+                    //3. Current implementation - We have an OrderAndCarportDimensionsDTO, that returns our order as well as the needed width, height, and depth.
+                    orderWithDimensions = new OrderWithDimensionsDTO(order, depth, width, height);
                 }
             }
         }
         catch (SQLException e){
             logger.error(e.getMessage());
-            throw new DatabaseException("Fejl under hent af ordre");
+            throw new DatabaseException("Fejl under hentning af ordre");
         }
 
-        return order;
+        return orderWithDimensions;
     }
 }

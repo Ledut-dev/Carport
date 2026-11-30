@@ -11,11 +11,13 @@ public class Order {
     private double suggestedPrice;
     private Customer customer;
 
-    public Order(){
-
+    public Order(int id, LocalDate date, Status status, double salePrice, double suggestedPrice) {
+        this.id = id;
+        this.date = date;
+        this.status = status;
+        this.salePrice = salePrice;
+        this.suggestedPrice = suggestedPrice;
     }
-
-
 
     public void setCustomer(Customer customer){
         this.customer = customer;
@@ -24,4 +26,5 @@ public class Order {
     public void setCarport(Carport carport){
         this.carport = carport;
     }
+
 }

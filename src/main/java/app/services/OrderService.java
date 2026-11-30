@@ -1,11 +1,14 @@
 package app.services;
 
+import app.entities.Carport;
+import app.entities.Customer;
 import app.entities.Order;
+import app.entities.OrderWithDimensionsDTO;
 import app.exceptions.DatabaseException;
+import app.persistence.CarportMapper;
 import app.persistence.ConnectionPool;
+import app.persistence.CustomerMapper;
 import app.persistence.OrderMapper;
-
-import javax.xml.crypto.Data;
 
 public class OrderService {
     private ConnectionPool connectionPool;
@@ -30,13 +33,13 @@ public class OrderService {
         order.setCustomer(customer);
 
         //At the moment, our method creates a Carport via our carportService, then asks our carportService to run all the different calcs for that carport.
-        //After calcs have been run, the carport is then set on our order.
-        //Could set carport immediately, if that makes a difference.
         //createCarport is not implemented yet.
         Carport carport = carportService.createCarport(depth, width, height);
 
-        //calcAllCarportCalcs is not implemented yet. Need to also make sure how the calcs are set in either carport or partline.
+        //calcAllCarportCalcs (name pending™) is not implemented yet. Need to also make sure how the calcs are set in either carport or partline.
         carportService.calcAllCarportCalcs(carport);
+        //After calcs have been run, the carport is then set on our order.
+        //Could set carport immediately, if that makes a difference.
         order.setCarport(carport);
 
         saveOrder(order);
@@ -52,14 +55,19 @@ public class OrderService {
     //Then calls our customerMapper to fetch the customer associated with said order id, and sets the returned customer as our customer in the order.
     //Then calls our carportMapper to fetch the order_lines/partLines associated with said order id, creating
     public Order getOrderById(int id) throws DatabaseException {
-        Order order = orderMapper.getOrderById(id);
+        OrderWithDimensionsDTO orderWithDimensions = orderMapper.getOrderById(id);
+        Order order = orderWithDimensions.getOrder();
 
         CustomerMapper customerMapper = new CustomerMapper(connectionPool);
-        Customer customer = customerMapper.getCutomerByOrderId(id);
+        //This could be changed to calling customerService, which then calls the customerMappers getCustomerByOrderId()
+        //getCustomerByOrderId() is not yet implemented, seems fitting to do for US-7
+        Customer customer = customerMapper.getCustomerByOrderId();
         order.setCustomer(customer);
 
         CarportMapper carportMapper = new CarportMapper(connectionPool);
-        Carport carport = carportMapper.getCarportByOrderId(id);
+        //This could be changed to calling carportService, which then calls the carportMappers getCarportByOrderId()
+        Carport carport = new Carport(orderWithDimensions.getDepth(), orderWithDimensions.getWidth(), orderWithDimensions.getHeight());
+        carport.setPartsList(carportMapper.getPartLinesByOrderId(id));
         order.setCarport(carport);
 
         return order;

@@ -7,7 +7,7 @@ public class Carport {
     private int depth;
     private int width;
     private int height;
-    List<PartLine> partsList;
+    private List<PartLine> partsList;
 
     public Carport(int depth, int width, int height) {
         this.depth = depth;
@@ -18,5 +18,10 @@ public class Carport {
 
     public List<PartLine> getPartsList() {
         return partsList;
+    }
+
+    //Setter for when we grab the full saved PartsList from our DB
+    public void setPartsList(List<PartLine> partsList){
+        this.partsList = partsList;
     }
 }
