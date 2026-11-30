@@ -4,19 +4,34 @@
     <meta charset="UTF-8">
     <title>Title</title>
     <link rel="stylesheet" href="/css/inquiries-style.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/color.css">
 </head>
 <body>
 
 <div class="orders">
-    <div class="inquery" th:each="order : ${session.inquiriesList}" >
-        <p th:text="${order.date}">oprettet dato</p>
+    <div  class="inquery">
+        <p>oprettet dato</p>
+        <p>order id</p>
+        <p>areal</p>
+        <p>kunde e-mail</p>
+        <p>estimeret pris</p>
+    </div>
+
+<div class="orders">
+    <div th:if="${!inquiriesList.isEmpty()} "class="inquery" th:each="order : ${inquiriesList}" th:data-id="${order.id}">
+        <p th:text="${#temporals.format(order.date, 'dd:MM:yyyy')}">oprettet dato</p>
+        <p th:text="${order.id}">order id</p>
         <p th:text="${order.area}+ kvm">areal</p>
         <p th:text="${order.customer.email}">kunde e-mail</p>
         <p th:text="${order.suggestedPrice}">estimeret pris</p>
     </div>
 
-
+    <div th:if="${inquiriesList.isEmpty()}">
+        <p>Alle ordre er behandlet</p>
+    </div>
 </div>
+
 
 </body>
 </html>

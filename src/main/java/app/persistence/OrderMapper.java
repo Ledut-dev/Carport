@@ -26,7 +26,7 @@ public class OrderMapper {
 
 
 
-    List<Order> getOrderSummariesByStatus (Orderstatus status){
+    public List<Order> getOrderSummariesByStatus (Orderstatus status){
         List <Order> allOrdersByStatus = new ArrayList<>();
 //OBS SQL not tested
         String query= """                                                           
@@ -60,7 +60,7 @@ public class OrderMapper {
             }
         } catch (SQLException e) {
             logger.error(e.getMessage());
-            //throw new DatabaseException("Fejl ved søgning efter forespørgsler");
+            //throw new DatabaseException("Fejl ved søgning efter ordre");
         }
 
         return allOrdersByStatus;

@@ -2,38 +2,47 @@ package app.controllers;
 
 import app.entities.Customer;
 import app.entities.Order;
+import app.entities.Orderstatus;
 import app.persistence.ConnectionPool;
 import app.services.AdminService;
+import app.services.OrderService;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
 import org.jetbrains.annotations.NotNull;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 public class AdminController {
 
     private ConnectionPool connectionPool;
     private AdminService adminService;
+    private OrderService orderService;
 
 
     public AdminController(ConnectionPool connectionPool) {
         this.connectionPool = connectionPool;
         adminService = new AdminService(connectionPool);
+        orderService = new OrderService(connectionPool);
     }
 
 
     public void setRoutes(JavalinConfig config) {
-        config.routes.get("/", ctx -> renderFrontpage(ctx));
+        config.routes.get("/", ctx -> renderAllInqueries(ctx));
 
         config.routes.get("allInquiries", ctx -> renderInquiries(ctx) );
     }
 
-    private void renderFrontpage(Context ctx) {
-        ctx.render("/frontpage");
+    private void renderAllInqueries(Context ctx) {
+        ctx.render("/seeAllInqueries");
     }
 
     private void renderInquiries(Context ctx) {
+
+        ArrayList<Order> inquiriesList = new ArrayList<>();
+
+        List<Order> list = orderService.allInquiriesSummaries(); //how it should be picked up from orderservice
 
         //DUMMY DATA ---------------
        Customer customer1 = new Customer("olga@mail.dk");
@@ -48,8 +57,6 @@ public class AdminController {
         Customer customer4 = new Customer("ledut@mail.dk");
         Order order4 = new Order(7, LocalDate.of(2026, 11, 27), 200.00, 10, customer4);
 
-        ArrayList<Order> inquiriesList = new ArrayList<>();
-
         inquiriesList.add(order1);
         inquiriesList.add(order2);
         inquiriesList.add(order3);
@@ -57,7 +64,7 @@ public class AdminController {
 
         //DUMMY DATA ---------------
 
-        ctx.sessionAttribute("inquiriesList", inquiriesList);
+        ctx.attribute("inquiriesList", inquiriesList);
 
         ctx.render("inquiries");
     }

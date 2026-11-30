@@ -4,15 +4,15 @@ import java.time.LocalDate;
 
 public class Order {
 
-    private int orderId;
+    private int id;
     private LocalDate date;
     private double suggestedPrice;
     private int area;
     private Customer customer;
 
 
-    public Order(int orderId, LocalDate date, double suggestedPrice, int area, Customer customer) {//used for simple overview. sort by Orderstatus
-    this.orderId=orderId;
+    public Order(int id, LocalDate date, double suggestedPrice, int area, Customer customer) {//used for simple overview. sort by Orderstatus
+    this.id=id;
     this.date=date;
     this.suggestedPrice=suggestedPrice;
     this.area=area;
@@ -20,12 +20,12 @@ public class Order {
     }
 
 
-    public int getOrderId() {
-        return orderId;
+    public int getId() {
+        return id;
     }
 
-    public void setOrderId(int orderId) {
-        this.orderId = orderId;
+    public void setId(int id) {
+        this.id = id;
     }
 
     public LocalDate getDate() {
