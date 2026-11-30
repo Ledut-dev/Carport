@@ -16,6 +16,7 @@ class CarportServiceTest {
 		carport = new Carport();
 	}
 
+	// === calcPostsWidth() ===
 	@Test
 	public void calcPostsWidth300() {
 		carport.setWidth(300);
@@ -48,6 +49,8 @@ class CarportServiceTest {
 		assertEquals(expectedPosts, carportService.calcPostsWidth(carport));
 	}
 
+
+	// === calcPostsDepth() ===
 	@Test
 	public void calcPostsDepth300() {
 		carport.setDepth(300);
@@ -73,6 +76,7 @@ class CarportServiceTest {
 	}
 
 
+	// === calcPostQuantity() ===
 	@Test
 	public void calcPostQuantityWidth300Depth400() {
 		carport.setWidth(300);
@@ -100,6 +104,7 @@ class CarportServiceTest {
 		assertEquals(expectedPosts, carportService.calcPostQuantity(carport));
 	}
 
+	// === calcPostLength() ===
 	@Test
 	public void calcPostLengthHeight210() {
 		carport.setHeight(210);
