@@ -30,11 +30,14 @@ public class CarportService {
 	}
 
 	public int calcPostsWidth(Carport carport) {
-		return calcPostsInLine(carport.getWidth(), carport.getMaxPostDistanceWidth());
+		int widthMinusOverhang = carport.getWidth() - carport.getOverhangSides(); // Overhang 35cm either side
+		return calcPostsInLine(widthMinusOverhang, carport.getMaxPostDistanceWidth());
 	}
 
 	public int calcPostsDepth(Carport carport) {
-		return calcPostsInLine(carport.getDepth(), carport.getMaxPostDistanceDepth());
+		int depthMinusOverhang = carport.getDepth() -
+				(carport.getOverhangFront() + carport.getOverhangBack()); // Overhang 1m in front and 0.3m in back
+		return calcPostsInLine(depthMinusOverhang, carport.getMaxPostDistanceDepth());
 	}
 
 	public int calcPostQuantity(Carport carport) {

@@ -15,6 +15,9 @@ public class Carport {
 	// Illustration in future
 	private final int maxPostDistanceWidth = 500;
 	private final int maxPostDistanceDepth = 310;
+	private final int overhangFront = 100;
+	private final int overhangBack = 30;
+	private final int overhangSides = 70;
 
 	// === Material Specifications ===
 	private double postSideLength = 9.7; // Posts are 97x97 mm
@@ -88,6 +91,18 @@ public class Carport {
 
 	public int getMaxPostDistanceDepth() {
 		return maxPostDistanceDepth;
+	}
+
+	public int getOverhangFront() {
+		return overhangFront;
+	}
+
+	public int getOverhangBack() {
+		return overhangBack;
+	}
+
+	public int getOverhangSides() {
+		return overhangSides;
 	}
 
 	public int getPostQuantity() {

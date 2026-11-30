@@ -26,8 +26,8 @@ class CarportServiceTest {
 	}
 
 	@Test
-	public void calcPostsWidth500() {
-		carport.setWidth(500);
+	public void calcPostsWidth550() {
+		carport.setWidth(550);
 
 		int expectedPosts = 2;
 		assertEquals(expectedPosts, carportService.calcPostsWidth(carport));
@@ -82,7 +82,7 @@ class CarportServiceTest {
 		carport.setWidth(300);
 		carport.setDepth(400);
 
-		int expectedPosts = 6;
+		int expectedPosts = 4;
 		assertEquals(expectedPosts, carportService.calcPostQuantity(carport));
 	}
 
