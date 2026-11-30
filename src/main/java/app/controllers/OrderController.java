@@ -21,6 +21,7 @@ public class OrderController {
         config.routes.get("/order-success", ctx -> renderOrderSuccess(ctx));
 
         config.routes.post("/create-order", ctx -> createOrder(ctx));
+        config.routes.post("/order/{id}/status", ctx -> updateOrderStatus(ctx));
     }
 
     //Grabs user inputs in the form, then calls createOrder with the specified data.
@@ -52,5 +53,12 @@ public class OrderController {
 
     private void renderOrderSuccess(Context ctx) {
         ctx.render("/order-success");
+    }
+
+    private void updateOrderStatus(Context ctx) {
+        int id = Integer.parseInt(ctx.pathParam("id"));
+        String status = ctx.formParam("status");
+        orderService.updateOrderStatus(id, status);
+        ctx.redirect();
     }
 }
