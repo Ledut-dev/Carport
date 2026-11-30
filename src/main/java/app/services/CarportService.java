@@ -27,7 +27,6 @@ public class CarportService {
         Material rafterMaterial = getOptimalMaterial(calcRafterLength(carport), 201);
         Material purlinMaterial = getOptimalMaterial(calcPurlinLength(carport), 201);
 
-        // remove .getPartLines()
         carport.getPartsList().add(new PartLine(postMaterial, calcPostLength(carport), calcPostQuantity(carport)));
         carport.getPartsList().add(new PartLine(depthSternMaterial, calcDepthSternLength(carport), 2));
         carport.getPartsList().add(new PartLine(widthSternMaterial, calcWidthSternLength(carport), 2));
@@ -37,15 +36,16 @@ public class CarportService {
 
     private Material getOptimalMaterial(int fittedLength, int typeVariantID) throws DatabaseException {
         List<Material> materials = carportMapper.getMaterialsByTypeVariantID(typeVariantID);
-        int quantity = 1; // Trying to find a single piece of materials first
+
+        int quantity = 0; // Quantity is repeatedly increased in order to try with more materials if none are long enough, so it needs to start at 0
 
         // Get materials that are long enough
         List<Material> longEnoughMaterials = new ArrayList<>();
 
-        while (longEnoughMaterials.isEmpty()) {                 // If no materials were long enough, try again with the fitted length being divided
-            fittedLength = (fittedLength*quantity)/quantity+1;  // Divide original fitted length with one more quantity
+        while (longEnoughMaterials.isEmpty()) {                 // If no materials were long enough, try again with higher quantity
             quantity++;
-            longEnoughMaterials = getLongEnoughMaterials(materials, fittedLength);
+            int newFittedLength = (fittedLength)/quantity;  // Divide original fitted length with new quantity
+            longEnoughMaterials = getLongEnoughMaterials(materials, newFittedLength); // Try again with new fitted length
         }
 
         // Get shortest of remaining materials

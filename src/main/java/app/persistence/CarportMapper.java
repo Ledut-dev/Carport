@@ -43,7 +43,7 @@ public class CarportMapper {
                 while (rs.next()) {
                     int id = rs.getInt("m.id");
                     String type = rs.getString("t.description");
-                    String variant = rs.getInt("v.width") + "x" + rs.getInt("v.height");
+                    String variant = rs.getInt("v.width") + "x" + rs.getInt("v.height"); // May need to be saved as two integers later. Would also require new constructor.
                     int length = rs.getInt("m.length");
                     double cost = rs.getDouble("m.cost");
 

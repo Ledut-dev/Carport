@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Send tilbud</title>
+</head>
+<body>
+<h4 th:text>|Ordre ${order.id}|</h4>
+
+<div id="email" th:text>E-mail: ${order.customer.email}</div>
+<div id="adress" th:text>Adresse: Eksempelvej 100, 2800 Lyngby</div>
+<br>
+
+<div id="depth" th:text>Dybde: 4,8 m</div>
+<div id="width" th:text>Bredde: 3,6 m</div>
+<div id="height" th:text>Højde: 2,4 m</div>
+<br>
+
+<div id="sale-price" th:text>Salgspris: 100 000 kr.</div>
+<div id="contribution-ratio" th:text>Dækningsgrad: 35%</div>
+<br>
+
+<button>Send tilbud</button>
+</body>
+</html>

@@ -5,7 +5,7 @@ public class PartLine {
     private int fittedLength;
     private int quantity;
     private double totalCost;
-    String description;
+    private String description;
 
     public PartLine(Material material, int fittedLength, int quantity) { // Ignoring cost and description for now
         this.material = material;
