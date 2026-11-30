@@ -65,7 +65,7 @@ public class OrderService {
         order.setCustomer(customer);
 
         CarportMapper carportMapper = new CarportMapper(connectionPool);
-        //This could be changed to calling carportService, which then calls the carportMappers getCarportByOrderId()
+        //This could be changed to calling carportService, which then calls the carportMappers getPartLinesByOrderId()
         Carport carport = new Carport(orderWithDimensions.getDepth(), orderWithDimensions.getWidth(), orderWithDimensions.getHeight());
         carport.setPartsList(carportMapper.getPartLinesByOrderId(id));
         order.setCarport(carport);
