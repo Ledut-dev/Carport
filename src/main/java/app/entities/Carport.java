@@ -15,6 +15,7 @@ public class Carport {
 	// Illustration in future
 	private final int maxPostDistanceWidth = 500;
 	private final int maxPostDistanceDepth = 310;
+	private final int maxRafterDistance = 60;
 	private final int overhangFront = 100;
 	private final int overhangBack = 30;
 	private final int overhangSides = 70;
@@ -22,19 +23,19 @@ public class Carport {
 	// === Material Specifications ===
 	private double postSideLength = 9.7; // Posts are 97x97 mm
 	private double[] sternDimensions = {2.5, 20}; // Smallest number first. Stern boards are 25x200 mm.
-	private double[] rafterDimensions = {4.5, 19.5}; // Smallest number first. Rafter boards are 25x200 mm.
-	private double[] purlinDimensions = {4.5, 19.5}; // Smallest number first. Purlin boards are 25x200 mm.
+	private double[] rafterDimensions = {4.5, 19.5}; // Smallest number first. Rafter boards are 45x195 mm.
+	private double[] purlinDimensions = {4.5, 19.5}; // Smallest number first. Purlin boards are 45x195 mm.
 
 	private int postQuantity;
 	private int postLength;
-	private int depthSternQuantity = 2; // Maybe 2 per side? Maybe that's in the parts list
-	private int depthSternLength;
-	private int widthSternQuantity = 2;
-	private int widthSternLength;
+	private int sideSternQuantity = 2; // Maybe 2 per side? Maybe that's in the parts list
+	private int sideSternLength; // Depth - 1 * sternDimensions[0]
+	private int frontSternLength; // Same as width
+	private int backSternLength; // Width - 2 * sternDimensions[0]
 	private int rafterQuantity;
-	private int rafterLength;
+	private int rafterLength; // Width - 2 * sternDimensions[0]
 	private int purlinQuantity = 2;	// I think it'll always be 2
-	private int purlinLength;
+	private int purlinLength; // Depth - 2 * sternDimensions[0]
 
 	// === Constructors ===
 	public Carport(int width, int depth, int height) {
@@ -91,6 +92,10 @@ public class Carport {
 
 	public int getMaxPostDistanceDepth() {
 		return maxPostDistanceDepth;
+	}
+
+	public int getMaxRafterDistance() {
+		return maxRafterDistance;
 	}
 
 	public int getOverhangFront() {
@@ -153,36 +158,36 @@ public class Carport {
 		this.postLength = postLength;
 	}
 
-	public int getDepthSternQuantity() {
-		return depthSternQuantity;
+	public int getSideSternQuantity() {
+		return sideSternQuantity;
 	}
 
-	public void setDepthSternQuantity(int depthSternQuantity) {
-		this.depthSternQuantity = depthSternQuantity;
+	public void setSideSternQuantity(int sideSternQuantity) {
+		this.sideSternQuantity = sideSternQuantity;
 	}
 
-	public int getDepthSternLength() {
-		return depthSternLength;
+	public int getSideSternLength() {
+		return sideSternLength;
 	}
 
-	public void setDepthSternLength(int depthSternLength) {
-		this.depthSternLength = depthSternLength;
+	public void setSideSternLength(int sideSternLength) {
+		this.sideSternLength = sideSternLength;
 	}
 
-	public int getWidthSternQuantity() {
-		return widthSternQuantity;
+	public int getFrontSternLength() {
+		return frontSternLength;
 	}
 
-	public void setWidthSternQuantity(int widthSternQuantity) {
-		this.widthSternQuantity = widthSternQuantity;
+	public void setFrontSternLength(int frontSternLength) {
+		this.frontSternLength = frontSternLength;
 	}
 
-	public int getWidthSternLength() {
-		return widthSternLength;
+	public int getBackSternLength() {
+		return backSternLength;
 	}
 
-	public void setWidthSternLength(int widthSternLength) {
-		this.widthSternLength = widthSternLength;
+	public void setBackSternLength(int backSternLength) {
+		this.backSternLength = backSternLength;
 	}
 
 	public int getRafterQuantity() {

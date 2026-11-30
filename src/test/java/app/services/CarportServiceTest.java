@@ -136,7 +136,7 @@ class CarportServiceTest {
 		carport.setDepth(200);
 		carport.setSternDimensions(new double[]{2.5, 20});
 
-		double expectedLength = 195;
+		int expectedLength = 195;
 		assertEquals(expectedLength, carportService.calcPurlinLength(carport));
 	}
 
@@ -145,7 +145,7 @@ class CarportServiceTest {
 		carport.setDepth(0);
 		carport.setSternDimensions(new double[]{2.5, 20});
 
-		double expectedLength = -5;
+		int expectedLength = -5;
 		assertEquals(expectedLength, carportService.calcPurlinLength(carport));
 	}
 
@@ -154,9 +154,68 @@ class CarportServiceTest {
 		carport.setDepth(1);
 		carport.setSternDimensions(new double[]{2.5, 20});
 
-		double expectedLength = -4;
+		int expectedLength = -4;
 		assertEquals(expectedLength, carportService.calcPurlinLength(carport));
 	}
+
+	// === calcRafterLength() ===
+
+	@Test
+	public void calcRafterLengthWidth600() {
+		carport.setWidth(600);
+		carport.setSternDimensions(new double[]{2.5, 20});
+
+		int expectedLength = 595;
+		assertEquals(expectedLength, carportService.calcRafterLength(carport));
+	}
+
+	@Test
+	public void calcRafterLengthWidth0() {
+		carport.setWidth(0);
+		carport.setSternDimensions(new double[]{2.5, 20});
+
+		int expectedLength = -5;
+		assertEquals(expectedLength, carportService.calcRafterLength(carport));
+	}
+
+	@Test
+	public void calcRafterLengthWidth1() {
+		carport.setWidth(1);
+		carport.setSternDimensions(new double[]{2.5, 20});
+
+		int expectedLength = -4;
+		assertEquals(expectedLength, carportService.calcRafterLength(carport));
+	}
+
+	// === calcSideSternLength() ===
+	@Test
+	public void calcSideSternLengthDepth0() {
+		carport.setDepth(0);
+		carport.setSternDimensions(new double[]{2.5, 20});
+
+		int expectedLength = -2;
+		assertEquals(expectedLength, carportService.calcSideSternLength(carport));
+	}
+
+	@Test
+	public void calcSideSternLengthDepth1() {
+		carport.setDepth(1);
+		carport.setSternDimensions(new double[]{2.5, 20});
+
+		int expectedLength = -1;
+		assertEquals(expectedLength, carportService.calcSideSternLength(carport));
+	}
+
+	@Test
+	public void calcSideSternLengthDepth720() {
+		carport.setDepth(720);
+		carport.setSternDimensions(new double[]{2.5, 20});
+
+		int expectedLength = 718;
+		assertEquals(expectedLength, carportService.calcSideSternLength(carport));
+	}
+
+
 
 	@AfterEach
 	public void tearDown() {

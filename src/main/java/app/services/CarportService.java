@@ -11,7 +11,7 @@ public class CarportService {
 	}
 
 	// === Methods ===
-	public Carport createCarport(){
+	public Carport createCarport() {
 		// Do all calculations and instantiate a carport
 		return null;
 	}
@@ -51,8 +51,28 @@ public class CarportService {
 		return carport.getHeight() + 90 - rafterWidth;
 	}
 
-	public double calcPurlinLength(Carport carport) {
-		double[] sternDimensions = carport.getSternDimensions();
-		return carport.getDepth() - (2 * sternDimensions[0]); // Do I round to nearest int?
+	public int calcPurlinLength(Carport carport) {
+		double[] sternDimensions = carport.getSternDimensions(); // Index 0 should be the thickness of the board
+		return carport.getDepth() - ((int) (2 * sternDimensions[0])); // Will this always be an integer?
+	}
+
+	public int calcRafterLength(Carport carport) {
+		double[] sternDimensions = carport.getSternDimensions(); // Index 0 should be the thickness of the board
+		return carport.getWidth() - ((int) (2 * sternDimensions[0])); // Will this always be an integer?
+	}
+
+	public int calcFrontSternLength(Carport carport) {
+		return carport.getWidth();
+	}
+
+	// It's just the same as the rafter length. Maybe rafter is calculated first, and then back stern just copies it?
+	public int calcBackSternLength(Carport carport) {
+		double[] sternDimensions = carport.getSternDimensions(); // Index 0 should be the thickness of the board
+		return carport.getWidth() - ((int) (2 * sternDimensions[0]));
+	}
+
+	public int calcSideSternLength(Carport carport) {
+		double[] sternDimensions = carport.getSternDimensions(); // Index 0 should be the thickness of the board
+		return (int) Math.ceil(carport.getDepth() - sternDimensions[0]); // Rounding up
 	}
 }
