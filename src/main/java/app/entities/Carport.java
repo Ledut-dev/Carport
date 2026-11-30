@@ -1,10 +1,17 @@
 package app.entities;
 
+import app.services.CarportService;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class Carport {
+
+	private CarportService carportService;
 	private int width;
 	private int depth;
 	private int height;
-	private PartsList partsList;
+	private List<PartLine> partsList;
 	// Illustration in future
 	private final int maxPostDistanceWidth = 500;
 	private final int maxPostDistanceDepth = 310;
@@ -31,14 +38,14 @@ public class Carport {
 		this.width = width;
 		this.depth = depth;
 		this.height = height;
-		
-		partsList = new PartsList();
+
+		partsList = new ArrayList<>();
 	}
 
 	public Carport() {
-		partsList = new PartsList();
+		partsList = new ArrayList<>();
 	}
-	
+
 	// === Methods ===
 	
 	// === Getters/Setters ===
@@ -67,11 +74,11 @@ public class Carport {
 		this.height = height;
 	}
 
-	public PartsList getPartsList() {
+	public List<PartLine> getPartsList() {
 		return partsList;
 	}
 
-	public void setPartsList(PartsList partsList) {
+	public void setPartsList(List<PartLine> partsList) {
 		this.partsList = partsList;
 	}
 

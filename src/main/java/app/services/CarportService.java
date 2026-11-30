@@ -11,6 +11,11 @@ public class CarportService {
 	}
 
 	// === Methods ===
+	public Carport createCarport(){
+		// Do all calculations and instantiate a carport
+		return null;
+	}
+
 	// There has to be a more elegant solution, but this works for now
 	private int calcPostsInLine(int distance, int maxPostDistance) {
 		int postsInLine = 2;
