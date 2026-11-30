@@ -1,0 +1,13 @@
+.inquery{
+    display: flex;
+    flex-direction: row;
+
+    outline: 1px solid blue; /*change color */
+
+    padding: 10px;
+
+    p{
+        outline: 1px solid darkblue;
+        margin: 0 20px 0 20px;
+    }
+}

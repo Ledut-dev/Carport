@@ -1,5 +1,6 @@
 package app;
 
+import app.controllers.AdminController;
 import app.persistence.ConnectionPool;
 import app.configuration.ThymeleafConfig;
 import io.javalin.Javalin;
@@ -20,6 +21,10 @@ public class Main {
         var app = Javalin.create(config -> {
             config.staticFiles.add("/public");
             config.fileRenderer(new JavalinThymeleaf(ThymeleafConfig.templateEngine()));
+
+            AdminController adminController = new AdminController(connectionPool);
+            adminController.setRoutes(config);
+
         }).start(7070);
 
     }

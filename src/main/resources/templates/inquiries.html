@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="/css/inquiries-style.css">
+</head>
+<body>
+
+<div class="orders">
+    <div class="inquery" th:each="order : ${session.inquiriesList}" >
+        <p th:text="${order.date}">oprettet dato</p>
+        <p th:text="${order.area}+ kvm">areal</p>
+        <p th:text="${order.customer.email}">kunde e-mail</p>
+        <p th:text="${order.suggestedPrice}">estimeret pris</p>
+    </div>
+
+
+</div>
+
+</body>
+</html>
