@@ -10,6 +10,6 @@ public class OrderService {
         this.connectionPool = connectionPool;
     }
 
-    public void createOrder(int height, int width, int depth, String name, String address, String zipCode, String email, String phonenumber) throws DatabaseException {
+    public void createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phonenumber) throws DatabaseException {
     }
 }

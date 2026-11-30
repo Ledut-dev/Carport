@@ -31,13 +31,14 @@ public class OrderController {
         int depth = Integer.parseInt(ctx.formParam("depth"));
         String name = ctx.formParam("name");
         String address = ctx.formParam("address");
-        String zipCode = ctx.formParam("zipCode");
+        String zip = ctx.formParam("zip");
         String email = ctx.formParam("email");
         String phonenumber = ctx.formParam("phonenumber");
 
         //Reloading the page with an error message attribute in our ctx if the DB operation fails, otherwise redirecting to order-success.html.
         try {
-            orderService.createOrder(height, width, depth, name, address, zipCode, email, phonenumber);
+            //createOrder is an empty method at the moment, and is just a call here. Need to actually create the createOrder() method.
+            orderService.createOrder(height, width, depth, name, address, zip, email, phonenumber);
             ctx.redirect("/order-success");
         } catch (DatabaseException e) {
             ctx.attribute("error", e.getMessage());
