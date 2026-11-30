@@ -20,8 +20,6 @@ public class OrderController {
         config.routes.get("/order-form", ctx -> renderOrderForm(ctx));
         config.routes.get("/order-success", ctx -> renderOrderSuccess(ctx));
 
-        config.routes.get("/send-offer-tab", ctx -> renderSendOfferTab(ctx));
-
         config.routes.post("/create-order", ctx -> createOrder(ctx));
     }
 
@@ -55,7 +53,4 @@ public class OrderController {
     private void renderOrderSuccess(Context ctx) {
         ctx.render("/order-success");
     }
-
-    private void
-
 }
