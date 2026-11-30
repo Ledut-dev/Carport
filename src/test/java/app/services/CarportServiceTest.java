@@ -129,6 +129,34 @@ class CarportServiceTest {
 		assertEquals(expectedLength, carportService.calcPostLength(carport));
 	}
 
+	// === calcPurlinLength() ===
+
+	@Test
+	public void calcPurlinLengthDepth200() {
+		carport.setDepth(200);
+		carport.setSternDimensions(new double[]{2.5, 20});
+
+		double expectedLength = 195;
+		assertEquals(expectedLength, carportService.calcPurlinLength(carport));
+	}
+
+	@Test
+	public void calcPurlinLengthDepth0() {
+		carport.setDepth(0);
+		carport.setSternDimensions(new double[]{2.5, 20});
+
+		double expectedLength = -5;
+		assertEquals(expectedLength, carportService.calcPurlinLength(carport));
+	}
+
+	@Test
+	public void calcPurlinLengthDepth1() {
+		carport.setDepth(1);
+		carport.setSternDimensions(new double[]{2.5, 20});
+
+		double expectedLength = -4;
+		assertEquals(expectedLength, carportService.calcPurlinLength(carport));
+	}
 
 	@AfterEach
 	public void tearDown() {

@@ -50,4 +50,9 @@ public class CarportService {
 		int rafterWidth = 20;
 		return carport.getHeight() + 90 - rafterWidth;
 	}
+
+	public double calcPurlinLength(Carport carport) {
+		double[] sternDimensions = carport.getSternDimensions();
+		return carport.getDepth() - (2 * sternDimensions[0]); // Do I round to nearest int?
+	}
 }

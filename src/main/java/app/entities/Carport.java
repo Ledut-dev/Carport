@@ -105,6 +105,38 @@ public class Carport {
 		return overhangSides;
 	}
 
+	public double getPostSideLength() {
+		return postSideLength;
+	}
+
+	public void setPostSideLength(double postSideLength) {
+		this.postSideLength = postSideLength;
+	}
+
+	public double[] getSternDimensions() {
+		return sternDimensions;
+	}
+
+	public void setSternDimensions(double[] sternDimensions) {
+		this.sternDimensions = sternDimensions;
+	}
+
+	public double[] getRafterDimensions() {
+		return rafterDimensions;
+	}
+
+	public void setRafterDimensions(double[] rafterDimensions) {
+		this.rafterDimensions = rafterDimensions;
+	}
+
+	public double[] getPurlinDimensions() {
+		return purlinDimensions;
+	}
+
+	public void setPurlinDimensions(double[] purlinDimensions) {
+		this.purlinDimensions = purlinDimensions;
+	}
+
 	public int getPostQuantity() {
 		return postQuantity;
 	}
