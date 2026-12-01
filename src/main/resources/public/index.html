@@ -45,19 +45,19 @@
         <h2>Indhold til ILLUSTRATION fane.</h2>
     </div>
     <div class="tab-content" id="tab-5" role="tabpanel">
-        <h2 th:text>|Ordre ${order.id}|</h2>
+        <h2 th:text="|Ordre ${order.id}|"></h2>
 
-        <div class="customer-email" th:text>|E-mail: ${order.customer.email}|</div>
-        <div class="address" th:text>|Adresse: ${order.customer.address}, ${order.customer.zipCode}|</div>
+        <div class="customer-email" th:text="|E-mail: ${order.customer.email}|"></div>
+        <div class="address" th:text="|Adresse: ${order.customer.address}, ${order.customer.zipCode}|"></div>
         <br>
 
-        <div class="dimension" id="depth" th:text>|Dybde: ${order.carport.depth} cm|</div>
-        <div class="dimension" id="width" th:text>|Bredde: ${order.carport.width} cm|</div>
-        <div class="dimension" id="height" th:text>|Højde: ${order.carport.height} cm|</div>
+        <div class="dimension" id="depth" th:text="|Dybde: ${order.carport.depth} cm|"></div>
+        <div class="dimension" id="width" th:text="|Bredde: ${order.carport.width} cm|"></div>
+        <div class="dimension" id="height" th:text="|Højde: ${order.carport.height} cm|"></div>
         <br>
 
-        <div id="sale-price" th:text>|Salgspris: ${order.salePrice} kr.|</div>
-        <div id="contribution-ratio" th:text>|Dækningsgrad: ${order.contribution-ratio}%|</div>
+        <div id="sale-price" th:text="|Salgspris: ${order.salePrice} kr.|"></div>
+        <div id="contribution-ratio" th:text="|Dækningsgrad: ${order.contributionRatio}%|"></div>
         <br>
 
         <form th:action="@{/orders/{id}/status(id=${order.id})}" method="post" th:if="${order.status == 'INQUIRY'}">
@@ -68,6 +68,8 @@
         <p th:if="${order.status == 'OFFERED'}">Tilbud er afsendt.</p>
 
         <p th:if="${order.status == 'PAID'}">Tilbud er accepteret of betalt.</p>
+
+        <p th:if="${error != null}" th:text="|${error} Tilbud kunne ikke sendes.|"></p>
     </div>
 </div>
 
