@@ -2,6 +2,7 @@ package app.services;
 
 import app.entities.Carport;
 import app.entities.Material;
+import app.entities.Order;
 import app.entities.PartLine;
 import app.exceptions.DatabaseException;
 import app.persistence.CarportMapper;
@@ -22,8 +23,9 @@ public class CarportService {
     }
 
 	// === Methods ===
-	public Carport createCarport(int depth, int width, int height) {
-		// Do all calculations and instantiate a carport
+	public Carport createCarport(Order order) {
+		int depth = order.getDepth(), width = order.getWidth(), height = order.getHeight();
+
 		Carport carport = new Carport(depth, width, height);
 		carport.setPostQuantity(calcPostQuantity(carport));
 		carport.setPostLength(calcPostLength(carport));
@@ -36,6 +38,7 @@ public class CarportService {
 
 		return carport;
 	}
+
 	public void addPartsToPartsList(Carport carport) throws DatabaseException {
 			//Numbers are placeholders for the type_variant_id used for the specific part
 		Material postMaterial = getOptimalMaterial((int)Math.ceil(carport.getPostLength()), 101);
