@@ -19,6 +19,13 @@ public class Order {
         this.suggestedPrice = suggestedPrice;
     }
 
+    //Secondary constructer that DOESN'T take an id, LocalDate, salePrice, or suggestedPrice. Used when creating an Order for the first time, setting the LocalDate to the current LocalDate.
+    //The order gets an id the moment it's saved in our database, since it's dependent on how many other orders already exist.
+    public Order(Status status) {
+        this.date = LocalDate.now();
+        this.status = status;
+    }
+
     public void setCustomer(Customer customer){
         this.customer = customer;
     }
@@ -26,7 +33,5 @@ public class Order {
     public void setCarport(Carport carport){
         this.carport = carport;
     }
-
-    public Customer set
 
 }

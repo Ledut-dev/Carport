@@ -1,9 +1,6 @@
 package app.services;
 
-import app.entities.Carport;
-import app.entities.Customer;
-import app.entities.Order;
-import app.entities.OrderWithDimensionsDTO;
+import app.entities.*;
 import app.exceptions.DatabaseException;
 import app.persistence.CarportMapper;
 import app.persistence.ConnectionPool;
@@ -23,7 +20,7 @@ public class OrderService {
         CustomerService customerService = new CustomerService(connectionPool);
         CarportService carportService = new CarportService(connectionPool);
 
-        Order order = new Order();
+        Order order = new Order(Status.INQUIRY);
 
         //Possible we should call a userService.getCustomerByEmail first, to check if customer already exists.
         //Also possible to do the moment we try and save a customer - in that case not touching the customers table if the user/email already exists.
@@ -32,18 +29,14 @@ public class OrderService {
         //Could create a separate method in our OrderService, that explicitly only does this setter on an order object, although it feels very overkill/redundant.
         order.setCustomer(customer);
 
-        //At the moment, our method creates a Carport via our carportService, then asks our carportService to run all the different calcs for that carport.
-        //Could "just" create the carport here, if we don't feel the need for it to be a separate method in carportService.
-        //carportService.createCarport could also include calling it's own calcAllCarportCalcs() (name pending™), so that it isn't called from here.
         //createCarport is not implemented yet.
         Carport carport = carportService.createCarport(depth, width, height);
 
-        //calcAllCarportCalcs (name pending™) is not implemented yet. Need to also make sure how the calcs are set in either carport or partline.
-        carportService.calcAllCarportCalcs(carport);
-        //After calcs have been run, the carport is then set on our order.
-        //Could set carport immediately, if that makes a difference.
+        //After carport has been created, and calcs have been run during creation, the carport is then set on our order.
         order.setCarport(carport);
 
+        //Full order is then saved to our DB via own method saveOrder.
+        //Could potentially be a private method if we don't use it anywhere else from our controller.
         saveOrder(order);
 
         return order;
