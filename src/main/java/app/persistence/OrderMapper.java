@@ -109,13 +109,13 @@ public class OrderMapper {
                 """;
 
         try (Connection connection = connectionPool.getConnection();
-             PreparedStatement stm = connection.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
+             PreparedStatement stm = connection.prepareStatement(query)) {
             for(PartLine pl : carport.getPartsList()){
                 stm.setInt(1, orderId);
                 stm.setInt(2, pl.getMaterial().getId());
                 //How do we know what length to use? At the moment, our PartLine has no direct connection with whether it's a purlin, rafter, stern, or post.
                 //Should a PartLine hold it's direct fitted length and quantity as well as Carport having those attributes? If not, how do we best link a PartLine to their corresponding length/quantity?
-                //CarportService.addPartsToPartList, specify each material when calling it's getOptimalMaterial, but I can't see we're saving that relation anywhere.
+                //CarportService.addPartsToPartList, specify each material when calling its getOptimalMaterial, but I can't see we're saving that relation anywhere.
                 stm.setInt(3, carport.getMATERIALNAMELength);
                 stm.setInt(4, pl.getQuantity());
                 stm.setString(5, pl.getDescription());
