@@ -28,13 +28,13 @@ public class OrderMapper {
 
     public List<Order> getOrderSummariesByStatus (Orderstatus status){
         List <Order> allOrdersByStatus = new ArrayList<>();
-//OBS SQL not tested
         String query= """                                                           
-                SELECT o.id, o.customer_id, o.order_date, o.area, o.suggested_price
+                SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price
                         c.id, c.email
                 FROM orders o
-                WHERE o.status = ?
                 JOIN customers c ON o.customer_id = c.id 
+                WHERE o.status = ?
+                ORDER BY o.order_date
                 """;
 
         try (Connection connection = connectionPool.getConnection();
@@ -44,15 +44,17 @@ public class OrderMapper {
             try (ResultSet rs = stm.executeQuery();) {
                 while (rs.next()) {
                     int orderId = rs.getInt("id");
+                    int customerId = rs.getInt("customer_id");
                     String email = rs.getString("email");
-                    int area = rs.getInt("area");
+                    int width = rs.getInt("depth");
+                    int depth = rs.getInt("width");
                     LocalDate date = rs.getDate("order_date").toLocalDate();
-                    double sugggestedPrice = rs.getDouble("price");
+                    double suggestedPrice = rs.getDouble("price");
 
 
-                    Customer customer = new Customer(email);  //maybe a little flimsy? should I validate through service or is this ok?
+                    Customer customer = new Customer(customerId, email);  //maybe a little flimsy? should I validate through service or is this ok?
 
-                    Order order = new Order(orderId, date, sugggestedPrice, area, customer);
+                    Order order = new Order(orderId, date, suggestedPrice, width, depth, customer);
 
                     allOrdersByStatus.add(order);
 

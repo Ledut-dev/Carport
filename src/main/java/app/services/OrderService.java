@@ -5,7 +5,6 @@ import app.entities.Orderstatus;
 import app.persistence.ConnectionPool;
 import app.persistence.OrderMapper;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class OrderService {
@@ -17,14 +16,9 @@ public class OrderService {
         this.orderMapper = new OrderMapper(connectionPool);
     }
 
-
-
     public List<Order> allInquiriesSummaries (){
-        return orderMapper.getOrderSummariesByStatus(Orderstatus.INQUERY);
+        return orderMapper.getOrderSummariesByStatus(Orderstatus.INQUIRY);
         }
-
-
-
 
 
 }

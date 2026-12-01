@@ -7,15 +7,17 @@ public class Order {
     private int id;
     private LocalDate date;
     private double suggestedPrice;
-    private int area;
+    private int width;
+    private int depth;
     private Customer customer;
 
 
-    public Order(int id, LocalDate date, double suggestedPrice, int area, Customer customer) {//used for simple overview. sort by Orderstatus
+    public Order(int id, LocalDate date, double suggestedPrice, int width, int depth, Customer customer) {//used for simple overview. sort by Orderstatus
     this.id=id;
     this.date=date;
     this.suggestedPrice=suggestedPrice;
-    this.area=area;
+    this.width=width;
+    this.depth=depth;
     this.customer=customer;
     }
 
@@ -44,14 +46,6 @@ public class Order {
         this.suggestedPrice = suggestedPrice;
     }
 
-    public int getArea() {
-        return area;
-    }
-
-    public void setArea(int area) {
-        this.area = area;
-    }
-
     public Customer getCustomer() {
         return customer;
     }
@@ -59,4 +53,16 @@ public class Order {
     public void setCustomer(Customer customer) {
         this.customer = customer;
     }
+
+    public int getWidth() {return width;}
+
+    public void setWidth(int width) {this.width = width;}
+
+    public int getDepth() {return depth;}
+
+    public void setDepth(int depth) {this.depth = depth;}
+
+    public double getArea(){
+        return (double) (this.width * this.depth) /10000;} //returns as sqm
+
 }
