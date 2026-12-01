@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+  <link rel="stylesheet" href="/css/inquiries-style.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/color.css">
+</head>
+<body>
+
+<div class="orders">
+  <div  class="inquery">
+    <p>Bestillings dato</p>
+    <p>Ordre id</p>
+    <p>Areal</p>
+    <p>Kunde e-mail</p>
+    <p>Estimeret pris</p>
+  </div>
+
+  <div class="orders">
+    <div th:if="${!inquiriesList.isEmpty()} "class="inquery" th:each="order : ${inquiriesList}" th:data-id="${order.id}">
+      <p th:text="${#temporals.format(order.date, 'dd.MM.yyyy')}">Bestillings dato</p>
+      <p th:text="${order.id}"></p>
+      <p th:text="${order.area}+' kvm'"></p>
+      <p th:text="${order.customer.email}"></p>
+      <p th:text="${order.suggestedPrice}+ ' kr.'"></p>
+    </div>
+
+    <div th:if="${inquiriesList.isEmpty()}">
+      <p>Alle ordrer er behandlet</p>
+    </div>
+</div>
+
+
+</body>
+</html>
