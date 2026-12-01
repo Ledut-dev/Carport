@@ -26,12 +26,38 @@ public class Order {
         this.status = status;
     }
 
+    public Customer getCustomer(){
+        return this.customer;
+    }
+
     public void setCustomer(Customer customer){
         this.customer = customer;
+    }
+
+    public Carport getCarport(){
+        return this.carport;
     }
 
     public void setCarport(Carport carport){
         this.carport = carport;
     }
 
+    public void setId(int id){
+        this.id = id;
+    }
+
+    public String getStatus(){
+        return String.valueOf(status);
+    }
+
+    public LocalDate getDate(){
+        return this.date;
+    }
+
+    public double getSalePrice() {
+        return this.salePrice;
+    }
+    public double getSuggestedPrice() {
+        return this.suggestedPrice;
+    }
 }

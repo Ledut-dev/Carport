@@ -6,5 +6,50 @@
 </head>
 <body>
 
+<table>
+    <thead>
+    <th scope="col">Varenummer</th>
+    <th scope="col">Antal</th>
+    <th scope="col">Varebeskrivelse</th>
+    <th scope="col">Hjælpetekst</th>
+    <th scope="col">Længde</th>
+    <!--I videoen har Martin også bredde og højde på hver linje i styklisten.
+    Kan ikke umiddelbart se hvorfor siden de står under "Varebeskrivelse", måske bare estra kolonne så mål er nemmere at finde.-->
+    </thead>
+    <tbody>
+
+    <th:block th:each="partline : ${order.carport.partsList}">
+        <tr>
+            <td><span th:text="${partline.material.id}">Vare Nummer</span></td>
+            <td><span th:text="${partline.quantity}">Antal</span></td>
+            <td><span th:text="${partline.material.type} + ' ' + ${partline.material.variant}">Vare Beskrivelse</span></td>
+            <td><span th:text="${partline.description}">Hjælpe Tekst</span></td>
+            <!--Still need to go over where and how length is stored, as we currently need to know exactly WHAT part of the carport this PartLine is
+            purlin vs rafter vs stern etc. before we can find the correct length, as it's stored in our carport at the moment-->
+            <!--<td><span th:text="${order.carport.MATERIALNAMELength}">Længde</span></td>-->
+        </tr>
+    </th:block>
+
+    </tbody>
+</table>
+
+<!--#numbers.formatDecimal here ensures at minimum 1 integer, then places a comma for our integer/decimal separator,
+specifies 2 decimals, then lastly specifies a POINT (.) as our thousand seperator/grouping-->
+<div id="suggested-price" th:text="|Foreslået pris: ${#numbers.formatDecimal(order.suggestedPrice, 1, 'COMMA', 2, 'POINT')}|">Foreslået pris</div>
+<br>
+
+<div id="sale-price" th:text="|Prisforslag ved salg: ${#numbers.formatDecimal(order.salePrice, 1, 'COMMA', 2, 'POINT')}|">Pris uden moms</div>
+<br>
+
+<div id="sale-price-vat" th:text="|Prisforslag ved salg: ${#numbers.formatDecimal(order.salePrice * 1.25, 1, 'COMMA', 2, 'POINT')}|">Pris med moms</div>
+<!--
+Depending on how we do the contribution ratio, the implementation changes.
+Currently we neither save the total cost for every partline on the order, OR the contribution-ratio as an attribute.
+If we save the total cost of all the partlines in an order, as a totalCostPrice, then we can calculate the contribution-ratio directly in Thymeleaf on displaying the page.
+Alternatively we hold the contribution-ratio as an attribute, and update it whenever sale-price gets changed.
+Although that would either also require a totalCostPrice, or at least a getter that gets the orders totalCostPrice.
+-->
+<div id="contribution-ratio" th:text=""></div>
+
 </body>
 </html>

@@ -16,4 +16,8 @@ public class Customer {
         this.zip = zip;
         this.phonenumber = phonenumber;
     }
+
+    public int getId(){
+        return this.id;
+    }
 }

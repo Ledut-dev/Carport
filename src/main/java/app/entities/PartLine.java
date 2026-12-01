@@ -10,4 +10,18 @@ public class PartLine {
         this.material = material;
         this.quantity = quantity;
     }
+
+    public Material getMaterial(){
+        return this.material;
+    }
+
+    public String getDescription(){
+        return this.description;
+    }
+
+    public int getQuantity(){
+        return this.quantity;
+    }
+
+
 }
