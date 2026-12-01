@@ -1,6 +1,7 @@
 package app.services;
 
 import app.entities.Carport;
+import app.entities.Order;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -10,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class CarportServiceTest {
 	private final CarportService carportService = new CarportService();
 	private Carport carport;
+	private Order order;
 
 	@BeforeEach
 	public void setUp() {
@@ -226,7 +228,8 @@ class CarportServiceTest {
 
 	@Test
 	public void createCarportD700W600H210() {
-		carport = carportService.createCarport(700, 600, 210);
+		order = new Order(700, 600, 210);
+		carport = carportService.createCarport(order);
 
 		int expectedPostQuantity = 6;
 		double expectedPostLength = 280.5;
@@ -249,7 +252,9 @@ class CarportServiceTest {
 
 @Test
 	public void createCarportD1100W360H270() {
-		carport = carportService.createCarport(1100, 360, 270);
+		order = new Order(1100, 360, 270);
+		carport = carportService.createCarport(order);
+
 
 		int expectedPostQuantity = 10;
 		double expectedPostLength = 340.5;
@@ -272,9 +277,10 @@ class CarportServiceTest {
 
 @Test
 	public void createCarportD720W1080H240() {
-		carport = carportService.createCarport(720, 1080, 240);
+		order = new Order(720, 1080, 240);
+		carport = carportService.createCarport(order);
 
-		int expectedPostQuantity = 9;
+	int expectedPostQuantity = 9;
 		double expectedPostLength = 310.5;
 		int expectedRafterQuantity = 13;
 		int expectedRafterLength = 1075;
