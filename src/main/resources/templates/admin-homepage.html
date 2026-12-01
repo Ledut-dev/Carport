@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="/css/color.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin-homepage-style.css">
+</head>
+<body>
+
+<span th:text="${'Du er nu logget ind som: '+session.admin.name}">Du er logget ind som</span>
+
+<form type="GET" action="/login">
+    <button type="submit">Skift bruger</button>
+</form>
+
+<div class="admin-options-container">
+
+    <button class="admin-option" id="option1"> option1</button>
+    <button class="admin-option" id="option2"> option2</button>
+    <button class="admin-option" id="option3"> option3</button>
+    <button class="admin-option" id="option4"> option4</button>
+
+
+</div>
+
+
+
+</body>
+</html>

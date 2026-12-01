@@ -1,0 +1,19 @@
+.admin-options-container{
+    border: 1px solid var(--brand-blue);
+    display: grid;
+
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+
+}
+
+.admin-option{
+    display: flex;
+    background: color-mix(in srgb, var(--steel-blue) 50%, transparent);
+    border: 1px solid var(--brand-blue);
+}
+
+.admin-option:hover {
+    background-color: var(--off-white);
+    border-bottom: 3px solid var(--steel-blue);
+}
