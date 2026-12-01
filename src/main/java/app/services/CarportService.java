@@ -25,8 +25,7 @@ public class CarportService {
 	}
 
 	// === Methods ===
-	public Carport createCarport(Order order) {
-		int depth = order.getDepth(), width = order.getWidth(), height = order.getHeight();
+	public Carport createCarport(int depth, int width, int height) {
 
 		Carport carport = new Carport(depth, width, height);
 		carport.setPostQuantity(calcPostQuantity(carport));
@@ -38,6 +37,10 @@ public class CarportService {
 		carport.setFrontSternLength(width); // Front stern spans entire width of carport
 		carport.setBackSternLength(carport.getRafterLength()); // Back stern is the same length as a rafter board
 		carport.setSideSternLength(calcSideSternLength(carport));
+
+		//This method should call addPartsToPartsList, as far as I remember us talking about, meaning that when OrderService calls CarportService.createCarport,
+		//it creates the carport from the dimensions passed as arguments, does the calculations for length and quantity, then adds the needed PartLines to the Carports partsList array.
+		//addPartsToPartsList(carport);
 
 		return carport;
 	}

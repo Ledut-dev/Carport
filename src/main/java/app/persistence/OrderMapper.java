@@ -92,10 +92,10 @@ public class OrderMapper {
                     //Set getInt to 1 instead of directly looking for the column "id", so it always looks at the first returned column (which should only be id).
                     //Avoids any problems with naming mismatch for returned keys.
                     orderId = rs.getInt(1);
-                } else throw new DatabaseException("Fejl, ingen genereret id på ordre");
+                } else throw new DatabaseException("Fejl: kunne ikke gemme ordre, ingen genereret id på ordre");
             }
         } catch (SQLException e) {
-            throw new DatabaseException("Fejl under gemning af ordre");
+            throw new DatabaseException("Fejl: kunne ikke gemme ordre");
         }
         return orderId;
     }
@@ -104,7 +104,7 @@ public class OrderMapper {
     private void saveOrderLines(int orderId, Carport carport) throws DatabaseException{
 
         String query = """
-                INSERT INTO order_line (order_id, material_id, fitted_length, quantity, help_text)
+                INSERT INTO order_line (order_id, material_id, quantity, help_text)
                 VALUES(?, ?, ?, ?, ?)
                 """;
 
@@ -113,18 +113,14 @@ public class OrderMapper {
             for(PartLine pl : carport.getPartsList()){
                 stm.setInt(1, orderId);
                 stm.setInt(2, pl.getMaterial().getId());
-                //How do we know what length to use? At the moment, our PartLine has no direct connection with whether it's a purlin, rafter, stern, or post.
-                //Should a PartLine hold it's direct fitted length and quantity as well as Carport having those attributes? If not, how do we best link a PartLine to their corresponding length/quantity?
-                //CarportService.addPartsToPartList, specify each material when calling its getOptimalMaterial, but I can't see we're saving that relation anywhere.
-                stm.setInt(3, carport.getMATERIALNAMELength);
-                stm.setInt(4, pl.getQuantity());
-                stm.setString(5, pl.getDescription());
+                stm.setInt(3, pl.getQuantity());
+                stm.setString(4, pl.getDescription());
 
                 stm.executeUpdate();
             }
 
         } catch (SQLException e) {
-            throw new DatabaseException("kunne ikke gemme ordre");
+            throw new DatabaseException("Fejl: kunne ikke gemme ordrelinje");
         }
     }
 }

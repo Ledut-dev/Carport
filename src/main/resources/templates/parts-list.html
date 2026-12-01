@@ -24,9 +24,9 @@
             <td><span th:text="${partline.quantity}">Antal</span></td>
             <td><span th:text="${partline.material.type} + ' ' + ${partline.material.variant}">Vare Beskrivelse</span></td>
             <td><span th:text="${partline.description}">Hjælpe Tekst</span></td>
-            <!--Still need to go over where and how length is stored, as we currently need to know exactly WHAT part of the carport this PartLine is
-            purlin vs rafter vs stern etc. before we can find the correct length, as it's stored in our carport at the moment-->
-            <!--<td><span th:text="${order.carport.MATERIALNAMELength}">Længde</span></td>-->
+            <!--We might want to talk about how the partslist is presented, although currently it should *technically* be sorted already,
+            since our CarportService adds the individual PartLines sequentially, i.e. postMaterial, then sideSternMaterial, then ...-->
+            <td><span th:text="${partline.material.length}">Længde</span></td>
         </tr>
     </th:block>
 

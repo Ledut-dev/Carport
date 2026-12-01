@@ -6,15 +6,15 @@ public class Customer {
     private String email;
     private String address;
     private String zip;
-    private String phonenumber;
+    private String phone;
 
-    public Customer(int id, String name, String email, String address, String zip, String phonenumber) {
+    public Customer(int id, String name, String email, String address, String zip, String phone) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.address = address;
         this.zip = zip;
-        this.phonenumber = phonenumber;
+        this.phone = phone;
     }
 
     public int getId(){

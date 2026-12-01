@@ -16,17 +16,17 @@ public class OrderService {
         this.orderMapper = new OrderMapper(connectionPool);
     }
 
-    public Order createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phonenumber) throws DatabaseException {
+    public Order createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phone) throws DatabaseException {
         CustomerService customerService = new CustomerService(connectionPool);
         CarportService carportService = new CarportService(connectionPool);
 
         Order order = new Order(Status.INQUIRY);
 
         //Possible we should call a userService.getCustomerByEmail first, to check if customer already exists.
-        //Also possible to do the moment we try and save a customer - in that case not touching the customers table if the user/email already exists.
+        //Also possible to do the moment we try and save a customer - in that case not touching the customers table if the user/email already exists, but instead mapping the customer from the DB.
         Customer customer = customerService.createCustomer();
-        //As it's the orderService calling a setter on an Order object. I've decided to call the setter via order.setCustomer.
-        //Could create a separate method in our OrderService, that explicitly only does this setter on an order object, although it feels very overkill/redundant.
+
+        //Set the customer on our order.
         order.setCustomer(customer);
 
         //createCarport is not implemented yet.
@@ -36,7 +36,7 @@ public class OrderService {
         order.setCarport(carport);
 
         //Full order is then saved to our DB via saveOrder.
-        //orderId i then set in the same call. orderMapper.saveOrder returns the id assigned to the created order by our DB serial.
+        //orderId is then set in the same call. orderMapper.saveOrder returns the id assigned to the created order by our DB serial.
         //Could have this call a separate method in OrderService called saveOrder instead of directly calling the mapper.
         order.setId(orderMapper.saveOrder(order));
 

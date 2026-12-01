@@ -228,8 +228,7 @@ class CarportServiceTest {
 
 	@Test
 	public void createCarportD700W600H210() {
-		order = new Order(700, 600, 210);
-		carport = carportService.createCarport(order);
+		carport = carportService.createCarport(700, 600, 210);
 
 		int expectedPostQuantity = 6;
 		double expectedPostLength = 280.5;
@@ -254,8 +253,7 @@ class CarportServiceTest {
 
 	@Test
 	public void createCarportD1100W360H270() {
-		order = new Order(1100, 360, 270);
-		carport = carportService.createCarport(order);
+		carport = carportService.createCarport(1100, 360, 270);
 
 
 		int expectedPostQuantity = 10;
@@ -281,8 +279,7 @@ class CarportServiceTest {
 
 	@Test
 	public void createCarportD720W1080H240() {
-		order = new Order(720, 1080, 240);
-		carport = carportService.createCarport(order);
+		carport = carportService.createCarport(720, 1080, 240);
 
 		int expectedPostQuantity = 9;
 		double expectedPostLength = 310.5;
