@@ -30,7 +30,9 @@ public class Carport {
 	private int rafterLength; // Width - 2 * sternDimensions[0]
 	private int sideSternQuantity = 2; // Maybe 2 per side? Maybe that's in the parts list
 	private double sideSternLength; // Depth - 1 * sternDimensions[0]
+	private int frontSternQuantity = 1;
 	private int frontSternLength; // Same as width
+	private int backSternQuantity = 1;
 	private int backSternLength; // Width - 2 * sternDimensions[0]
 
 	// === Constructors ===
@@ -169,12 +171,28 @@ public class Carport {
 		this.sideSternLength = sideSternLength;
 	}
 
+	public int getFrontSternQuantity() {
+		return frontSternQuantity;
+	}
+
+	public void setFrontSternQuantity(int frontSternQuantity) {
+		this.frontSternQuantity = frontSternQuantity;
+	}
+
 	public int getFrontSternLength() {
 		return frontSternLength;
 	}
 
 	public void setFrontSternLength(int frontSternLength) {
 		this.frontSternLength = frontSternLength;
+	}
+
+	public int getBackSternQuantity() {
+		return backSternQuantity;
+	}
+
+	public void setBackSternQuantity(int backSternQuantity) {
+		this.backSternQuantity = backSternQuantity;
 	}
 
 	public int getBackSternLength() {

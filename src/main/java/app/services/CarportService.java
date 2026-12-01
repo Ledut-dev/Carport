@@ -38,17 +38,19 @@ public class CarportService {
 	}
 	public void addPartsToPartsList(Carport carport) throws DatabaseException {
 			//Numbers are placeholders for the type_variant_id used for the specific part
-		Material postMaterial = getOptimalMaterial(carport.getPostLength, 101);
-		Material depthSternMaterial = getOptimalMaterial(carport.getDepthSternLength, 102);
-		Material widthSternMaterial = getOptimalMaterial(carport.getWidthSternLength, 102);
-		Material rafterMaterial = getOptimalMaterial(carport.getRafterLength, 201);
-		Material purlinMaterial = getOptimalMaterial(carport.getPurlinLength, 201);
+		Material postMaterial = getOptimalMaterial((int)Math.ceil(carport.getPostLength()), 101);
+		Material sideSternMaterial = getOptimalMaterial((int)Math.ceil(carport.getSideSternLength()), 102);
+		Material frontSternMaterial = getOptimalMaterial(carport.getFrontSternLength(), 102);
+		Material backSternMaterial = getOptimalMaterial(carport.getBackSternLength(), 102);
+		Material rafterMaterial = getOptimalMaterial(carport.getRafterLength(), 201);
+		Material purlinMaterial = getOptimalMaterial(carport.getPurlinLength(), 201);
 
-        carport.getPartsList().add(new PartLine(postMaterial, carport.getPostQuantity));
-        carport.getPartsList().add(new PartLine(depthSternMaterial, carport.getDepthSternQuantity));
-        carport.getPartsList().add(new PartLine(widthSternMaterial, carport.getWidthSternQuantity));
-        carport.getPartsList().add(new PartLine(rafterMaterial, carport.getRafterQuantity));
-        carport.getPartsList().add(new PartLine(purlinMaterial, carport.getPurlinQuantity));
+        carport.getPartsList().add(new PartLine(postMaterial, carport.getPostQuantity()));
+        carport.getPartsList().add(new PartLine(sideSternMaterial, carport.getSideSternQuantity()));
+        carport.getPartsList().add(new PartLine(frontSternMaterial, carport.getFrontSternQuantity()));
+        carport.getPartsList().add(new PartLine(backSternMaterial, carport.getBackSternQuantity()));
+        carport.getPartsList().add(new PartLine(rafterMaterial, carport.getRafterQuantity()));
+        carport.getPartsList().add(new PartLine(purlinMaterial, carport.getPurlinQuantity()));
     }
 
 	private Material getOptimalMaterial(int fittedLength, int typeVariantID) throws DatabaseException {
