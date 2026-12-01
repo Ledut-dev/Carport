@@ -11,10 +11,10 @@ public class OrderService {
     private ConnectionPool connectionPool;
     private OrderMapper orderMapper;
 
-    public OrderService (ConnectionPool connectionPool){
-        this.connectionPool=connectionPool;
+    public OrderService (ConnectionPool connectionPool) {
+        this.connectionPool = connectionPool;
         this.orderMapper = new OrderMapper(connectionPool);
-        }
+    }
 
     public void createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phonenumber) throws DatabaseException {
     }
