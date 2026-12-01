@@ -33,6 +33,8 @@ public class OrderService {
         order.setCustomer(customer);
 
         //At the moment, our method creates a Carport via our carportService, then asks our carportService to run all the different calcs for that carport.
+        //Could "just" create the carport here, if we don't feel the need for it to be a separate method in carportService.
+        //carportService.createCarport could also include calling it's own calcAllCarportCalcs() (name pending™), so that it isn't called from here.
         //createCarport is not implemented yet.
         Carport carport = carportService.createCarport(depth, width, height);
 
@@ -51,19 +53,20 @@ public class OrderService {
 
     }
 
-    //Creates a "bare-bones" order from an order id, with just depth, width, height, date, status, salePrice and suggestPrice.
-    //Then calls our customerMapper to fetch the customer associated with said order id, and sets the returned customer as our customer in the order.
-    //Then calls our carportMapper to fetch the order_lines/partLines associated with said order id, creating
+
     public Order getOrderById(int id) throws DatabaseException {
         OrderWithDimensionsDTO orderWithDimensions = orderMapper.getOrderById(id);
+        //Creates a "bare-bones" order from an order id, with just depth, width, height, date, status, salePrice and suggestPrice.
         Order order = orderWithDimensions.getOrder();
 
+        //Then calls our customerMapper to fetch the customer associated with said order id, and sets the returned customer as our customer in the order.
         CustomerMapper customerMapper = new CustomerMapper(connectionPool);
         //This could be changed to calling customerService, which then calls the customerMappers getCustomerByOrderId()
         //getCustomerByOrderId() is not yet implemented, seems fitting to do for US-7
         Customer customer = customerMapper.getCustomerByOrderId();
         order.setCustomer(customer);
 
+        //Then calls our carportMapper to fetch the order_lines/partLines associated with said order id, creating
         CarportMapper carportMapper = new CarportMapper(connectionPool);
         //This could be changed to calling carportService, which then calls the carportMappers getPartLinesByOrderId()
         Carport carport = new Carport(orderWithDimensions.getDepth(), orderWithDimensions.getWidth(), orderWithDimensions.getHeight());
@@ -72,6 +75,8 @@ public class OrderService {
 
         return order;
     }
+
+
 
 
 }

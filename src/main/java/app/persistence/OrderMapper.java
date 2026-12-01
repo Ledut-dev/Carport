@@ -7,10 +7,7 @@ import app.exceptions.DatabaseException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.time.LocalDate;
 
 public class OrderMapper {
@@ -60,5 +57,26 @@ public class OrderMapper {
         }
 
         return orderWithDimensions;
+    }
+
+    public int saveOrder(Order order) throws DatabaseException {
+        int orderId = 0;
+
+        String query="INSERT INTO orders (customer_id, width, height, depth, status, order_date) VALUES(?, ?, ?, ?, ?, ?)";
+
+        try (Connection connection = connectionPool.getConnection();
+             PreparedStatement stm = connection.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
+            stm.setInt(1, order.getCustomer().getId());
+            stm.setString(2, String.valueOf(order.getStatus()));
+
+            try (ResultSet rs = stm.getGeneratedKeys()) {
+                if (rs.next()) {
+                    orderId = rs.getInt("order_id");
+                } else throw new DatabaseException("argument kunne ikke oprettes");
+            }
+        } catch (SQLException e) {
+            throw new DatabaseException("kunne ikke gemme ordre");
+        }
+        return orderId;
     }
 }
