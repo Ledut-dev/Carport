@@ -1,13 +1,9 @@
 package app.entities;
 
-import app.services.CarportService;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class Carport {
-
-	private CarportService carportService;
 	private int depth;
 	private int width;
 	private int height;
@@ -50,7 +46,7 @@ public class Carport {
 	}
 
 	// === Methods ===
-	
+
 	// === Getters/Setters ===
 
 	public int getWidth() {
