@@ -11,66 +11,72 @@ public class CarportService {
 	}
 
 	// === Methods ===
-	public Carport createCarport() {
+	public Carport createCarport(int depth, int width, int height) {
 		// Do all calculations and instantiate a carport
-		return null;
+		Carport carport = new Carport(depth, width, height);
+		carport.setPostQuantity(calcPostQuantity(carport));
+		carport.setPostLength(calcPostLength(carport));
+		carport.setPurlinLength(calcPurlinLength(carport));
+		carport.setRafterQuantity(calcRafterQuantity(carport));
+		carport.setRafterLength(calcRafterLength(carport));
+		carport.setFrontSternLength(width); // Front stern spans entire width of carport
+		carport.setBackSternLength(carport.getRafterLength()); // Back stern is the same length as a rafter board
+		carport.setSideSternLength(calcSideSternLength(carport));
+
+		return carport;
 	}
 
 	// There has to be a more elegant solution, but this works for now
-	private int calcPostsInLine(int distance, int maxPostDistance) {
-		int postsInLine = 2;
-		int remainingDistance = distance;
+	private int calcMaterialsInLine(double distance, int maxMaterialDistance) {
+		int materialsInLine = 2;
+		double remainingDistance = distance;
 
-		while (remainingDistance > maxPostDistance) {
-			postsInLine += 1;
-			remainingDistance -= maxPostDistance;
+		while (remainingDistance > maxMaterialDistance) {
+			materialsInLine += 1;
+			remainingDistance -= maxMaterialDistance;
 		}
 
-		return postsInLine;
+		return materialsInLine;
 	}
 
-	public int calcPostsWidth(Carport carport) {
+	private int calcPostsWidth(Carport carport) {
 		int widthMinusOverhang = carport.getWidth() - carport.getOverhangSides(); // Overhang 35cm either side
-		return calcPostsInLine(widthMinusOverhang, carport.getMaxPostDistanceWidth());
+		return calcMaterialsInLine(widthMinusOverhang, carport.getMaxPostDistanceWidth());
 	}
 
-	public int calcPostsDepth(Carport carport) {
+	private int calcPostsDepth(Carport carport) {
 		int depthMinusOverhang = carport.getDepth() -
 				(carport.getOverhangFront() + carport.getOverhangBack()); // Overhang 1m in front and 0.3m in back
-		return calcPostsInLine(depthMinusOverhang, carport.getMaxPostDistanceDepth());
+		return calcMaterialsInLine(depthMinusOverhang, carport.getMaxPostDistanceDepth());
 	}
 
-	public int calcPostQuantity(Carport carport) {
+	private int calcPostQuantity(Carport carport) {
 		return calcPostsWidth(carport) * calcPostsDepth(carport);
 	}
 
-	public int calcPostLength(Carport carport) {
+	private double calcPostLength(Carport carport) {
 		double[] rafterDimensions = carport.getRafterDimensions();
-		return (int) Math.ceil(carport.getHeight() + 90 - rafterDimensions[1]); // Rounding up
+		return carport.getHeight() + 90 - rafterDimensions[1]; // Rounding up
 	}
 
-	public int calcPurlinLength(Carport carport) {
+	private int calcPurlinLength(Carport carport) {
 		double[] sternDimensions = carport.getSternDimensions(); // Index 0 should be the thickness of the board
 		return carport.getDepth() - ((int) (2 * sternDimensions[0])); // Will this always be an integer?
 	}
 
-	public int calcRafterLength(Carport carport) {
+	private int calcRafterLength(Carport carport) {
 		double[] sternDimensions = carport.getSternDimensions(); // Index 0 should be the thickness of the board
 		return carport.getWidth() - ((int) (2 * sternDimensions[0])); // Will this always be an integer?
 	}
 
-	public int calcFrontSternLength(Carport carport) {
-		return carport.getWidth();
+	private double calcSideSternLength(Carport carport) {
+		double[] sternDimensions = carport.getSternDimensions(); // Index 0 should be the thickness of the board
+		return carport.getDepth() - sternDimensions[0]; // Rounding up
 	}
 
-	// It's just the same as the rafter length. Maybe rafter is calculated first, and then back stern just copies it?
-	public int calcBackSternLength(Carport carport) {
-		double[] sternDimensions = carport.getSternDimensions(); // Index 0 should be the thickness of the board
-		return carport.getWidth() - ((int) (2 * sternDimensions[0]));
-	}
-
-	public int calcSideSternLength(Carport carport) {
-		double[] sternDimensions = carport.getSternDimensions(); // Index 0 should be the thickness of the board
-		return (int) Math.ceil(carport.getDepth() - sternDimensions[0]); // Rounding up
+	private int calcRafterQuantity(Carport carport) {
+		double distance = carport.getDepth() - carport.getRafterDimensions()[0];
+		int maxRafterDistance = carport.getMaxRafterDistance();
+		return calcMaterialsInLine(distance, maxRafterDistance);
 	}
 }

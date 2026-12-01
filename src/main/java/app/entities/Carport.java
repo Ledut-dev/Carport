@@ -8,12 +8,12 @@ import java.util.List;
 public class Carport {
 
 	private CarportService carportService;
-	private int width;
 	private int depth;
+	private int width;
 	private int height;
 	private List<PartLine> partsList;
 	// Illustration in future
-	private final int maxPostDistanceWidth = 500;
+	private final int maxPostDistanceWidth = 550;
 	private final int maxPostDistanceDepth = 310;
 	private final int maxRafterDistance = 60;
 	private final int overhangFront = 100;
@@ -27,22 +27,21 @@ public class Carport {
 	private double[] purlinDimensions = {4.5, 19.5}; // Smallest number first. Purlin boards are 45x195 mm.
 
 	private int postQuantity;
-	private int postLength;
-	private int sideSternQuantity = 2; // Maybe 2 per side? Maybe that's in the parts list
-	private int sideSternLength; // Depth - 1 * sternDimensions[0]
-	private int frontSternLength; // Same as width
-	private int backSternLength; // Width - 2 * sternDimensions[0]
-	private int rafterQuantity;
-	private int rafterLength; // Width - 2 * sternDimensions[0]
+	private double postLength;
 	private int purlinQuantity = 2;	// I think it'll always be 2
 	private int purlinLength; // Depth - 2 * sternDimensions[0]
+	private int rafterQuantity;
+	private int rafterLength; // Width - 2 * sternDimensions[0]
+	private int sideSternQuantity = 2; // Maybe 2 per side? Maybe that's in the parts list
+	private double sideSternLength; // Depth - 1 * sternDimensions[0]
+	private int frontSternLength; // Same as width
+	private int backSternLength; // Width - 2 * sternDimensions[0]
 
 	// === Constructors ===
-	public Carport(int width, int depth, int height) {
+	public Carport(int depth, int width, int height) {
 		this.width = width;
 		this.depth = depth;
 		this.height = height;
-
 		partsList = new ArrayList<>();
 	}
 
@@ -150,11 +149,11 @@ public class Carport {
 		this.postQuantity = postQuantity;
 	}
 
-	public int getPostLength() {
+	public double getPostLength() {
 		return postLength;
 	}
 
-	public void setPostLength(int postLength) {
+	public void setPostLength(double postLength) {
 		this.postLength = postLength;
 	}
 
@@ -166,11 +165,11 @@ public class Carport {
 		this.sideSternQuantity = sideSternQuantity;
 	}
 
-	public int getSideSternLength() {
+	public double getSideSternLength() {
 		return sideSternLength;
 	}
 
-	public void setSideSternLength(int sideSternLength) {
+	public void setSideSternLength(double sideSternLength) {
 		this.sideSternLength = sideSternLength;
 	}
 
