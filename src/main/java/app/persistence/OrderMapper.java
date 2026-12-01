@@ -62,7 +62,7 @@ public class OrderMapper {
             }
         } catch (SQLException e) {
             logger.error(e.getMessage());
-            //throw new DatabaseException("Fejl ved søgning efter ordre");
+            throw new DatabaseException("Fejl ved søgning efter ordre");
         }
 
         return allOrdersByStatus;
