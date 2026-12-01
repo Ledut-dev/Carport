@@ -1,10 +1,10 @@
 package app.services;
 
+import app.exceptions.DatabaseException;
 import app.entities.Order;
 import app.entities.Orderstatus;
 import app.persistence.ConnectionPool;
 import app.persistence.OrderMapper;
-
 import java.util.List;
 
 public class OrderService {
@@ -14,6 +14,9 @@ public class OrderService {
     public OrderService (ConnectionPool connectionPool){
         this.connectionPool=connectionPool;
         this.orderMapper = new OrderMapper(connectionPool);
+        }
+
+    public void createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phonenumber) throws DatabaseException {
     }
 
     public List<Order> allInquiriesSummaries (){
