@@ -12,15 +12,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CarportService {
-    private ConnectionPool connectionPool;
-    private CarportMapper carportMapper;
+	private ConnectionPool connectionPool;
+	private CarportMapper carportMapper;
 
 	// === Constructors ===
-	public CarportService() {}
-    public CarportService(ConnectionPool connectionPool) {
-        this.connectionPool = connectionPool;
-        this.carportMapper = new CarportMapper(connectionPool);
-    }
+	public CarportService() {
+	}
+
+	public CarportService(ConnectionPool connectionPool) {
+		this.connectionPool = connectionPool;
+		this.carportMapper = new CarportMapper(connectionPool);
+	}
 
 	// === Methods ===
 	public Carport createCarport(Order order) {
@@ -30,6 +32,7 @@ public class CarportService {
 		carport.setPostQuantity(calcPostQuantity(carport));
 		carport.setPostLength(calcPostLength(carport));
 		carport.setPurlinLength(calcPurlinLength(carport));
+		carport.setPurlinQuantity(calcPurlinQuantity(carport));
 		carport.setRafterQuantity(calcRafterQuantity(carport));
 		carport.setRafterLength(calcRafterLength(carport));
 		carport.setFrontSternLength(width); // Front stern spans entire width of carport
@@ -40,21 +43,21 @@ public class CarportService {
 	}
 
 	public void addPartsToPartsList(Carport carport) throws DatabaseException {
-			//Numbers are placeholders for the type_variant_id used for the specific part
-		Material postMaterial = getOptimalMaterial((int)Math.ceil(carport.getPostLength()), 101);
-		Material sideSternMaterial = getOptimalMaterial((int)Math.ceil(carport.getSideSternLength()), 102);
+		//Numbers are placeholders for the type_variant_id used for the specific part
+		Material postMaterial = getOptimalMaterial((int) Math.ceil(carport.getPostLength()), 101);
+		Material sideSternMaterial = getOptimalMaterial((int) Math.ceil(carport.getSideSternLength()), 102);
 		Material frontSternMaterial = getOptimalMaterial(carport.getFrontSternLength(), 102);
 		Material backSternMaterial = getOptimalMaterial(carport.getBackSternLength(), 102);
 		Material rafterMaterial = getOptimalMaterial(carport.getRafterLength(), 201);
 		Material purlinMaterial = getOptimalMaterial(carport.getPurlinLength(), 201);
 
-        carport.getPartsList().add(new PartLine(postMaterial, carport.getPostQuantity()));
-        carport.getPartsList().add(new PartLine(sideSternMaterial, carport.getSideSternQuantity()));
-        carport.getPartsList().add(new PartLine(frontSternMaterial, carport.getFrontSternQuantity()));
-        carport.getPartsList().add(new PartLine(backSternMaterial, carport.getBackSternQuantity()));
-        carport.getPartsList().add(new PartLine(rafterMaterial, carport.getRafterQuantity()));
-        carport.getPartsList().add(new PartLine(purlinMaterial, carport.getPurlinQuantity()));
-    }
+		carport.getPartsList().add(new PartLine(postMaterial, carport.getPostQuantity()));
+		carport.getPartsList().add(new PartLine(sideSternMaterial, carport.getSideSternQuantity()));
+		carport.getPartsList().add(new PartLine(frontSternMaterial, carport.getFrontSternQuantity()));
+		carport.getPartsList().add(new PartLine(backSternMaterial, carport.getBackSternQuantity()));
+		carport.getPartsList().add(new PartLine(rafterMaterial, carport.getRafterQuantity()));
+		carport.getPartsList().add(new PartLine(purlinMaterial, carport.getPurlinQuantity()));
+	}
 
 	private Material getOptimalMaterial(int fittedLength, int typeVariantID) throws DatabaseException {
 		List<Material> materials = carportMapper.getMaterialsByTypeVariantID(typeVariantID);
@@ -66,7 +69,7 @@ public class CarportService {
 
 		while (longEnoughMaterials.isEmpty()) {                 // If no materials were long enough, try again with higher quantity
 			quantity++;
-			int newFittedLength = (fittedLength)/quantity;  // Divide original fitted length with new quantity
+			int newFittedLength = (fittedLength) / quantity;  // Divide original fitted length with new quantity
 			longEnoughMaterials = getLongEnoughMaterials(materials, newFittedLength); // Try again with new fitted length
 		}
 
@@ -126,6 +129,10 @@ public class CarportService {
 	private int calcPurlinLength(Carport carport) {
 		double[] sternDimensions = carport.getSternDimensions(); // Index 0 should be the thickness of the board
 		return carport.getDepth() - ((int) (2 * sternDimensions[0])); // Will this always be an integer?
+	}
+
+	private int calcPurlinQuantity(Carport carport) {
+		return calcPostsWidth(carport);
 	}
 
 	private int calcRafterLength(Carport carport) {

@@ -235,6 +235,7 @@ class CarportServiceTest {
 		double expectedPostLength = 280.5;
 		int expectedRafterQuantity = 13;
 		int expectedRafterLength = 595;
+		int expectedPurlinQuantity = 2;
 		int expectedPurlinLength = 695;
 		int expectedFrontSternLength = 600;
 		int expectedBackSternLength = 595;
@@ -244,13 +245,14 @@ class CarportServiceTest {
 		assertEquals(expectedPostLength, carport.getPostLength());
 		assertEquals(expectedRafterQuantity, carport.getRafterQuantity());
 		assertEquals(expectedRafterLength, carport.getRafterLength());
+		assertEquals(expectedPurlinQuantity, carport.getPurlinQuantity());
 		assertEquals(expectedPurlinLength, carport.getPurlinLength());
 		assertEquals(expectedFrontSternLength, carport.getFrontSternLength());
 		assertEquals(expectedBackSternLength, carport.getBackSternLength());
 		assertEquals(expectedSideSternLength, carport.getSideSternLength());
 	}
 
-@Test
+	@Test
 	public void createCarportD1100W360H270() {
 		order = new Order(1100, 360, 270);
 		carport = carportService.createCarport(order);
@@ -260,6 +262,7 @@ class CarportServiceTest {
 		double expectedPostLength = 340.5;
 		int expectedRafterQuantity = 20;
 		int expectedRafterLength = 355;
+		int expectedPurlinQuantity = 2;
 		int expectedPurlinLength = 1095;
 		int expectedFrontSternLength = 360;
 		int expectedBackSternLength = 355;
@@ -269,22 +272,24 @@ class CarportServiceTest {
 		assertEquals(expectedPostLength, carport.getPostLength());
 		assertEquals(expectedRafterQuantity, carport.getRafterQuantity());
 		assertEquals(expectedRafterLength, carport.getRafterLength());
+		assertEquals(expectedPurlinQuantity, carport.getPurlinQuantity());
 		assertEquals(expectedPurlinLength, carport.getPurlinLength());
 		assertEquals(expectedFrontSternLength, carport.getFrontSternLength());
 		assertEquals(expectedBackSternLength, carport.getBackSternLength());
 		assertEquals(expectedSideSternLength, carport.getSideSternLength());
 	}
 
-@Test
+	@Test
 	public void createCarportD720W1080H240() {
 		order = new Order(720, 1080, 240);
 		carport = carportService.createCarport(order);
 
-	int expectedPostQuantity = 9;
+		int expectedPostQuantity = 9;
 		double expectedPostLength = 310.5;
 		int expectedRafterQuantity = 13;
 		int expectedRafterLength = 1075;
 		int expectedPurlinLength = 715;
+		int expectedPurlinQuantity = 3;
 		int expectedFrontSternLength = 1080;
 		int expectedBackSternLength = 1075;
 		double expectedSideSternLength = 717.5;
@@ -294,6 +299,7 @@ class CarportServiceTest {
 		assertEquals(expectedRafterQuantity, carport.getRafterQuantity());
 		assertEquals(expectedRafterLength, carport.getRafterLength());
 		assertEquals(expectedPurlinLength, carport.getPurlinLength());
+		assertEquals(expectedPurlinQuantity, carport.getPurlinQuantity());
 		assertEquals(expectedFrontSternLength, carport.getFrontSternLength());
 		assertEquals(expectedBackSternLength, carport.getBackSternLength());
 		assertEquals(expectedSideSternLength, carport.getSideSternLength());

@@ -24,7 +24,7 @@ public class Carport {
 
 	private int postQuantity;
 	private double postLength;
-	private int purlinQuantity = 2;	// I think it'll always be 2
+	private int purlinQuantity;
 	private int purlinLength; // Depth - 2 * sternDimensions[0]
 	private int rafterQuantity;
 	private int rafterLength; // Width - 2 * sternDimensions[0]
