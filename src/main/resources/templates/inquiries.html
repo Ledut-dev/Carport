@@ -29,9 +29,14 @@
       <p th:text="${order.salePrice}+ ' kr.'"></p>
     </div>
 
-    <div th:if="${inquiriesList.isEmpty()}">
+    <div class="empty-list-information" th:if="${inquiriesList.isEmpty()}">
       <p>Alle ordrer er behandlet</p>
     </div>
+
+    <div class="empty-list-information" th:if="${errorMessage != null and !errorMessage.isEmpty()}">
+      <p th:text="${errorMessage}"></p>
+    </div>
+
 </div>
 
 

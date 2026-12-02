@@ -20,12 +20,9 @@ public class OrderService {
     public void createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phonenumber) throws DatabaseException {
     }
 
-    public List<OrderCustomerDTO> allInquiriesSummaries (){
-        try{
-        return orderMapper.getOrderSummariesByStatus(Orderstatus.INQUIRY);
-        } catch (DatabaseException e) {
-
-        }
+    public List<OrderCustomerDTO> allInquiriesSummaries () throws DatabaseException{
+        List <OrderCustomerDTO> inquiriesList;
+        return inquiriesList = orderMapper.getOrderSummariesByStatus(Orderstatus.INQUIRY);
         }
 
 
