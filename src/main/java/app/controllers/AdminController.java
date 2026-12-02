@@ -2,35 +2,59 @@ package app.controllers;
 
 import app.entities.Admin;
 import app.exceptions.AdminLoginException;
+import app.DTO.OrderCustomerDimensionsDTO;
 import app.exceptions.DatabaseException;
 import app.persistence.ConnectionPool;
 import app.services.AdminService;
+import app.services.OrderService;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
-import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class AdminController {
-    ConnectionPool connectionPool;
-    AdminService adminService;
+    private ConnectionPool connectionPool;
+    private OrderService orderService;
+    private AdminService adminService;
 
 
-    public AdminController(ConnectionPool connectionPool){
-        this.connectionPool=connectionPool;
-        this.adminService=new AdminService(connectionPool);
+    public AdminController(ConnectionPool connectionPool) {
+        this.connectionPool = connectionPool;
+        orderService = new OrderService(connectionPool);
+        adminService = new AdminService(connectionPool);
 
     }
 
-    public void setRoutes(JavalinConfig config){
+
+    public void setRoutes(JavalinConfig config) {
         config.routes.get("/login", ctx -> renderLogin(ctx));
         config.routes.post("/login", ctx -> login(ctx));
 
         config.routes.get("/change-user", ctx -> changeUser(ctx));
+
+        config.routes.get("all-inquiries", ctx -> renderInquiries(ctx) );
     }
+
+
 
     private void renderLogin(Context ctx) {
         ctx.render("/login");
     }
 
+    private void renderInquiries(Context ctx) {
+        List<OrderCustomerDimensionsDTO> inquiriesList=new ArrayList<>();
+        try {
+            inquiriesList = orderService.allInquiriesSummaries();//gets a list of OrderCustomerDTO objects from orders with status INQEURY
+                                                                //if list is empty is handled in frontend
+        } catch (DatabaseException e) {
+            ctx.attribute ("errorMessage", e.getMessage());     //original databaseException message saved as attribute
+        }
+
+        ctx.attribute("inquiriesList", inquiriesList);
+
+        ctx.render("inquiries");
+    }
 
     public void login (Context ctx){
 

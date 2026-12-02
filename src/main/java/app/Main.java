@@ -1,5 +1,6 @@
 package app;
 
+import app.controllers.AdminController;
 import app.controllers.OrderController;
 import app.persistence.ConnectionPool;
 import app.configuration.ThymeleafConfig;
@@ -23,6 +24,10 @@ public class Main {
             config.fileRenderer(new JavalinThymeleaf(ThymeleafConfig.templateEngine()));
             OrderController orderController = new OrderController(connectionPool);
             orderController.setRoutes(config);
+
+            AdminController adminController = new AdminController(connectionPool);
+            adminController.setRoutes(config);
+
         }).start(7070);
 
     }
