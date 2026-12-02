@@ -38,10 +38,10 @@ specifies 2 decimals, then lastly specifies a POINT (.) as our thousand seperato
 <div id="suggested-price" th:text="|Foreslået pris: ${#numbers.formatDecimal(order.suggestedPrice, 1, 'COMMA', 2, 'POINT')}|">Foreslået pris</div>
 <br>
 
-<div id="sale-price" th:text="|Prisforslag ved salg: ${#numbers.formatDecimal(order.salePrice, 1, 'COMMA', 2, 'POINT')}|">Pris uden moms</div>
+<div id="sale-price" th:text="|Pris uden moms: ${#numbers.formatDecimal(order.salePrice, 1, 'COMMA', 2, 'POINT')}|">Pris uden moms</div>
 <br>
 
-<div id="sale-price-vat" th:text="|Prisforslag ved salg: ${#numbers.formatDecimal(order.salePrice * 1.25, 1, 'COMMA', 2, 'POINT')}|">Pris med moms</div>
+<div id="sale-price-vat" th:text="|Pris med moms: ${#numbers.formatDecimal(order.salePrice * 1.25, 1, 'COMMA', 2, 'POINT')}|">Pris med moms</div>
 
 <div id="contribution-ratio" th:text="|Dækningsgrad: ${#numbers.formatDecimal(((order.salePrice - order.carport.totalCostPrice) / order.salePrice) * 100, 1, 'COMMA', 2, 'POINT')} %|"></div>
 
