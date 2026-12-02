@@ -1,5 +1,6 @@
 package app.services;
 
+import app.DTO.OrderCustomerDTO;
 import app.exceptions.DatabaseException;
 import app.entities.Order;
 import app.entities.Orderstatus;
@@ -19,8 +20,12 @@ public class OrderService {
     public void createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phonenumber) throws DatabaseException {
     }
 
-    public List<Order> allInquiriesSummaries (){
+    public List<OrderCustomerDTO> allInquiriesSummaries (){
+        try{
         return orderMapper.getOrderSummariesByStatus(Orderstatus.INQUIRY);
+        } catch (DatabaseException e) {
+
+        }
         }
 
 

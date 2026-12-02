@@ -4,7 +4,7 @@ border-bottom: 3px solid darkblue;
 
 .inquiry{
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
 
     outline: 1px solid blue; /*change color */
 

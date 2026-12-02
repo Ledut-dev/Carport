@@ -16,6 +16,7 @@
     <p>Areal</p>
     <p>Kunde e-mail</p>
     <p>Estimeret pris</p>
+    <p>Tilbudt pris</p>
   </div>
 
   <div class="orders">
@@ -25,6 +26,7 @@
       <p th:text="${order.area}+' kvm'"></p>
       <p th:text="${order.customer.email}"></p>
       <p th:text="${order.suggestedPrice}+ ' kr.'"></p>
+      <p th:text="${order.salePrice}+ ' kr.'"></p>
     </div>
 
     <div th:if="${inquiriesList.isEmpty()}">
