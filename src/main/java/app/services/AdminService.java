@@ -16,34 +16,16 @@ public class AdminService {
             this.adminMapper = new AdminMapper(connectionPool);
         }
 
-
-
-        public Admin adminLogin(int id, String password) throws AdminLoginException{
-            Admin admin;
-            try {
-                return admin = adminMapper.getAdminByIdAndPassword(id, password);
-            } catch (DatabaseException d) {
-                throw new AdminLoginException("fejl ved login");
-            }
+        public Admin adminLogin(int id, String password) throws DatabaseException, AdminLoginException{
+            Admin admin = adminMapper.getAdminByIdAndPassword(id, password);
+            if (admin==null){
+                throw new AdminLoginException("forkert medarbejder ID eller password");
+            } return admin;
         }
 
 
-        public void login (Context ctx){
-
-            ctx.formParam...
-
-            try{
-            Admin admin = adminService.adminLogin(id, password);
-            ctx.sessionAttribute("currentAdmin", admin);
-            } catch (AdminLoginException a){
-                ctx.attribute("errorMessage", a.getMessage());
-                ctx.render(login);
-            }
-
-            ctx.render(admin-Homepage);
 
 
-        }
 
 
 }

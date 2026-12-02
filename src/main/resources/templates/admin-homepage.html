@@ -9,10 +9,10 @@
 </head>
 <body>
 
-<span th:text="${'Du er nu logget ind som: '+session.admin.name}">Du er logget ind som</span>
+<span th:if="${session.admin != null}" th:text="${'Du er nu logget ind som: '+session.admin.name}"></span> <!--could apply admin check to the whole HTML, showing nothing if admin=null-->
 
-<form type="GET" action="/login">
-    <button type="submit">Skift bruger</button>
+<form type="GET" action="/change-user">
+    <button type="submit" title="Du bliver logget ud!">Skift bruger</button> <!-- debating whether to make this as a custom tooltip to get rid of browser delay, but for now I think it is out of scope -->
 </form>
 
 <div class="admin-options-container">
