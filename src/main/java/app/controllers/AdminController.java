@@ -21,7 +21,8 @@ public class AdminController {
 
 
     public void setRoutes(JavalinConfig config) {
-        config.routes.get("allInquiries", ctx -> renderInquiries(ctx) );
+
+        config.routes.get("all-inquiries", ctx -> renderInquiries(ctx) );
     }
 
 

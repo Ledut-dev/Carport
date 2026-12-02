@@ -15,7 +15,9 @@ class OrderTest {
     @Test
     void getArea() {
         Customer customer1 = new Customer(1, "olga@mail.dk");
-        Order order1 = new Order(10, LocalDate.of(2026, 11, 30), 500.00, 200, 200, customer1);
+        Order order1 = new Order();
+        order1.setDepth(200);
+        order1.setWidth(200);
 
         assertEquals(4, order1.getArea());
     }

@@ -12,15 +12,8 @@ public class Order {
     private Customer customer;
 
 
-    public Order(int id, LocalDate date, double suggestedPrice, int width, int depth, Customer customer) {//used for simple overview. sort by Orderstatus
-    this.id=id;
-    this.date=date;
-    this.suggestedPrice=suggestedPrice;
-    this.width=width;
-    this.depth=depth;
-    this.customer=customer;
-    }
-
+    public double getArea(){
+        return (double) (this.width * this.depth) /10000;} //returns as sqm
 
     public int getId() {
         return id;
@@ -62,7 +55,5 @@ public class Order {
 
     public void setDepth(int depth) {this.depth = depth;}
 
-    public double getArea(){
-        return (double) (this.width * this.depth) /10000;} //returns as sqm
 
 }

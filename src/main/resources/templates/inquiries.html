@@ -10,7 +10,7 @@
 <body>
 
 <div class="orders">
-  <div  class="inquery">
+  <div  class="inquiry">
     <p>Bestillings dato</p>
     <p>Ordre id</p>
     <p>Areal</p>
@@ -19,7 +19,7 @@
   </div>
 
   <div class="orders">
-    <div th:if="${!inquiriesList.isEmpty()} "class="inquery" th:each="order : ${inquiriesList}" th:data-id="${order.id}">
+    <div th:if="${!inquiriesList.isEmpty()} "class="inquiry" th:each="order : ${inquiriesList}" th:data-id="${order.id}">
       <p th:text="${#temporals.format(order.date, 'dd.MM.yyyy')}">Bestillings dato</p>
       <p th:text="${order.id}"></p>
       <p th:text="${order.area}+' kvm'"></p>

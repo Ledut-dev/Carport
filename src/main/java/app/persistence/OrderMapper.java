@@ -1,8 +1,10 @@
 package app.persistence;
 
+import app.DTO.OrderCustomerDTO;
 import app.entities.Customer;
 import app.entities.Order;
 import app.entities.Orderstatus;
+import app.exceptions.DatabaseException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -26,11 +28,10 @@ public class OrderMapper {
 
 
 
-    public List<Order> getOrderSummariesByStatus (Orderstatus status){
-        List <Order> allOrdersByStatus = new ArrayList<>();
+    public List<OrderCustomerDTO> getOrderSummariesByStatus (Orderstatus status) throws DatabaseException{
+        List <OrderCustomerDTO> allOrdersByStatus = new ArrayList<>();
         String query= """                                                           
-                SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price
-                        c.id, c.email
+                SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price, c.email
                 FROM orders o
                 JOIN customers c ON o.customer_id = c.id 
                 WHERE o.status = ?
@@ -44,28 +45,24 @@ public class OrderMapper {
             try (ResultSet rs = stm.executeQuery();) {
                 while (rs.next()) {
                     int orderId = rs.getInt("id");
+                    LocalDate orderDate = rs.getDate("order_date").toLocalDate();
+                    int width = rs.getInt("width");
+                    int depth = rs.getInt("depth");
+                    double suggestedPrice = rs.getDouble("suggested_price");
                     int customerId = rs.getInt("customer_id");
                     String email = rs.getString("email");
-                    int width = rs.getInt("depth");
-                    int depth = rs.getInt("width");
-                    LocalDate date = rs.getDate("order_date").toLocalDate();
-                    double suggestedPrice = rs.getDouble("price");
 
+                    OrderCustomerDTO orderCustomerDTO = new OrderCustomerDTO(orderId, orderDate, suggestedPrice, width, depth, customerId, email);
 
-                    Customer customer = new Customer(customerId, email);  //maybe a little flimsy? should I validate through service or is this ok?
-
-                    Order order = new Order(orderId, date, suggestedPrice, width, depth, customer);
-
-                    allOrdersByStatus.add(order);
-
+                    allOrdersByStatus.add(orderCustomerDTO);
                 }
             }
         } catch (SQLException e) {
             logger.error(e.getMessage());
             throw new DatabaseException("Fejl ved søgning efter ordre");
         }
-
         return allOrdersByStatus;
     }
+
 
 }
