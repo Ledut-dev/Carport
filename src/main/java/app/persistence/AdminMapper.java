@@ -43,7 +43,7 @@ public class AdminMapper {
                         String name = rs.getString("name");
                         String email = rs.getString("email");
 
-                        admin = new Admin(adminId, name, email);
+                        admin = new Admin(adminId, name, email); //OBS we have noted phonenumber in classdiagram, but not in ERD?
                         }
                     }
             } catch (SQLException e) {
