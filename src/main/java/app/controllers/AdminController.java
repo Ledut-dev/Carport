@@ -1,8 +1,7 @@
 package app.controllers;
 
 
-import app.DTO.OrderCustomerDTO;
-import app.entities.Order;
+import app.DTO.OrderCustomerDimensionsDTO;
 import app.exceptions.DatabaseException;
 import app.persistence.ConnectionPool;
 import app.services.OrderService;
@@ -33,7 +32,7 @@ public class AdminController {
 
 
     private void renderInquiries(Context ctx) {
-        List<OrderCustomerDTO> inquiriesList=new ArrayList<>();
+        List<OrderCustomerDimensionsDTO> inquiriesList=new ArrayList<>();
         try {
             inquiriesList = orderService.allInquiriesSummaries();//gets a list of OrderCustomerDTO objects from orders with status INQEURY
                                                                 //if list is empty is handled in frontend

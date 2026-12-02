@@ -1,8 +1,7 @@
 package app.services;
 
-import app.DTO.OrderCustomerDTO;
+import app.DTO.OrderCustomerDimensionsDTO;
 import app.exceptions.DatabaseException;
-import app.entities.Order;
 import app.entities.Orderstatus;
 import app.persistence.ConnectionPool;
 import app.persistence.OrderMapper;
@@ -20,8 +19,8 @@ public class OrderService {
     public void createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phonenumber) throws DatabaseException {
     }
 
-    public List<OrderCustomerDTO> allInquiriesSummaries () throws DatabaseException{
-        List <OrderCustomerDTO> inquiriesList;
+    public List<OrderCustomerDimensionsDTO> allInquiriesSummaries () throws DatabaseException{
+        List <OrderCustomerDimensionsDTO> inquiriesList;
         return inquiriesList = orderMapper.getOrderSummariesByStatus(Orderstatus.INQUIRY);
         }
 

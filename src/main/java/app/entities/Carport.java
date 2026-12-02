@@ -49,6 +49,9 @@ public class Carport {
 
 	// === Methods ===
 
+	public double getArea(){
+		return (double) (this.width * this.depth) /10000;} //returns as sqm
+
 	// === Getters/Setters ===
 
 	public int getWidth() {

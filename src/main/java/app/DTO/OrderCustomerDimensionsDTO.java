@@ -2,7 +2,7 @@ package app.DTO;
 
 import java.time.LocalDate;
 
-public class OrderCustomerDTO {
+public class OrderCustomerDimensionsDTO {
     private int orderId;
     private LocalDate orderDate;
     private double suggestedPrice;
@@ -12,7 +12,7 @@ public class OrderCustomerDTO {
     private int customerId;
     private String email;
 
-    public OrderCustomerDTO (int orderId, LocalDate orderDate, double suggestedPrice, int width, int depth, int customerId, String email){
+    public OrderCustomerDimensionsDTO(int orderId, LocalDate orderDate, double suggestedPrice, int width, int depth, int customerId, String email){
         this.orderId=orderId;
         this.orderDate=orderDate;
         this.suggestedPrice=suggestedPrice;

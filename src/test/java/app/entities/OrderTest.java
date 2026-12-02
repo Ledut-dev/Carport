@@ -14,10 +14,9 @@ class OrderTest {
 
     @Test
     void getArea() {
-        Customer customer1 = new Customer(1, "olga@mail.dk");
-        Order order1 = new Order(200, 200, 200);
+        Carport carport = new Carport(200, 200, 200);
 
 
-        assertEquals(4, order1.getArea());
+        assertEquals(4, carport.getArea());
     }
 }

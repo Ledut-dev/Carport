@@ -1,8 +1,6 @@
 package app.persistence;
 
-import app.DTO.OrderCustomerDTO;
-import app.entities.Customer;
-import app.entities.Order;
+import app.DTO.OrderCustomerDimensionsDTO;
 import app.entities.Orderstatus;
 import app.exceptions.DatabaseException;
 import org.slf4j.Logger;
@@ -28,8 +26,8 @@ public class OrderMapper {
 
 
 
-    public List<OrderCustomerDTO> getOrderSummariesByStatus (Orderstatus status) throws DatabaseException{
-        List <OrderCustomerDTO> allOrdersByStatus = new ArrayList<>();
+    public List<OrderCustomerDimensionsDTO> getOrderSummariesByStatus (Orderstatus status) throws DatabaseException{
+        List <OrderCustomerDimensionsDTO> allOrdersByStatus = new ArrayList<>();
         String query= """                                                           
                 SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price, c.email
                 FROM orders o
@@ -52,9 +50,9 @@ public class OrderMapper {
                     int customerId = rs.getInt("customer_id");
                     String email = rs.getString("email");
 
-                    OrderCustomerDTO orderCustomerDTO = new OrderCustomerDTO(orderId, orderDate, suggestedPrice, width, depth, customerId, email);
+                    OrderCustomerDimensionsDTO orderCustomerDimensionsDTO = new OrderCustomerDimensionsDTO(orderId, orderDate, suggestedPrice, width, depth, customerId, email);
 
-                    allOrdersByStatus.add(orderCustomerDTO);
+                    allOrdersByStatus.add(orderCustomerDimensionsDTO);
                 }
             }
         } catch (SQLException e) {
