@@ -234,4 +234,14 @@ public class Carport {
 	public void setPurlinLength(int purlinLength) {
 		this.purlinLength = purlinLength;
 	}
+
+	public double getTotalCostPrice(){
+		double totalCostPrice = 0;
+
+		for (PartLine pl : partsList){
+			totalCostPrice += pl.getMaterial().getCost();
+		}
+
+		return totalCostPrice;
+	}
 }

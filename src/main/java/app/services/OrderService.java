@@ -52,7 +52,7 @@ public class OrderService {
         //Then calls our customerMapper to fetch the customer associated with said order id, and sets the returned customer as our customer in the order.
         CustomerMapper customerMapper = new CustomerMapper(connectionPool);
         //This could be changed to calling customerService, which then calls the customerMappers getCustomerByOrderId()
-        //getCustomerByOrderId() is not yet implemented, seems fitting to do for US-7
+        //getCustomerByOrderId() is not yet implemented.
         Customer customer = customerMapper.getCustomerByOrderId();
         order.setCustomer(customer);
 
