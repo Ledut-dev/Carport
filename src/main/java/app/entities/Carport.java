@@ -49,9 +49,19 @@ public class Carport {
 
 	// === Methods ===
 
-	public double getArea(){
-		return (double) (this.width * this.depth) /10000;} //returns as sqm
+	public double getArea() {
+		return (double) (this.width * this.depth) / 10000;
+	} //returns as sqm
 
+	public double getTotalCostPrice() {
+		double totalCostPrice = 0;
+
+		for (PartLine pl : partsList) {
+			totalCostPrice += pl.getMaterial().getCost();
+		}
+
+		return totalCostPrice;
+	}
 	// === Getters/Setters ===
 
 	public int getWidth() {
@@ -238,13 +248,4 @@ public class Carport {
 		this.purlinLength = purlinLength;
 	}
 
-	public double getTotalCostPrice(){
-		double totalCostPrice = 0;
-
-		for (PartLine pl : partsList){
-			totalCostPrice += pl.getMaterial().getCost();
-		}
-
-		return totalCostPrice;
-	}
 }
