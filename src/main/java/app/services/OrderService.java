@@ -1,72 +1,77 @@
 package app.services;
 
 import app.entities.*;
+import app.DTO.OrderCustomerDimensionsDTO;
 import app.exceptions.DatabaseException;
 import app.persistence.CarportMapper;
 import app.persistence.ConnectionPool;
 import app.persistence.CustomerMapper;
 import app.persistence.OrderMapper;
 
+import java.util.List;
+
 public class OrderService {
-    private ConnectionPool connectionPool;
-    private OrderMapper orderMapper;
+	private ConnectionPool connectionPool;
+	private OrderMapper orderMapper;
 
-    public OrderService(ConnectionPool connectionPool) {
-        this.connectionPool = connectionPool;
-        this.orderMapper = new OrderMapper(connectionPool);
-    }
+	public OrderService(ConnectionPool connectionPool) {
+		this.connectionPool = connectionPool;
+		this.orderMapper = new OrderMapper(connectionPool);
+	}
 
-    public Order createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phone) throws DatabaseException {
-        CustomerService customerService = new CustomerService(connectionPool);
-        CarportService carportService = new CarportService(connectionPool);
+	public Order createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phone) throws DatabaseException {
+		CustomerService customerService = new CustomerService(connectionPool);
+		CarportService carportService = new CarportService(connectionPool);
 
-        Order order = new Order(Status.INQUIRY);
+		Order order = new Order(Status.INQUIRY);
 
-        //Possible we should call a userService.getCustomerByEmail first, to check if customer already exists.
-        //Also possible to do the moment we try and save a customer - in that case not touching the customers table if the user/email already exists, but instead mapping the customer from the DB.
-        Customer customer = customerService.createCustomer();
+		//Possible we should call a userService.getCustomerByEmail first, to check if customer already exists.
+		//Also possible to do the moment we try and save a customer - in that case not touching the customers table if the user/email already exists, but instead mapping the customer from the DB.
+		Customer customer = customerService.createCustomer();
 
-        //Set the customer on our order.
-        order.setCustomer(customer);
+		//Set the customer on our order.
+		order.setCustomer(customer);
 
-        //createCarport is not implemented yet.
-        Carport carport = carportService.createCarport(depth, width, height);
+		//createCarport is not implemented yet.
+		Carport carport = carportService.createCarport(depth, width, height);
 
-        //After carport has been created, and calcs have been run during creation, the carport is then set on our order.
-        order.setCarport(carport);
+		//After carport has been created, and calcs have been run during creation, the carport is then set on our order.
+		order.setCarport(carport);
 
-        //Full order is then saved to our DB via saveOrder.
-        //orderId is then set in the same call. orderMapper.saveOrder returns the id assigned to the created order by our DB serial.
-        //Could have this call a separate method in OrderService called saveOrder instead of directly calling the mapper.
-        order.setId(orderMapper.saveOrder(order));
+		//Full order is then saved to our DB via saveOrder.
+		//orderId is then set in the same call. orderMapper.saveOrder returns the id assigned to the created order by our DB serial.
+		//Could have this call a separate method in OrderService called saveOrder instead of directly calling the mapper.
+		order.setId(orderMapper.saveOrder(order));
 
-        return order;
-    }
+		return order;
+	}
 
+	public List<OrderCustomerDimensionsDTO> allInquiriesSummaries() throws DatabaseException {
+		List<OrderCustomerDimensionsDTO> inquiriesList;
+		return inquiriesList = orderMapper.getOrderSummariesByStatus(Orderstatus.INQUIRY);
+	}
 
-    public Order getOrderById(int id) throws DatabaseException {
-        OrderWithDimensionsDTO orderWithDimensions = orderMapper.getOrderById(id);
-        //Creates a "bare-bones" order from an order id, with just depth, width, height, date, status, salePrice and suggestPrice.
-        Order order = orderWithDimensions.getOrder();
+	public Order getOrderById(int id) throws DatabaseException {
+		OrderWithDimensionsDTO orderWithDimensions = orderMapper.getOrderById(id);
+		//Creates a "bare-bones" order from an order id, with just depth, width, height, date, status, salePrice and suggestPrice.
+		Order order = orderWithDimensions.getOrder();
 
-        //Then calls our customerMapper to fetch the customer associated with said order id, and sets the returned customer as our customer in the order.
-        CustomerMapper customerMapper = new CustomerMapper(connectionPool);
-        //This could be changed to calling customerService, which then calls the customerMappers getCustomerByOrderId()
-        //getCustomerByOrderId() is not yet implemented.
-        Customer customer = customerMapper.getCustomerByOrderId();
-        order.setCustomer(customer);
+		//Then calls our customerMapper to fetch the customer associated with said order id, and sets the returned customer as our customer in the order.
+		CustomerMapper customerMapper = new CustomerMapper(connectionPool);
+		//This could be changed to calling customerService, which then calls the customerMappers getCustomerByOrderId()
+		//getCustomerByOrderId() is not yet implemented.
+		Customer customer = customerMapper.getCustomerByOrderId();
+		order.setCustomer(customer);
 
-        //Then calls our carportMapper to fetch the order_lines/partLines associated with said order id, creating
-        CarportMapper carportMapper = new CarportMapper(connectionPool);
-        //This could be changed to calling carportService, which then calls the carportMappers getPartLinesByOrderId()
-        Carport carport = new Carport(orderWithDimensions.getDepth(), orderWithDimensions.getWidth(), orderWithDimensions.getHeight());
-        carport.setPartsList(carportMapper.getPartLinesByOrderId(id));
-        order.setCarport(carport);
+		//Then calls our carportMapper to fetch the order_lines/partLines associated with said order id, creating
+		CarportMapper carportMapper = new CarportMapper(connectionPool);
+		//This could be changed to calling carportService, which then calls the carportMappers getPartLinesByOrderId()
+		Carport carport = new Carport(orderWithDimensions.getDepth(), orderWithDimensions.getWidth(), orderWithDimensions.getHeight());
+		carport.setPartsList(carportMapper.getPartLinesByOrderId(id));
+		order.setCarport(carport);
 
-        return order;
-    }
-
-
+		return order;
+	}
 
 
 }

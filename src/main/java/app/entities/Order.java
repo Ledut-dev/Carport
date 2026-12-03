@@ -3,61 +3,76 @@ package app.entities;
 import java.time.LocalDate;
 
 public class Order {
-    private int id;
-    private LocalDate date;
-    private Status status;
-    private Carport carport;
-    private double salePrice;
-    private double suggestedPrice;
-    private Customer customer;
+	private int id;
+	private LocalDate date;
+	private Status status;
+	private Carport carport;
+	private double salePrice;
+	private double suggestedPrice;
+	private Customer customer;
 
-    public Order(int id, LocalDate date, Status status, double salePrice, double suggestedPrice) {
-        this.id = id;
-        this.date = date;
-        this.status = status;
-        this.salePrice = salePrice;
-        this.suggestedPrice = suggestedPrice;
-    }
+	public Order(int id, LocalDate date, Status status, double salePrice, double suggestedPrice) {
+		this.id = id;
+		this.date = date;
+		this.status = status;
+		this.salePrice = salePrice;
+		this.suggestedPrice = suggestedPrice;
+	}
 
-    //Secondary constructer that DOESN'T take an id, LocalDate, salePrice, or suggestedPrice. Used when creating an Order for the first time, setting the LocalDate to the current LocalDate.
-    //The order gets an id the moment it's saved in our database, since it's dependent on how many other orders already exist.
-    public Order(Status status) {
-        this.date = LocalDate.now();
-        this.status = status;
-    }
+	//Secondary constructer that DOESN'T take an id, LocalDate, salePrice, or suggestedPrice. Used when creating an Order for the first time, setting the LocalDate to the current LocalDate.
+	//The order gets an id the moment it's saved in our database, since it's dependent on how many other orders already exist.
+	public Order(Status status) {
+		this.date = LocalDate.now();
+		this.status = status;
+	}
 
-    public Customer getCustomer(){
-        return this.customer;
-    }
+	public int getId() {
+		return id;
+	}
 
-    public void setCustomer(Customer customer){
-        this.customer = customer;
-    }
+	public void setId(int id) {
+		this.id = id;
+	}
 
-    public Carport getCarport(){
-        return this.carport;
-    }
+	public LocalDate getDate() {
+		return this.date;
+	}
 
-    public void setCarport(Carport carport){
-        this.carport = carport;
-    }
+	public void setDate(LocalDate date) {
+		this.date = date;
+	}
 
-    public void setId(int id){
-        this.id = id;
-    }
+	public String getStatus() {
+		return String.valueOf(status);
+	}
 
-    public String getStatus(){
-        return String.valueOf(status);
-    }
+	public Carport getCarport() {
+		return this.carport;
+	}
 
-    public LocalDate getDate(){
-        return this.date;
-    }
+	public void setCarport(Carport carport) {
+		this.carport = carport;
+	}
 
-    public double getSalePrice() {
-        return this.salePrice;
-    }
-    public double getSuggestedPrice() {
-        return this.suggestedPrice;
-    }
+	public double getSalePrice() {
+		return this.salePrice;
+	}
+
+	public double getSuggestedPrice() {
+		return suggestedPrice;
+	}
+
+	public void setSuggestedPrice(double suggestedPrice) {
+		this.suggestedPrice = suggestedPrice;
+	}
+
+	public Customer getCustomer() {
+		return this.customer;
+	}
+
+	public void setCustomer(Customer customer) {
+		this.customer = customer;
+	}
+
+
 }
