@@ -32,9 +32,11 @@
                   th:text="${order.suggestedPrice} + ' kr.'">Prisforslag</span></td>
         <td><span th:if="${order.price != null}" th:text="${order.price} + ' kr.'">Pris</span></td>
         <td>
-            <button id="inquiry-button" aria-label="Gå til forespørgsel" type="button">
-                <i class="fa fa-external-link"></i>
-            </button>
+            <form method="get" action="/">
+                <button id="inquiry-button" aria-label="Gå til forespørgsel" type="submit">
+                    <i class="fa fa-external-link"></i>
+                </button>
+            </form>
         </td>
     </tr>
     </tbody>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ordredetaljer</title>
+    <link rel="stylesheet" href="css/color.css">
+    <link rel="stylesheet" href="css/tab-box-style.css">
+
+    <script src="js/order-overview.js" defer></script>
+</head>
+<body>
+
+<div class="tab-box">
+
+    <!-- role = screenreader info
+    aria : accecible rich internet aplications
+    aria-selected = sscreenreader info, screenreader cannot read classnames
+    data-tab : custom attribute, JavaScript(fx.) gets it via .tab -->
+
+    <div class="tab-buttons" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-1">Kunde</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-2">Dimensioner</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-3">Stykliste</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-4">Illustration</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-5">Resumé</button>
+    </div>
+
+    <div class="tab-content active" id="tab-1" role="tabpanel">
+        <h2>Kundeinfo</h2>
+        <br>
+
+        <div class="customer-name" th:text="|Navn: ${order.customer.name}|"></div>
+        <div class="address" th:text="|Adresse: ${order.customer.address}, ${order.customer.zipCode}|"></div>
+        <div class="customer-phone" th:text="|Tlf.: ${order.customer.phone}|"></div>
+        <div class="customer-email" th:text="|E-mail: ${order.customer.email}|"></div>
+
+        <div th:if="${order.customer} == null" th:text="|${error} Kundeinfo er ikke tilgængeligt|"></div>
+    </div>
+    <div class="tab-content" id="tab-2" role="tabpanel">
+        <h2>Dimensioner</h2>
+        <br>
+
+        <div class="dimension" th:text="|Længde: ${order.depth} cm|"></div> // Did we go with 'længde' or 'dybde' for frontend?
+        <div class="dimension" th:text="|Bredde: ${order.width} cm|"></div>
+        <div class="dimension" th:text="|Højde: ${order.height} cm|"></div>
+        <br>
+
+        <div class="dimension" th:text="|Areal: ${order.area} kvm|"></div>
+
+        <div th:if="${order} == null" th:text="|${error} Mål er ikke tilgængelige.|"></div>
+    </div>
+    <div class="tab-content" id="tab-3" role="tabpanel">
+        <h2>Indhold til STYKLISTE fane.</h2>
+    </div>
+    <div class="tab-content" id="tab-4" role="tabpanel">
+        <h2>Indhold til ILLUSTRATION fane.</h2>
+    </div>
+    <div class="tab-content" id="tab-5" role="tabpanel">
+        <h2 th:text="|Ordre ${order.id}|"></h2>
+
+        <div class="customer-email" th:text="|E-mail: ${order.customer.email}|"></div>
+        <div class="address" th:text="|Adresse: ${order.customer.address}, ${order.customer.zipCode}|"></div>
+        <br>
+
+        <div class="dimension" id="depth" th:text="|Længde: ${order.carport.depth} cm|"></div>
+        <div class="dimension" id="width" th:text="|Bredde: ${order.carport.width} cm|"></div>
+        <div class="dimension" id="height" th:text="|Højde: ${order.carport.height} cm|"></div>
+        <br>
+
+        <div id="price" th:text="|Salgspris: ${order.price} kr.|"></div>
+        <div id="contribution-ratio" th:text="|Dækningsgrad: ${order.contributionRatio}%|"></div>
+        <br>
+
+        <form th:action="@{/orders/{id}/status(id=${order.id})}" method="post" th:if="${order.orderStatus == 'INQUIRY'}">
+            <input type="hidden" name="status" value="OFFERED"/>
+            <button type="submit">Send tilbud</button>
+        </form>
+
+        <p th:if="${order.orderStatus == 'OFFERED'}">Tilbud er afsendt.</p>
+
+        <p th:if="${order.orderStatus == 'PAID'}">Tilbud er accepteret of betalt.</p>
+
+        <p th:if="${error != null}" th:text="|${error} Tilbud kunne ikke sendes.|"></p>
+    </div>
+</div>
+
+
+</body>
+</html>
