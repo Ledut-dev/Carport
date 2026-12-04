@@ -66,7 +66,7 @@ public class AdminController {
             ctx.sessionAttribute("currentAdmin", admin);
         } catch (DatabaseException | AdminLoginException d){
             ctx.attribute("errorMessage", d.getMessage());
-            ctx.redirect("/login");
+            ctx.render("admin-homepage");
         }
         ctx.render("admin-homepage");
     }
