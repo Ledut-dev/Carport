@@ -36,7 +36,17 @@
         </form>
     </div>
     <div class="tab-content" id="tab-2" role="tabpanel">
-        <h2>Indhold til DIMENSIONER fane.</h2>
+        <h2>Dimensioner</h2>
+        <br>
+
+        <div class="dimension" th:text="|Længde: ${order.depth} cm|"></div> // Did we go with 'længde' or 'dybde' for frontend?
+        <div class="dimension" th:text="|Bredde: ${order.width} cm|"></div>
+        <div class="dimension" th:text="|Højde: ${order.height} cm|"></div>
+        <br>
+
+        <div class="dimension" th:text="|Areal: ${order.area} kvm|"></div>
+
+        <div th:if="${order} == null" th:text="|${error} Mål er ikke tilgængelige.|"></div>
     </div>
     <div class="tab-content" id="tab-3" role="tabpanel">
         <h2>Indhold til STYKLISTE fane.</h2>
