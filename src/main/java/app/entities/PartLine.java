@@ -4,7 +4,6 @@ public class PartLine {
     private String purpose;
     private Material material;
     private int quantity;
-    private double totalCost;
     private String description;
     private int intendedLength;
 

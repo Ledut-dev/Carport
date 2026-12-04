@@ -56,7 +56,7 @@ public class Carport {
 		return (double) (this.width * this.depth) / 10000;
 	} //returns as sqm
 
-	public double getTotalCostPrice() {
+	public double getTotalCost() {
 		double totalCostPrice = 0;
 
 		for (PartLine pl : partsList) {
