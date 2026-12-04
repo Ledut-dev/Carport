@@ -12,8 +12,8 @@ public class CustomerMapper {
     private static final Logger logger =
             LoggerFactory.getLogger(CustomerMapper.class);
 
-    public CustomerMapper(ConnectionPool connectionpool){
-        this.connectionPool = connectionpool;
+    public CustomerMapper(ConnectionPool connectionPool) {
+        this.connectionPool = connectionPool;
     }
 
     public Customer getCustomerByEmail(String email) throws DatabaseException {
@@ -49,8 +49,8 @@ public class CustomerMapper {
         return customer;
         }
 
-    // Method to be called in OrderMapper's getOrderByID(). This could potentially also be done in that method with a joint call
-    public Customer getCustomerByID(int id) throws DatabaseException {
+    // Method to be called in OrderMapper's getOrderById(). This could potentially also be done in that method with a joint call
+    public Customer getCustomerById(int id) throws DatabaseException {
         String query = """
             SELECT name, email, address, zip, phone
             FROM customers

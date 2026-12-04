@@ -55,8 +55,8 @@ public class CarportService {
         carport.getPartsList().add(getPartLine(carport.getPurlinLength(), 201, carport.getPurlinQuantity()));
     }
 
-    private PartLine getPartLine(int fittedLength, int typeVariantID, int quantity) throws DatabaseException {
-        List<Material> materials = carportMapper.getMaterialsByTypeVariantID(typeVariantID);
+    private PartLine getPartLine(int intendedLength, int typeVariantId, int quantity) throws DatabaseException {
+        List<Material> materials = carportMapper.getMaterialsByTypeVariantId(typeVariantId);
 
         int multiples = 0; // Multiples are repeatedly increased in order to try with more materials if none are long enough, so it needs to start at 0
 
@@ -65,8 +65,8 @@ public class CarportService {
 
         while (longEnoughMaterials.isEmpty()) {                 // If no materials were long enough, try again with higher multiples
             multiples++;
-            int newFittedLength = (fittedLength)/ multiples;  // Divide original fitted length with new multiples
-            longEnoughMaterials = getLongEnoughMaterials(materials, newFittedLength); // Try again with new fitted length
+            int newintendedLength = (intendedLength)/ multiples;  // Divide original intended length with new multiples
+            longEnoughMaterials = getLongEnoughMaterials(materials, newintendedLength); // Try again with new intended length
         }
 
         // Get shortest of remaining materials
@@ -80,10 +80,10 @@ public class CarportService {
         return new PartLine(optimal, multiples*quantity);
     }
 
-	private List<Material> getLongEnoughMaterials(List<Material> materials, int fittedLength) {
+	private List<Material> getLongEnoughMaterials(List<Material> materials, int intendedLength) {
 		List<Material> longEnoughMaterials = new ArrayList<>();
 		for (Material material : materials) {
-			if (material.getLength() >= fittedLength) {
+			if (material.getLength() >= intendedLength) {
 				longEnoughMaterials.add(material);
 			}
 		}

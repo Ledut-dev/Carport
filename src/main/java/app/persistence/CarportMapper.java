@@ -24,7 +24,7 @@ public class CarportMapper {
         this.connectionPool = connectionPool;
     }
 
-    public List<Material> getMaterialsByTypeVariantID(int typeVariantID) throws DatabaseException {
+    public List<Material> getMaterialsByTypeVariantId(int typeVariantId) throws DatabaseException {
         List<Material> materials = new ArrayList<>();
         String query = """
             SELECT m.id, t.description, v.width, v.height, m.length, m.cost
@@ -38,7 +38,7 @@ public class CarportMapper {
 
         try (Connection connection = connectionPool.getConnection();
              PreparedStatement stm = connection.prepareStatement(query)) {
-            stm.setInt(1, typeVariantID);
+            stm.setInt(1, typeVariantId);
 
             try (ResultSet rs = stm.executeQuery()) {
                 while (rs.next()) {
