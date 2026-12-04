@@ -16,8 +16,8 @@
         <th scope="col">Ordre-ID</th>
         <th scope="col">Areal</th>
         <th scope="col">Kunde e-mail</th>
-        <th scope="col">Estimeret pris</th>
-        <th scope="col">Tilbudt pris</th>
+        <th scope="col">Prisforslag</th>
+        <th scope="col">Pris</th>
         <th scope="col">Gå til forespørgsel</th>
     </tr>
     </thead>
@@ -29,8 +29,8 @@
         <td><span th:if="${order.getArea() != null}" th:utext="${order.getArea()} + ' m<sup>2</sup>'">Areal</span></td>
         <td><span th:if="${order.email != null}" th:text="${order.email}">Email</span></td>
         <td><span th:if="${order.suggestedPrice != null}"
-                  th:text="${order.suggestedPrice} + ' kr.'">Estimeret pris</span></td>
-        <td><span th:if="${order.salesPrice != null}" th:text="${order.salesPrice} + ' kr.'">Tilbudt pris</span></td>
+                  th:text="${order.suggestedPrice} + ' kr.'">Prisforslag</span></td>
+        <td><span th:if="${order.price != null}" th:text="${order.price} + ' kr.'">Pris</span></td>
         <td>
             <button id="inquiry-button" aria-label="Gå til forespørgsel" type="button">
                 <i class="fa fa-external-link"></i>
