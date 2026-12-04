@@ -1,16 +1,11 @@
 package app.persistence;
 
-import app.DTO.OrderWithDimensionsDTO;
 import app.entities.Customer;
-import app.entities.Order;
-import app.entities.PartLine;
-import app.entities.Status;
 import app.exceptions.DatabaseException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.sql.*;
-import java.time.LocalDate;
 
 public class CustomerMapper {
     ConnectionPool connectionPool;
@@ -21,8 +16,38 @@ public class CustomerMapper {
         this.connectionPool = connectionpool;
     }
 
-    public Customer getCustomerByEmail(String email) throws DatabaseException{
+    public Customer getCustomerByEmail(String email) throws DatabaseException {
         Customer customer = null;
+
+        String query = """
+				
+                SELECT id, name, address, zip
+				FROM customers
+				WHERE email = ?
+				""";
+
+        try (Connection connection = connectionPool.getConnection();
+             PreparedStatement stm = connection.prepareStatement(query)) {
+            stm.setString(1, email);
+
+            try (ResultSet rs = stm.executeQuery()) {
+                while (rs.next()) {
+                    int id = rs.getInt("id");
+                    String name = rs.getString("name");
+                    String address = rs.getString("address");
+                    String zip = rs.getString("zip");
+                    String phone = rs.getString("phone");
+
+                    customer = new Customer(id, email, name, address, zip, phone);
+                }
+            }
+        } catch (SQLException e) {
+            logger.error(e.getMessage());
+            throw new DatabaseException("Fejl under hentning af kunde");
+        }
+
+        return customer;
+        }
 
     // Method to be called in OrderMapper's getOrderByID(). This could potentially also be done in that method with a joint call
     public Customer getCustomerByID(int id) throws DatabaseException {
@@ -49,32 +74,6 @@ public class CustomerMapper {
             logger.error(e.getMessage());
             throw new DatabaseException("Kunden kunne ikke findes.");
         }
-            String query = """
-				SELECT id, name, address, zip
-				FROM customers
-				WHERE email = ?
-				""";
-
-            try (Connection connection = connectionPool.getConnection();
-                 PreparedStatement stm = connection.prepareStatement(query)) {
-                stm.setString(1, email);
-
-                try (ResultSet rs = stm.executeQuery()) {
-                    while (rs.next()) {
-                        int id = rs.getInt("id");
-                        String name = rs.getString("name");
-                        String address = rs.getString("address");
-                        String zip = rs.getString("zip");
-                        String phone = rs.getString("phone");
-
-                        customer = new Customer(id, email, name, address, zip, phone);
-                    }
-                }
-            } catch (SQLException e) {
-                logger.error(e.getMessage());
-                throw new DatabaseException("Fejl under hentning af kunde");
-            }
-
         return customer;
     }
 

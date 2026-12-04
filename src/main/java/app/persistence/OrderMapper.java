@@ -39,7 +39,7 @@ public class OrderMapper {
 			try (ResultSet rs = stm.executeQuery()) {
 				while (rs.next()) {
 					LocalDate date = rs.getDate("order_date").toLocalDate();
-					Status status = Status.valueOf(rs.getString("status"));
+					OrderStatus status = OrderStatus.valueOf(rs.getString("status"));
 					double salePrice = rs.getDouble("sale_price");
 					double suggestedPrice = rs.getDouble("suggested_price");
 					int depth = rs.getInt("depth");
