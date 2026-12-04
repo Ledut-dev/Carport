@@ -24,16 +24,15 @@ public class OrderService {
 		CustomerService customerService = new CustomerService(connectionPool);
 		CarportService carportService = new CarportService(connectionPool);
 
-		Order order = new Order(Status.INQUIRY);
+		Order order = new Order(OrderStatus.INQUIRY);
 
 		//Possible we should call a userService.getCustomerByEmail first, to check if customer already exists.
 		//Also possible to do the moment we try and save a customer - in that case not touching the customers table if the user/email already exists, but instead mapping the customer from the DB.
-		Customer customer = customerService.createCustomer();
+		Customer customer = customerService.createCustomer(name, email, address, zip, phone);
 
 		//Set the customer on our order.
 		order.setCustomer(customer);
 
-		//createCarport is not implemented yet.
 		Carport carport = carportService.createCarport(depth, width, height);
 
 		//After carport has been created, and calcs have been run during creation, the carport is then set on our order.
@@ -47,13 +46,9 @@ public class OrderService {
 		return order;
 	}
 
-    public List<OrderCustomerDimensionsDTO> allInquiriesSummaries () throws DatabaseException{
-        List <OrderCustomerDimensionsDTO> inquiriesList;
-        return inquiriesList = orderMapper.getOrderSummariesByStatus(OrderStatus.INQUIRY);
-        }
 	public List<OrderCustomerDimensionsDTO> allInquiriesSummaries() throws DatabaseException {
 		List<OrderCustomerDimensionsDTO> inquiriesList;
-		return inquiriesList = orderMapper.getOrderSummariesByStatus(Orderstatus.INQUIRY);
+		return inquiriesList = orderMapper.getOrderSummariesByStatus(OrderStatus.INQUIRY);
 	}
 
     public void updateOrderStatus(int id, OrderStatus orderStatus) throws DatabaseException {
@@ -67,8 +62,8 @@ public class OrderService {
 		//Then calls our customerMapper to fetch the customer associated with said order id, and sets the returned customer as our customer in the order.
 		CustomerMapper customerMapper = new CustomerMapper(connectionPool);
 		//This could be changed to calling customerService, which then calls the customerMappers getCustomerByOrderId()
-		//getCustomerByOrderId() is not yet implemented.
-		Customer customer = customerMapper.getCustomerByOrderId();
+		//getCustomerByOrderId() is not fully implemented yet. need to either have a getCustomerByOrderId, or maybe a DTO that returns the customer_id, when creating our order.
+		Customer customer = customerMapper.getCustomerByID();
 		order.setCustomer(customer);
 
 		//Then calls our carportMapper to fetch the order_lines/partLines associated with said order id, creating

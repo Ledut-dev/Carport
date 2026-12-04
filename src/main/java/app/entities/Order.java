@@ -1,17 +1,19 @@
 package app.entities;
 
+import app.enums.OrderStatus;
+
 import java.time.LocalDate;
 
 public class Order {
 	private int id;
 	private LocalDate date;
-	private Status status;
+	private OrderStatus status;
 	private Carport carport;
 	private double salePrice;
 	private double suggestedPrice;
 	private Customer customer;
 
-	public Order(int id, LocalDate date, Status status, double salePrice, double suggestedPrice) {
+	public Order(int id, LocalDate date, OrderStatus status, double salePrice, double suggestedPrice) {
 		this.id = id;
 		this.date = date;
 		this.status = status;
@@ -21,7 +23,7 @@ public class Order {
 
 	//Secondary constructer that DOESN'T take an id, LocalDate, salePrice, or suggestedPrice. Used when creating an Order for the first time, setting the LocalDate to the current LocalDate.
 	//The order gets an id the moment it's saved in our database, since it's dependent on how many other orders already exist.
-	public Order(Status status) {
+	public Order(OrderStatus status) {
 		this.date = LocalDate.now();
 		this.status = status;
 	}
@@ -44,6 +46,10 @@ public class Order {
 
 	public String getStatus() {
 		return String.valueOf(status);
+	}
+
+	public void setStatus(OrderStatus status){
+		this.status = status;
 	}
 
 	public Carport getCarport() {

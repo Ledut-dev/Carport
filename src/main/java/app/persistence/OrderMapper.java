@@ -40,13 +40,13 @@ public class OrderMapper {
 				while (rs.next()) {
 					LocalDate date = rs.getDate("order_date").toLocalDate();
 					OrderStatus status = OrderStatus.valueOf(rs.getString("status"));
-					double salePrice = rs.getDouble("sale_price");
+					double price = rs.getDouble("price");
 					double suggestedPrice = rs.getDouble("suggested_price");
 					int depth = rs.getInt("depth");
 					int width = rs.getInt("width");
 					int height = rs.getInt("height");
 
-					Order order = new Order(id, date, status, salePrice, suggestedPrice);
+					Order order = new Order(id, date, status, price, suggestedPrice);
 
 					//Couple of options on how to handle our carport width, height, and depth being in our orders table.
 					//1. we create our "base" carport as we're creating our order, directly in the OrderMapper
@@ -110,17 +110,19 @@ public class OrderMapper {
 	private void saveOrderLines(int orderId, Carport carport) throws DatabaseException {
 
 		String query = """
-				INSERT INTO order_lines (order_id, material_id, quantity, help_text)
-				VALUES(?, ?, ?, ?, ?)
+				INSERT INTO order_lines (order_id, purpose, material_id, intended_length, quantity, help_text)
+				VALUES(?, ?, ?, ?, ?, ?)
 				""";
 
 		try (Connection connection = connectionPool.getConnection();
 			 PreparedStatement stm = connection.prepareStatement(query)) {
 			for (PartLine pl : carport.getPartsList()) {
 				stm.setInt(1, orderId);
-				stm.setInt(2, pl.getMaterial().getId());
-				stm.setInt(3, pl.getQuantity());
-				stm.setString(4, pl.getDescription());
+				stm.setString(2, pl.getPurpose());
+				stm.setInt(3, pl.getMaterial().getId());
+				stm.setInt(4, pl.getIntendedLength());
+				stm.setInt(5, pl.getQuantity());
+				stm.setString(6, pl.getDescription());
 
 				stm.executeUpdate();
 			}
