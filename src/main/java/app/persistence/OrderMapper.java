@@ -1,8 +1,7 @@
 package app.persistence;
 
 import app.DTO.OrderCustomerDimensionsDTO;
-import app.entities.Orderstatus;
-import app.enums.Status;
+import app.enums.OrderStatus;
 import app.exceptions.DatabaseException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,7 +26,7 @@ public class OrderMapper {
 
 
 
-    public List<OrderCustomerDimensionsDTO> getOrderSummariesByStatus (Orderstatus status) throws DatabaseException{
+    public List<OrderCustomerDimensionsDTO> getOrderSummariesByStatus (OrderStatus orderStatus) throws DatabaseException{
         List <OrderCustomerDimensionsDTO> allOrdersByStatus = new ArrayList<>();
         String query= """                                                           
                 SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price, c.email
@@ -39,7 +38,7 @@ public class OrderMapper {
 
         try (Connection connection = connectionPool.getConnection();
              PreparedStatement stm = connection.prepareStatement(query)) {
-            stm.setString(1, status.name());
+            stm.setString(1, orderStatus.name());
 
             try (ResultSet rs = stm.executeQuery();) {
                 while (rs.next()) {
@@ -63,7 +62,7 @@ public class OrderMapper {
         return allOrdersByStatus;
     }
 
-    public void updateOrderStatus(int id, Status status) throws DatabaseException {
+    public void updateOrderStatus(int id, OrderStatus orderStatus) throws DatabaseException {
         String query = """
                 UPDATE orders
                 SET status = ?
@@ -71,7 +70,7 @@ public class OrderMapper {
 
         try (Connection connection = connectionPool.getConnection();
              PreparedStatement stm = connection.prepareStatement(query)) {
-            stm.setString(1, String.valueOf(status));
+            stm.setString(1, String.valueOf(orderStatus));
             stm.setInt(2, id);
             stm.executeQuery();
         } catch (SQLException e) {

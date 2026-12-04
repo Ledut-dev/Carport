@@ -1,13 +1,11 @@
 package app.services;
 
 import app.DTO.OrderCustomerDimensionsDTO;
-import app.enums.Status;
+import app.enums.OrderStatus;
 import app.exceptions.DatabaseException;
-import app.entities.Orderstatus;
 import app.persistence.ConnectionPool;
 import app.persistence.OrderMapper;
 import java.util.List;
-import app.persistence.OrderMapper;
 
 public class OrderService {
     private ConnectionPool connectionPool;
@@ -23,10 +21,10 @@ public class OrderService {
 
     public List<OrderCustomerDimensionsDTO> allInquiriesSummaries () throws DatabaseException{
         List <OrderCustomerDimensionsDTO> inquiriesList;
-        return inquiriesList = orderMapper.getOrderSummariesByStatus(Orderstatus.INQUIRY);
+        return inquiriesList = orderMapper.getOrderSummariesByStatus(OrderStatus.INQUIRY);
         }
 
-    public void updateOrderStatus(int id, Status status) throws DatabaseException {
-        orderMapper.updateOrderStatus(id, status);
+    public void updateOrderStatus(int id, OrderStatus orderStatus) throws DatabaseException {
+        orderMapper.updateOrderStatus(id, orderStatus);
     }
 }

@@ -60,14 +60,14 @@
         <div id="contribution-ratio" th:text="|Dækningsgrad: ${order.contributionRatio}%|"></div>
         <br>
 
-        <form th:action="@{/orders/{id}/status(id=${order.id})}" method="post" th:if="${order.status == 'INQUIRY'}">
+        <form th:action="@{/orders/{id}/status(id=${order.id})}" method="post" th:if="${order.orderStatus == 'INQUIRY'}">
             <input type="hidden" name="status" value="OFFERED"/>
             <button type="submit">Send tilbud</button>
         </form>
 
-        <p th:if="${order.status == 'OFFERED'}">Tilbud er afsendt.</p>
+        <p th:if="${order.orderStatus == 'OFFERED'}">Tilbud er afsendt.</p>
 
-        <p th:if="${order.status == 'PAID'}">Tilbud er accepteret of betalt.</p>
+        <p th:if="${order.orderStatus == 'PAID'}">Tilbud er accepteret of betalt.</p>
 
         <p th:if="${error != null}" th:text="|${error} Tilbud kunne ikke sendes.|"></p>
     </div>

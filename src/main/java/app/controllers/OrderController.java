@@ -1,6 +1,7 @@
 package app.controllers;
 
-import app.enums.Status;
+import app.entities.Order;
+import app.enums.OrderStatus;
 import app.exceptions.DatabaseException;
 import app.persistence.ConnectionPool;
 import app.services.OrderService;
@@ -58,12 +59,15 @@ public class OrderController {
 
     private void updateOrderStatus(Context ctx) {
         int id = Integer.parseInt(ctx.pathParam("id"));
-        Status status = Status.valueOf(ctx.formParam("status"));
-        ctx.attribute("order").setStatus(status); // Sets the new status in the Order object in the context
+        OrderStatus orderStatus = OrderStatus.valueOf(ctx.formParam("status"));
+        Order order = ctx.attribute("order");
+        if (order != null) {
+            order.setStatus(orderStatus); // Sets the new status in the Order object in the context
+        }
         try {
-            orderService.updateOrderStatus(id, status); // Sets the new status in the database
+            orderService.updateOrderStatus(id, orderStatus); // Sets the new status in the database
 
-        } catch (DatabaseException e) {
+        } catch (DatabaseException | NullPointerException e) {
             ctx.attribute("error", e.getMessage());
         }
     }
