@@ -9,15 +9,15 @@ public class Order {
 	private LocalDate date;
 	private OrderStatus status;
 	private Carport carport;
-	private double salePrice;
+	private double price;
 	private double suggestedPrice;
 	private Customer customer;
 
-	public Order(int id, LocalDate date, OrderStatus status, double salePrice, double suggestedPrice) {
+	public Order(int id, LocalDate date, OrderStatus status, double price, double suggestedPrice) {
 		this.id = id;
 		this.date = date;
 		this.status = status;
-		this.salePrice = salePrice;
+		this.price = price;
 		this.suggestedPrice = suggestedPrice;
 	}
 
@@ -60,8 +60,8 @@ public class Order {
 		this.carport = carport;
 	}
 
-	public double getSalePrice() {
-		return this.salePrice;
+	public double getPrice() {
+		return this.price;
 	}
 
 	public double getSuggestedPrice() {

@@ -27,7 +27,7 @@ public class OrderMapper {
 
 		OrderWithDimensionsDTO orderWithDimensions = null;
 		String query = """
-				SELECT o.depth, o.width, o.height, o.status, o.order_date, o.sale_price, o.suggested_price
+				SELECT o.depth, o.width, o.height, o.status, o.order_date, o.price, o.suggested_price
 				FROM orders o
 				WHERE o.id = ?
 				""";
@@ -77,7 +77,7 @@ public class OrderMapper {
 		int orderId = 0;
 
 		String query = """
-				INSERT INTO orders (customer_id, width, height, depth, sale_price, suggested_price, status, order_date)
+				INSERT INTO orders (customer_id, width, height, depth, price, suggested_price, status, order_date)
 				VALUES(?, ?, ?, ?, ?, ?, ?, ?)
 				""";
 
@@ -87,7 +87,7 @@ public class OrderMapper {
 			stm.setInt(2, order.getCarport().getWidth());
 			stm.setInt(3, order.getCarport().getHeight());
 			stm.setInt(4, order.getCarport().getDepth());
-			stm.setDouble(5, order.getSalePrice());
+			stm.setDouble(5, order.getPrice());
 			stm.setDouble(6, order.getSuggestedPrice());
 			stm.setString(7, order.getStatus());
 			stm.setDate(8, Date.valueOf(order.getDate()));
