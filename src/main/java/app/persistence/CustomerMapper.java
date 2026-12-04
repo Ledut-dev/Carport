@@ -19,8 +19,8 @@ public class CustomerMapper {
         this.connectionPool = connectionPool;
     }
 
-    // Method to be called in OrderMapper's getOrderByID(). This could potentially also be done in that method with a joint call
-    public Customer getCustomerByID(int id) throws DatabaseException {
+    // Method to be called in OrderMapper's getOrderById(). This could potentially also be done in that method with a joint call
+    public Customer getCustomerById(int id) throws DatabaseException {
         String query = """
             SELECT name, email, address, zip, phone
             FROM customers
