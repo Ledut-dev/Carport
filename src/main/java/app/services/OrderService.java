@@ -1,5 +1,6 @@
 package app.services;
 
+import app.DTO.OrderWithDimensionsDTO;
 import app.entities.*;
 import app.DTO.OrderCustomerDimensionsDTO;
 import app.exceptions.DatabaseException;

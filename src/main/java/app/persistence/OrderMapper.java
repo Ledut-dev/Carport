@@ -1,5 +1,6 @@
 package app.persistence;
 
+import app.DTO.OrderWithDimensionsDTO;
 import app.entities.*;
 import app.DTO.OrderCustomerDimensionsDTO;
 import app.exceptions.DatabaseException;
@@ -106,7 +107,7 @@ public class OrderMapper {
 	private void saveOrderLines(int orderId, Carport carport) throws DatabaseException {
 
 		String query = """
-				INSERT INTO order_line (order_id, material_id, quantity, help_text)
+				INSERT INTO order_lines (order_id, material_id, quantity, help_text)
 				VALUES(?, ?, ?, ?, ?)
 				""";
 

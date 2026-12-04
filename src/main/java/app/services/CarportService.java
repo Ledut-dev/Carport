@@ -25,7 +25,7 @@ public class CarportService {
 	}
 
 	// === Methods ===
-	public Carport createCarport(int depth, int width, int height) {
+	public Carport createCarport(int depth, int width, int height) throws DatabaseException {
 
 		Carport carport = new Carport(depth, width, height);
 		carport.setPostQuantity(calcPostQuantity(carport));
@@ -40,7 +40,7 @@ public class CarportService {
 
 		//This method should call addPartsToPartsList, as far as I remember us talking about, meaning that when OrderService calls CarportService.createCarport,
 		//it creates the carport from the dimensions passed as arguments, does the calculations for length and quantity, then adds the needed PartLines to the Carports partsList array.
-		//addPartsToPartsList(carport);
+		addPartsToPartsList(carport);
 
 		return carport;
 	}

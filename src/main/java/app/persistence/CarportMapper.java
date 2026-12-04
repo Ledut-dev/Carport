@@ -68,7 +68,7 @@ public class CarportMapper {
                        m.id AS material_id, m.length, m.cost,
                        t.id AS type_id, t.description,
                        v.id AS variant_id, v.width AS variant_width, v.height AS variant_height
-                FROM order_line ol
+                FROM order_lines ol
                 JOIN materials m ON m.id = ol.material_id
                 JOIN types_variants tv ON tv.id = m.type_variant_id
                 JOIN types t ON t.id = tv.type_id

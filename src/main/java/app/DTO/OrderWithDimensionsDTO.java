@@ -1,4 +1,6 @@
-package app.entities;
+package app.DTO;
+
+import app.entities.Order;
 
 public class OrderWithDimensionsDTO {
     //Setting these FINAL here as we very explicitly are never changing these, as this object is purely for data transfer.
