@@ -3,6 +3,7 @@ package app.persistence;
 import app.DTO.OrderWithDimensionsDTO;
 import app.entities.*;
 import app.DTO.OrderCustomerDimensionsDTO;
+import app.enums.OrderStatus;
 import app.exceptions.DatabaseException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,12 +14,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class OrderMapper {
-	private ConnectionPool connectionPool;
-	private static final Logger logger = LoggerFactory.getLogger(OrderMapper.class);
 
-	public OrderMapper(ConnectionPool connectionPool) {
-		this.connectionPool = connectionPool;
-	}
+    ConnectionPool connectionPool;
+    private static final Logger logger =
+            LoggerFactory.getLogger(OrderMapper.class);
+
+    public OrderMapper(ConnectionPool connectionPool) {
+        this.connectionPool = connectionPool;
+    }
 
 	public OrderWithDimensionsDTO getOrderById(int id) throws DatabaseException {
 
@@ -127,19 +130,19 @@ public class OrderMapper {
 		}
 	}
 
-	public List<OrderCustomerDimensionsDTO> getOrderSummariesByStatus(Orderstatus status) throws DatabaseException {
-		List<OrderCustomerDimensionsDTO> allOrdersByStatus = new ArrayList<>();
-		String query = """                                                           
-				SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price, c.email
-				FROM orders o
-				JOIN customers c ON o.customer_id = c.id 
-				WHERE o.status = ?
-				ORDER BY o.order_date
-				""";
+    public List<OrderCustomerDimensionsDTO> getOrderSummariesByStatus (OrderStatus orderStatus) throws DatabaseException{
+        List <OrderCustomerDimensionsDTO> allOrdersByStatus = new ArrayList<>();
+        String query= """                                                           
+                SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price, c.email
+                FROM orders o
+                JOIN customers c ON o.customer_id = c.id 
+                WHERE o.status = ?
+                ORDER BY o.order_date
+                """;
 
-		try (Connection connection = connectionPool.getConnection();
-			 PreparedStatement stm = connection.prepareStatement(query)) {
-			stm.setString(1, status.name());
+        try (Connection connection = connectionPool.getConnection();
+             PreparedStatement stm = connection.prepareStatement(query)) {
+            stm.setString(1, orderStatus.name());
 
 			try (ResultSet rs = stm.executeQuery();) {
 				while (rs.next()) {
@@ -153,13 +156,31 @@ public class OrderMapper {
 
 					OrderCustomerDimensionsDTO orderCustomerDimensionsDTO = new OrderCustomerDimensionsDTO(orderId, orderDate, suggestedPrice, width, depth, customerId, email);
 
-					allOrdersByStatus.add(orderCustomerDimensionsDTO);
-				}
-			}
-		} catch (SQLException e) {
-			logger.error(e.getMessage());
-			throw new DatabaseException("Fejl ved søgning efter ordre og kunde");
-		}
-		return allOrdersByStatus;
-	}
+                    allOrdersByStatus.add(orderCustomerDimensionsDTO);
+                }
+            }
+        } catch (SQLException e) {
+            logger.error(e.getMessage());
+            throw new DatabaseException("Fejl ved søgning efter ordre og kunde");
+        }
+        return allOrdersByStatus;
+    }
+
+    public void updateOrderStatus(int id, OrderStatus orderStatus) throws DatabaseException {
+        String query = """
+                UPDATE orders
+                SET status = ?
+                WHERE order_id = ?;""";
+
+        try (Connection connection = connectionPool.getConnection();
+             PreparedStatement stm = connection.prepareStatement(query)) {
+            stm.setString(1, String.valueOf(orderStatus));
+            stm.setInt(2, id);
+            stm.executeQuery();
+        } catch (SQLException e) {
+            logger.error(e.getMessage());
+            throw new DatabaseException("Fejl ved opdatering af ordre.");
+        }
+    }
+
 }

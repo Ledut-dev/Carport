@@ -3,22 +3,22 @@ package app.services;
 import app.DTO.OrderWithDimensionsDTO;
 import app.entities.*;
 import app.DTO.OrderCustomerDimensionsDTO;
+import app.enums.OrderStatus;
 import app.exceptions.DatabaseException;
 import app.persistence.CarportMapper;
 import app.persistence.ConnectionPool;
 import app.persistence.CustomerMapper;
 import app.persistence.OrderMapper;
-
 import java.util.List;
 
 public class OrderService {
 	private ConnectionPool connectionPool;
 	private OrderMapper orderMapper;
 
-	public OrderService(ConnectionPool connectionPool) {
-		this.connectionPool = connectionPool;
-		this.orderMapper = new OrderMapper(connectionPool);
-	}
+    public OrderService (ConnectionPool connectionPool) {
+        this.connectionPool = connectionPool;
+        this.orderMapper = new OrderMapper(connectionPool);
+    }
 
 	public Order createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phone) throws DatabaseException {
 		CustomerService customerService = new CustomerService(connectionPool);
@@ -47,11 +47,18 @@ public class OrderService {
 		return order;
 	}
 
+    public List<OrderCustomerDimensionsDTO> allInquiriesSummaries () throws DatabaseException{
+        List <OrderCustomerDimensionsDTO> inquiriesList;
+        return inquiriesList = orderMapper.getOrderSummariesByStatus(OrderStatus.INQUIRY);
+        }
 	public List<OrderCustomerDimensionsDTO> allInquiriesSummaries() throws DatabaseException {
 		List<OrderCustomerDimensionsDTO> inquiriesList;
 		return inquiriesList = orderMapper.getOrderSummariesByStatus(Orderstatus.INQUIRY);
 	}
 
+    public void updateOrderStatus(int id, OrderStatus orderStatus) throws DatabaseException {
+        orderMapper.updateOrderStatus(id, orderStatus);
+    }
 	public Order getOrderById(int id) throws DatabaseException {
 		OrderWithDimensionsDTO orderWithDimensions = orderMapper.getOrderById(id);
 		//Creates a "bare-bones" order from an order id, with just depth, width, height, date, status, salePrice and suggestPrice.

@@ -1,5 +1,7 @@
 package app.controllers;
 
+import app.entities.Order;
+import app.enums.OrderStatus;
 import app.exceptions.DatabaseException;
 import app.persistence.ConnectionPool;
 import app.services.OrderService;
@@ -21,6 +23,7 @@ public class OrderController {
         config.routes.get("/order-success", ctx -> renderOrderSuccess(ctx));
 
         config.routes.post("/create-order", ctx -> createOrder(ctx));
+        config.routes.post("/order/{id}/status", ctx -> updateOrderStatus(ctx));
     }
 
     //Grabs user inputs in the form, then calls createOrder with the specified data.
@@ -54,4 +57,18 @@ public class OrderController {
         ctx.render("/order-success");
     }
 
+    private void updateOrderStatus(Context ctx) {
+        int id = Integer.parseInt(ctx.pathParam("id"));
+        OrderStatus orderStatus = OrderStatus.valueOf(ctx.formParam("status"));
+        Order order = ctx.attribute("order");
+        if (order != null) {
+            order.setStatus(orderStatus); // Sets the new status in the Order object in the context
+        }
+        try {
+            orderService.updateOrderStatus(id, orderStatus); // Sets the new status in the database
+
+        } catch (DatabaseException | NullPointerException e) {
+            ctx.attribute("error", e.getMessage());
+        }
+    }
 }

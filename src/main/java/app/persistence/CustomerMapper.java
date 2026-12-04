@@ -13,8 +13,9 @@ import java.sql.*;
 import java.time.LocalDate;
 
 public class CustomerMapper {
-    private ConnectionPool connectionPool;
-    private static final Logger logger = LoggerFactory.getLogger(CustomerMapper.class);
+    ConnectionPool connectionPool;
+    private static final Logger logger =
+            LoggerFactory.getLogger(CustomerMapper.class);
 
     public CustomerMapper(ConnectionPool connectionpool){
         this.connectionPool = connectionpool;
@@ -23,6 +24,31 @@ public class CustomerMapper {
     public Customer getCustomerByEmail(String email) throws DatabaseException{
         Customer customer = null;
 
+    // Method to be called in OrderMapper's getOrderByID(). This could potentially also be done in that method with a joint call
+    public Customer getCustomerByID(int id) throws DatabaseException {
+        String query = """
+            SELECT name, email, address, zip, phone
+            FROM customers
+            WHERE id = ?
+            """;
+        Customer customer = null;
+        try (Connection connection = connectionPool.getConnection();
+             PreparedStatement stm = connection.prepareStatement(query)) {
+            stm.setInt(1, id);
+            try (ResultSet rs = stm.executeQuery()) {
+                if (rs.next()) {
+                    String name = rs.getString("name");
+                    String email = rs.getString("email");
+                    String address = rs.getString("address");
+                    String zip = rs.getString("zip");
+                    String phone = rs.getString("phone");
+                    customer = new Customer(id, name, email, address, zip, phone);
+                }
+            }
+        } catch (SQLException e) {
+            logger.error(e.getMessage());
+            throw new DatabaseException("Kunden kunne ikke findes.");
+        }
             String query = """
 				SELECT id, name, address, zip
 				FROM customers

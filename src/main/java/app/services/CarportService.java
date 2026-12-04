@@ -45,47 +45,40 @@ public class CarportService {
 		return carport;
 	}
 
-	public void addPartsToPartsList(Carport carport) throws DatabaseException {
-		//Numbers are placeholders for the type_variant_id used for the specific part
-		Material postMaterial = getOptimalMaterial((int) Math.ceil(carport.getPostLength()), 101);
-		Material sideSternMaterial = getOptimalMaterial((int) Math.ceil(carport.getSideSternLength()), 102);
-		Material frontSternMaterial = getOptimalMaterial(carport.getFrontSternLength(), 102);
-		Material backSternMaterial = getOptimalMaterial(carport.getBackSternLength(), 102);
-		Material rafterMaterial = getOptimalMaterial(carport.getRafterLength(), 201);
-		Material purlinMaterial = getOptimalMaterial(carport.getPurlinLength(), 201);
+    public void addPartsToPartsList(Carport carport) throws DatabaseException {
+        //Numbers are placeholders for the type_variant_id used for the specific part
+        carport.getPartsList().add(getPartLine((int) Math.ceil(carport.getPostLength()), 101, carport.getPostQuantity()));
+        carport.getPartsList().add(getPartLine(carport.getFrontSternLength(), 102, carport.getFrontSternQuantity()));
+        carport.getPartsList().add(getPartLine(carport.getBackSternLength(), 102, carport.getBackSternQuantity()));
+        carport.getPartsList().add(getPartLine((int) Math.ceil(carport.getSideSternLength()), 102, carport.getSideSternQuantity()));
+        carport.getPartsList().add(getPartLine(carport.getRafterLength(), 201, carport.getRafterQuantity()));
+        carport.getPartsList().add(getPartLine(carport.getPurlinLength(), 201, carport.getPurlinQuantity()));
+    }
 
-		carport.getPartsList().add(new PartLine(postMaterial, carport.getPostQuantity()));
-		carport.getPartsList().add(new PartLine(sideSternMaterial, carport.getSideSternQuantity()));
-		carport.getPartsList().add(new PartLine(frontSternMaterial, carport.getFrontSternQuantity()));
-		carport.getPartsList().add(new PartLine(backSternMaterial, carport.getBackSternQuantity()));
-		carport.getPartsList().add(new PartLine(rafterMaterial, carport.getRafterQuantity()));
-		carport.getPartsList().add(new PartLine(purlinMaterial, carport.getPurlinQuantity()));
-	}
+    private PartLine getPartLine(int fittedLength, int typeVariantID, int quantity) throws DatabaseException {
+        List<Material> materials = carportMapper.getMaterialsByTypeVariantID(typeVariantID);
 
-	private Material getOptimalMaterial(int fittedLength, int typeVariantID) throws DatabaseException {
-		List<Material> materials = carportMapper.getMaterialsByTypeVariantID(typeVariantID);
+        int multiples = 0; // Multiples are repeatedly increased in order to try with more materials if none are long enough, so it needs to start at 0
 
-		int quantity = 0; // Quantity is repeatedly increased in order to try with more materials if none are long enough, so it needs to start at 0
+        // Get materials that are long enough
+        List<Material> longEnoughMaterials = new ArrayList<>();
 
-		// Get materials that are long enough
-		List<Material> longEnoughMaterials = new ArrayList<>();
+        while (longEnoughMaterials.isEmpty()) {                 // If no materials were long enough, try again with higher multiples
+            multiples++;
+            int newFittedLength = (fittedLength)/ multiples;  // Divide original fitted length with new multiples
+            longEnoughMaterials = getLongEnoughMaterials(materials, newFittedLength); // Try again with new fitted length
+        }
 
-		while (longEnoughMaterials.isEmpty()) {                 // If no materials were long enough, try again with higher quantity
-			quantity++;
-			int newFittedLength = (fittedLength) / quantity;  // Divide original fitted length with new quantity
-			longEnoughMaterials = getLongEnoughMaterials(materials, newFittedLength); // Try again with new fitted length
-		}
+        // Get shortest of remaining materials
+        Material optimal = null;
+        for (Material material : longEnoughMaterials) {
+            if (material.getLength() < optimal.getLength()) {
+                optimal = material;
+            }
+        }
 
-		// Get shortest of remaining materials
-		Material best = null;
-		for (Material material : longEnoughMaterials) {
-			if (material.getLength() < best.getLength()) {
-				best = material;
-			}
-		}
-
-		return best;
-	}
+        return new PartLine(optimal, multiples*quantity);
+    }
 
 	private List<Material> getLongEnoughMaterials(List<Material> materials, int fittedLength) {
 		List<Material> longEnoughMaterials = new ArrayList<>();

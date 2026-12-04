@@ -1,9 +1,11 @@
 package app.controllers;
 
-
+import app.entities.Admin;
+import app.exceptions.AdminLoginException;
 import app.DTO.OrderCustomerDimensionsDTO;
 import app.exceptions.DatabaseException;
 import app.persistence.ConnectionPool;
+import app.services.AdminService;
 import app.services.OrderService;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
@@ -12,24 +14,33 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AdminController {
-
     private ConnectionPool connectionPool;
     private OrderService orderService;
+    private AdminService adminService;
 
 
     public AdminController(ConnectionPool connectionPool) {
         this.connectionPool = connectionPool;
         orderService = new OrderService(connectionPool);
+        adminService = new AdminService(connectionPool);
+
     }
 
 
     public void setRoutes(JavalinConfig config) {
+        config.routes.get("/login", ctx -> renderLogin(ctx));
+        config.routes.post("/login", ctx -> login(ctx));
+
+        config.routes.get("/change-user", ctx -> changeUser(ctx));
 
         config.routes.get("all-inquiries", ctx -> renderInquiries(ctx) );
     }
 
 
 
+    private void renderLogin(Context ctx) {
+        ctx.render("/login");
+    }
 
     private void renderInquiries(Context ctx) {
         List<OrderCustomerDimensionsDTO> inquiriesList=new ArrayList<>();
@@ -43,6 +54,32 @@ public class AdminController {
         ctx.attribute("inquiriesList", inquiriesList);
 
         ctx.render("inquiries");
+    }
+
+    public void login (Context ctx){
+
+        int id = Integer.parseInt(ctx.formParam("medarbejderid"));
+        String password = ctx.formParam("password");
+
+        try{
+            Admin admin = adminService.adminLogin(id, password);
+            ctx.sessionAttribute("currentAdmin", admin);
+        } catch (DatabaseException | AdminLoginException d){
+            ctx.attribute("errorMessage", d.getMessage());
+            ctx.render("admin-homepage");
+        }
+        ctx.render("admin-homepage");
+    }
+
+    //both necessary? separation of concern? possible different features for each method in the future
+    public void changeUser(Context ctx){
+        ctx.sessionAttribute("currentAdmin", null);
+        ctx.redirect("/login");
+    }
+
+    public void logout(Context ctx){
+        ctx.sessionAttribute("currentAdmin", null);
+        ctx.redirect("/login");
     }
 
 
