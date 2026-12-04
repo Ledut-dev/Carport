@@ -22,17 +22,20 @@ public class Carport {
 	private double[] rafterDimensions = {4.5, 19.5}; // Smallest number first. Rafter boards are 45x195 mm.
 	private double[] purlinDimensions = {4.5, 19.5}; // Smallest number first. Purlin boards are 45x195 mm.
 
+	// === Material quantities ===
 	private int postQuantity;
-	private double postLength;
 	private int purlinQuantity;
-	private int purlinLength; // Depth - 2 * sternDimensions[0]
 	private int rafterQuantity;
-	private int rafterLength; // Width - 2 * sternDimensions[0]
 	private int sideSternQuantity = 2; // Maybe 2 per side? Maybe that's in the parts list
-	private double sideSternLength; // Depth - 1 * sternDimensions[0]
 	private int frontSternQuantity = 1;
-	private int frontSternLength; // Same as width
 	private int backSternQuantity = 1;
+
+	// === Material intended lengths ===
+	private double postLength;
+	private int purlinLength; // Depth - 2 * sternDimensions[0]
+	private int rafterLength; // Width - 2 * sternDimensions[0]
+	private double sideSternLength; // Depth - 1 * sternDimensions[0]
+	private int frontSternLength; // Same as width
 	private int backSternLength; // Width - 2 * sternDimensions[0]
 
 	// === Constructors ===
