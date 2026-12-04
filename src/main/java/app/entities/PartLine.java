@@ -7,14 +7,25 @@ public class PartLine {
     private String description;
     private int intendedLength;
 
-    public PartLine(String purpose, Material material, int quantity, double totalCost, String description, int intendedLength) {
+    public PartLine(String purpose, Material material, int quantity, String description, int intendedLength) {
         this.purpose = purpose;
         this.material = material;
         this.quantity = quantity;
-        this.totalCost = totalCost;
         this.description = description;
         this.intendedLength = intendedLength;
     }
+
+    public PartLine(Material material, int quantity) {
+        this.material = material;
+        this.quantity = quantity;
+    }
+
+    // === Methods ===
+    public double getTotalCost() {
+        return material.getCost() * quantity;
+    }
+
+    // === Getters/setters ===
 
     public Material getMaterial(){
         return this.material;
