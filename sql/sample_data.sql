@@ -34,10 +34,9 @@ INSERT INTO public.variants (width, height) VALUES
 -- types_variants (ids 1-5): which variants exist for which type
 INSERT INTO public.types_variants (type_id, variant_id) VALUES
     (1, 1),  -- 1: Stolpe 97x97
-    (2, 2),  -- 2: Rem 45x195
-    (2, 2),  -- 3: Spær 45x195
-    (1, 3),  -- 4: Stern 25x200
-    (3, 4);  -- 5: Tagplade 109x19
+    (2, 2),  -- 2: Rem og spær 45x195
+    (1, 3),  -- 3: Stern 25x200
+    (3, 4);  -- 4: Tagplade 109x19
 
 -- materials (ids 1-7), length in cm
 INSERT INTO public.materials (type_variant_id, length, cost) VALUES
@@ -45,9 +44,9 @@ INSERT INTO public.materials (type_variant_id, length, cost) VALUES
     (1, 360, 459.00),
     (2, 480, 629.00),
     (2, 600, 789.00),
-    (3, 480, 649.00),
-    (4, 360, 249.00),
-    (5, 600, 329.00);
+    (2, 480, 649.00),
+    (3, 360, 249.00),
+    (4, 600, 329.00);
 
 -- orders (ids 1-3), dimensions in cm
 INSERT INTO public.orders (customer_id, width, height, depth, illustration, status, order_date) VALUES
