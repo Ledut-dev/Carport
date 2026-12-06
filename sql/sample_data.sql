@@ -50,13 +50,13 @@ INSERT INTO public.materials (type_variant_id, length, cost) VALUES
     (4, 600, 329.00);
 
 -- orders (ids 1-3), dimensions in cm
-INSERT INTO public.orders (customer_id, width, height, depth, illustration, status, order_date) VALUES
-    (1, 600, 210, 780, 'drawing_order1.svg', 'offered',  '2026-11-20'),
-    (2, 540, 230, 600, NULL,                 'paid',     '2026-11-28'),
-    (3, 480, 210, 720, 'drawing_order3.svg', 'shipped',  '2026-12-01'),
-    (4, 480, 210, 720, 'drawing_order4.svg', 'inquiry',  '2026-12-01'),
-    (4, 480, 210, 720, 'drawing_order5.svg', 'inquiry',  '2026-12-01'),
-    (4, 480, 210, 720, 'drawing_order6.svg', 'inquiry',  '2026-12-01');
+INSERT INTO public.orders (customer_id, width, height, depth, illustration, status, order_date, price, suggested_price) VALUES
+    (1, 600, 210, 780, 'drawing_order1.svg', 'offered',  '2026-11-20', 20000.0, 23748.0),
+    (2, 540, 230, 600, NULL,                 'paid',     '2026-11-28', 17000.0, 20867.0) ,
+    (3, 480, 210, 720, 'drawing_order3.svg', 'shipped',  '2026-12-01', 16000.0, 19738.0),
+    (4, 480, 210, 720, 'drawing_order4.svg', 'inquiry',  '2026-12-01', 16000.0, 19738.0),
+    (4, 480, 210, 720, 'drawing_order5.svg', 'inquiry',  '2026-12-01', 16000.0, 19738.0),
+    (4, 480, 210, 720, 'drawing_order6.svg', 'inquiry',  '2026-12-01', 16000.0, 19738.0);
 
 -- order_lines
 INSERT INTO public.order_lines (purpose, order_id, material_id, intended_length, quantity, help_text) VALUES
