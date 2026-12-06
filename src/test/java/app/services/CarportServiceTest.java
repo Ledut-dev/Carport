@@ -240,11 +240,11 @@ class CarportServiceTest {
 		int expectedBackSternLength = 595;
 		double expectedSideSternLength = 697.5;
 
-		assertEquals(expectedPostQuantity, carport.getPostQuantity());
+		assertEquals(expectedPostQuantity, carport.getNumberOfPosts());
 		assertEquals(expectedPostLength, carport.getPostLength());
-		assertEquals(expectedRafterQuantity, carport.getRafterQuantity());
+		assertEquals(expectedRafterQuantity, carport.getNumberOfRafters());
 		assertEquals(expectedRafterLength, carport.getRafterLength());
-		assertEquals(expectedPurlinQuantity, carport.getPurlinQuantity());
+		assertEquals(expectedPurlinQuantity, carport.getNumberOfPurlins());
 		assertEquals(expectedPurlinLength, carport.getPurlinLength());
 		assertEquals(expectedFrontSternLength, carport.getFrontSternLength());
 		assertEquals(expectedBackSternLength, carport.getBackSternLength());
@@ -266,11 +266,11 @@ class CarportServiceTest {
 		int expectedBackSternLength = 355;
 		double expectedSideSternLength = 1097.5;
 
-		assertEquals(expectedPostQuantity, carport.getPostQuantity());
+		assertEquals(expectedPostQuantity, carport.getNumberOfPosts());
 		assertEquals(expectedPostLength, carport.getPostLength());
-		assertEquals(expectedRafterQuantity, carport.getRafterQuantity());
+		assertEquals(expectedRafterQuantity, carport.getNumberOfRafters());
 		assertEquals(expectedRafterLength, carport.getRafterLength());
-		assertEquals(expectedPurlinQuantity, carport.getPurlinQuantity());
+		assertEquals(expectedPurlinQuantity, carport.getNumberOfPurlins());
 		assertEquals(expectedPurlinLength, carport.getPurlinLength());
 		assertEquals(expectedFrontSternLength, carport.getFrontSternLength());
 		assertEquals(expectedBackSternLength, carport.getBackSternLength());
@@ -291,12 +291,12 @@ class CarportServiceTest {
 		int expectedBackSternLength = 1075;
 		double expectedSideSternLength = 717.5;
 
-		assertEquals(expectedPostQuantity, carport.getPostQuantity());
+		assertEquals(expectedPostQuantity, carport.getNumberOfPosts());
 		assertEquals(expectedPostLength, carport.getPostLength());
-		assertEquals(expectedRafterQuantity, carport.getRafterQuantity());
+		assertEquals(expectedRafterQuantity, carport.getNumberOfRafters());
 		assertEquals(expectedRafterLength, carport.getRafterLength());
 		assertEquals(expectedPurlinLength, carport.getPurlinLength());
-		assertEquals(expectedPurlinQuantity, carport.getPurlinQuantity());
+		assertEquals(expectedPurlinQuantity, carport.getNumberOfPurlins());
 		assertEquals(expectedFrontSternLength, carport.getFrontSternLength());
 		assertEquals(expectedBackSternLength, carport.getBackSternLength());
 		assertEquals(expectedSideSternLength, carport.getSideSternLength());

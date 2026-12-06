@@ -2,7 +2,6 @@ package app.services;
 
 import app.entities.Carport;
 import app.entities.Material;
-import app.entities.Order;
 import app.entities.PartLine;
 import app.exceptions.DatabaseException;
 import app.persistence.CarportMapper;
@@ -28,11 +27,11 @@ public class CarportService {
 	public Carport createCarport(int depth, int width, int height) throws DatabaseException {
 
 		Carport carport = new Carport(depth, width, height);
-		carport.setPostQuantity(calcPostQuantity(carport));
+		carport.setNumberOfPosts(calcPostQuantity(carport));
 		carport.setPostLength(calcPostLength(carport));
 		carport.setPurlinLength(calcPurlinLength(carport));
-		carport.setPurlinQuantity(calcPurlinQuantity(carport));
-		carport.setRafterQuantity(calcRafterQuantity(carport));
+		carport.setNumberOfPurlins(calcPurlinQuantity(carport));
+		carport.setNumberOfRafters(calcRafterQuantity(carport));
 		carport.setRafterLength(calcRafterLength(carport));
 		carport.setFrontSternLength(width); // Front stern spans entire width of carport
 		carport.setBackSternLength(carport.getRafterLength()); // Back stern is the same length as a rafter board
@@ -40,19 +39,22 @@ public class CarportService {
 
 		//This method should call addPartsToPartsList, as far as I remember us talking about, meaning that when OrderService calls CarportService.createCarport,
 		//it creates the carport from the dimensions passed as arguments, does the calculations for length and quantity, then adds the needed PartLines to the Carports partsList array.
-		addPartsToPartsList(carport);
-
+		try {
+			addPartsToPartsList(carport);
+		} catch (DatabaseException e) {
+            // Handle exception here
+        }
 		return carport;
 	}
 
     public void addPartsToPartsList(Carport carport) throws DatabaseException {
         //Numbers are placeholders for the type_variant_id used for the specific part
-        carport.getPartsList().add(getPartLine((int) Math.ceil(carport.getPostLength()), 101, carport.getPostQuantity()));
-        carport.getPartsList().add(getPartLine(carport.getFrontSternLength(), 102, carport.getFrontSternQuantity()));
-        carport.getPartsList().add(getPartLine(carport.getBackSternLength(), 102, carport.getBackSternQuantity()));
-        carport.getPartsList().add(getPartLine((int) Math.ceil(carport.getSideSternLength()), 102, carport.getSideSternQuantity()));
-        carport.getPartsList().add(getPartLine(carport.getRafterLength(), 201, carport.getRafterQuantity()));
-        carport.getPartsList().add(getPartLine(carport.getPurlinLength(), 201, carport.getPurlinQuantity()));
+        carport.getPartsList().add(getPartLine((int) Math.ceil(carport.getPostLength()), 101, carport.getNumberOfPosts()));
+        carport.getPartsList().add(getPartLine(carport.getFrontSternLength(), 102, carport.getNumberOfFrontSterns()));
+        carport.getPartsList().add(getPartLine(carport.getBackSternLength(), 102, carport.getNumberOfBackSterns()));
+        carport.getPartsList().add(getPartLine((int) Math.ceil(carport.getSideSternLength()), 102, carport.getNumberOfSideSterns()));
+        carport.getPartsList().add(getPartLine(carport.getRafterLength(), 201, carport.getNumberOfRafters()));
+        carport.getPartsList().add(getPartLine(carport.getPurlinLength(), 201, carport.getNumberOfPurlins()));
     }
 
     private PartLine getPartLine(int intendedLength, int typeVariantId, int quantity) throws DatabaseException {

@@ -79,6 +79,7 @@ public class CustomerMapper {
 
     public Customer saveCustomer(String name, String email, String address, String zip, String phone) throws DatabaseException{
 
+        Customer customer = null;
         String query = """
 				INSERT INTO customers (name, email, address, zip, phone)
 				VALUES(?, ?, ?, ?, ?)
@@ -98,13 +99,13 @@ public class CustomerMapper {
                     //Set getInt to 1 instead of directly looking for the column "id", so it always looks at the first returned column (which should only be id).
                     //Avoids any problems with naming mismatch for returned keys.
                     int customerId = rs.getInt(1);
+                    customer = new Customer(customerId, name, email, address, zip, phone);
                 } else throw new DatabaseException("Fejl: kunne ikke gemme ordre, ingen genereret id på ordre");
             }
 
         } catch (SQLException e) {
             throw new DatabaseException("Fejl: kunne ikke gemme ordrelinje");
         }
-
-
+        return customer;
     }
 }
