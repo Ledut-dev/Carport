@@ -9,11 +9,11 @@
 </head>
 <body>
 
-<div class="wrapper" th:if="${session.admin == null}">Du er ikke logget ind</div> <!-- if session.admin== null  HTML is not viewed-->
+<div class="wrapper" th:if="${session.currentAdmin == null}">Du er ikke logget ind</div> <!-- if session.admin== null  HTML is not viewed-->
 
-<div class="wrapper" th:if="${session.admin != null}"> <!-- only shows HTML if admin!=null, not a safety check but adjacent-->
+<div class="wrapper" th:if="${session.currentAdmin != null}"> <!-- only shows HTML if admin!=null, not a safety check but adjacent-->
 
-<span th:text="${'Du er nu logget ind som: '+session.admin.name}"></span>
+<span th:text="${'Du er nu logget ind som: '+session.currentAdmin.name}"></span>
 
 <form method="GET" action="/change-user">
     <button type="submit" title="Du bliver logget ud!">Skift bruger</button> <!-- debating whether to make this as a custom tooltip to get rid of browser delay, but for now I think it is out of scope -->

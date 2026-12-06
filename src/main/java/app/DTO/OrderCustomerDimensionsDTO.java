@@ -6,7 +6,7 @@ public class OrderCustomerDimensionsDTO {
 	private int orderId;
 	private LocalDate orderDate;
 	private double suggestedPrice;
-	private double salesPrice;
+	private double price;
 	private int width;
 	private int depth;
 
@@ -54,12 +54,12 @@ public class OrderCustomerDimensionsDTO {
 		this.suggestedPrice = suggestedPrice;
 	}
 
-	public double getSalesPrice() {
-		return salesPrice;
+	public double getPrice() {
+		return price;
 	}
 
-	public void setSalesPrice(double salesPrice) {
-		this.salesPrice = salesPrice;
+	public void setPrice(double price) {
+		this.price = price;
 	}
 
 	public int getWidth() {

@@ -47,8 +47,7 @@ public class OrderService {
 	}
 
 	public List<OrderCustomerDimensionsDTO> allInquiriesSummaries() throws DatabaseException {
-		List<OrderCustomerDimensionsDTO> inquiriesList;
-		return inquiriesList = orderMapper.getOrderSummariesByStatus(OrderStatus.INQUIRY);
+		return orderMapper.getOrderSummariesByStatus(OrderStatus.INQUIRY);
 	}
 
     public void updateOrderStatus(int id, OrderStatus orderStatus) throws DatabaseException {

@@ -39,7 +39,7 @@ public class OrderMapper {
 			try (ResultSet rs = stm.executeQuery()) {
 				while (rs.next()) {
 					LocalDate date = rs.getDate("order_date").toLocalDate();
-					OrderStatus status = OrderStatus.valueOf(rs.getString("status"));
+					OrderStatus status = OrderStatus.valueOf(rs.getString("status").toUpperCase());
 					double price = rs.getDouble("price");
 					double suggestedPrice = rs.getDouble("suggested_price");
 					int depth = rs.getInt("depth");
@@ -144,7 +144,7 @@ public class OrderMapper {
 
         try (Connection connection = connectionPool.getConnection();
              PreparedStatement stm = connection.prepareStatement(query)) {
-            stm.setString(1, orderStatus.name());
+            stm.setString(1, orderStatus.name().toLowerCase());
 
 			try (ResultSet rs = stm.executeQuery();) {
 				while (rs.next()) {
