@@ -16,7 +16,8 @@ INSERT INTO public.admins (name, email, password) VALUES
 INSERT INTO public.customers (name, email, address, zip, phone) VALUES
     ('Anna Jensen',   'anna@example.com',  'Nørrebrogade 12', '2200', '12345678'),
     ('Mads Hansen',   'mads@example.com',  'Vesterbrogade 5', '1620', '23456789'),
-    ('Sofie Nielsen', 'sofie@example.com', 'Amagerbrogade 77', '2300', '34567890');
+    ('Sofie Nielsen', 'sofie@example.com', 'Amagerbrogade 77', '2300', '34567890'),
+    ('Jørgen Mortensen', 'jørgen@example.com', 'Østerbrogade 77', '2100', '45678901');
 
 -- types (ids 1-4)
 INSERT INTO public.types (description) VALUES
@@ -54,8 +55,8 @@ INSERT INTO public.orders (customer_id, width, height, depth, illustration, stat
     (2, 540, 230, 600, NULL,                 'paid',     '2026-11-28'),
     (3, 480, 210, 720, 'drawing_order3.svg', 'shipped',  '2026-12-01'),
     (4, 480, 210, 720, 'drawing_order4.svg', 'inquiry',  '2026-12-01'),
-    (5, 480, 210, 720, 'drawing_order5.svg', 'inquiry',  '2026-12-01'),
-    (6, 480, 210, 720, 'drawing_order6.svg', 'inquiry',  '2026-12-01');
+    (4, 480, 210, 720, 'drawing_order5.svg', 'inquiry',  '2026-12-01'),
+    (4, 480, 210, 720, 'drawing_order6.svg', 'inquiry',  '2026-12-01');
 
 -- order_lines
 INSERT INTO public.order_lines (purpose, order_id, material_id, intended_length, quantity, help_text) VALUES
