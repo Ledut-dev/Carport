@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Opret forespørgsel</title>
     <link rel="stylesheet" href="css/order-form-style.css">
+    <script src="js/order-form.js" defer></script>
 </head>
 <body>
 <div id="form-container">
@@ -76,9 +77,24 @@
                 <span class="range-error">Skal være et helt tal mellem 200 og 400 cm</span>
             </div>
 
+            <div class="form-option">
+                <label for="has-shed">Skur</label>
+                <input type="checkbox" id="has-shed" name="has-shed">
+            </div>
+
+            <div class="form-option" id="shed-width-option" hidden>
+                <label for="shed-width">Bredde på skur</label>
+                <div class="input-with-unit">
+                    <input type="number" id="shed-width" name="shed-width" placeholder="Bredde i cm" min="100" max="700">
+                    <span>cm</span>
+                </div>
+                <span class="range-error">Skal være et helt tal mellem 100 og 700 cm</span>
+            </div>
+
             <div id="form-button">
                 <button type="submit">Send forespørgsel</button>
             </div>
+        </div>
     </form>
 </div>
 
