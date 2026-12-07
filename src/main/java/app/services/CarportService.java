@@ -25,7 +25,7 @@ public class CarportService {
 	}
 
 	// === Methods ===
-	public Carport createCarport(int depth, int width, int height, boolean hasShed, int shedWidth, double shedDepthFactor) throws DatabaseException {
+	public Carport createCarport(int depth, int width, int height) throws DatabaseException {
 
 		Carport carport = new Carport(depth, width, height);
 		carport.setNumberOfPosts(calcPostQuantity(carport));
@@ -38,11 +38,32 @@ public class CarportService {
 		carport.setBackSternLength(carport.getRafterLength()); // Back stern is the same length as a rafter board
 		carport.setSideSternLength(calcSideSternLength(carport));
 
-		if (hasShed) {
-			carport.setShed(new Shed(shedWidth, (int) Math.ceil(calcShedDepth(carport)*shedDepthFactor), (int) Math.ceil(calcShedHeight(carport))));
-			carport.getShed().setNumberOfShedPosts(calcNumberOfShedPosts(carport));
-			carport.getShed().setNumberOfCladding(calcNumberOfCladding(carport));
+		//This method should call addPartsToPartsList, as far as I remember us talking about, meaning that when OrderService calls CarportService.createCarport,
+		//it creates the carport from the dimensions passed as arguments, does the calculations for length and quantity, then adds the needed PartLines to the Carports partsList array.
+		try {
+			addPartsToPartsList(carport);
+		} catch (DatabaseException e) {
+			// Handle exception here
 		}
+		return carport;
+	}
+
+	public Carport createCarport(int depth, int width, int height, int shedWidth, double shedDepthFactor) throws DatabaseException {
+
+		Carport carport = new Carport(depth, width, height);
+		carport.setNumberOfPosts(calcPostQuantity(carport));
+		carport.setPostLength(calcPostLength(carport));
+		carport.setPurlinLength(calcPurlinLength(carport));
+		carport.setNumberOfPurlins(calcPurlinQuantity(carport));
+		carport.setNumberOfRafters(calcRafterQuantity(carport));
+		carport.setRafterLength(calcRafterLength(carport));
+		carport.setFrontSternLength(width); // Front stern spans entire width of carport
+		carport.setBackSternLength(carport.getRafterLength()); // Back stern is the same length as a rafter board
+		carport.setSideSternLength(calcSideSternLength(carport));
+
+		carport.setShed(new Shed(shedWidth, (int) Math.ceil(calcShedDepth(carport)*shedDepthFactor), (int) Math.ceil(calcShedHeight(carport))));
+		carport.getShed().setNumberOfShedPosts(calcNumberOfShedPosts(carport));
+		carport.getShed().setNumberOfCladding(calcNumberOfCladding(carport));
 
 		//This method should call addPartsToPartsList, as far as I remember us talking about, meaning that when OrderService calls CarportService.createCarport,
 		//it creates the carport from the dimensions passed as arguments, does the calculations for length and quantity, then adds the needed PartLines to the Carports partsList array.
@@ -173,8 +194,9 @@ public class CarportService {
 	private int calcNumberOfShedPosts(Carport carport) {
 		int depthMinusOverhang = carport.getDepth() -
 				(carport.getOverhangFront() + carport.getOverhangBack());
+		double distanceBetweenPosts = (double) depthMinusOverhang / (calcPostsDepth(carport)-1);
 
-		if ((double) depthMinusOverhang / (calcPostsDepth(carport)-1) - carport.getShedWidth() <= carport.getPostSideLength() / 2 + carport.getCladdingDimensions()[0]) {
+		if (distanceBetweenPosts - carport.getShedWidth() <= carport.getPostSideLength() / 2 + carport.getCladdingDimensions()[0]) {
 			return 0;
 		} else {
 			return 2;
@@ -184,9 +206,8 @@ public class CarportService {
 	private int calcNumberOfCladding(Carport carport) {
 		double boardWidth = carport.getCladdingDimensions()[1];
 		double overlay = carport.getCladdingOverlay();
-		int shedWidth = carport.getShedWidth();
 		int numberOfBoardsDepth = (int) Math.ceil((carport.getShedDepth() - overlay) / (boardWidth - overlay));
-		int numberOfBoardsWidth = (int) Math.ceil((shedWidth - overlay) / (boardWidth - overlay));
+		int numberOfBoardsWidth = (int) Math.ceil((carport.getShedWidth() - overlay) / (boardWidth - overlay));
 		return numberOfBoardsDepth * 2 + numberOfBoardsWidth *2;
 	}
 }

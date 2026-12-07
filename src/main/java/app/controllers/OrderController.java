@@ -46,7 +46,11 @@ public class OrderController {
         //Reloading the page with an error message attribute in our ctx if the DB operation fails, otherwise redirecting to order-success.html.
         try {
             //createOrder is an empty method at the moment, and is just a call here. Need to actually create the createOrder() method.
-            orderService.createOrder(height, width, depth, name, address, zip, email, phone, hasShed, shedWidth, shedDepthFactor);
+            if (hasShed) {
+                orderService.createOrder(height, width, depth, name, address, zip, email, phone, shedWidth, shedDepthFactor);
+            } else {
+                orderService.createOrder(height, width, depth, name, address, zip, email, phone);
+            }
             ctx.redirect("/order-success");
         } catch (DatabaseException e) {
             ctx.attribute("error", e.getMessage());

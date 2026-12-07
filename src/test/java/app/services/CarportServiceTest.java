@@ -2,6 +2,8 @@ package app.services;
 
 import app.entities.Carport;
 import app.entities.Order;
+import app.entities.Shed;
+import app.exceptions.DatabaseException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -224,10 +226,72 @@ class CarportServiceTest {
 
 		int expectedQuantity = 13;
 	}
+
+	// === Shed calcs ===
+
+	@Test
+	public void calcShedDepth530() throws DatabaseException {
+		carport = new Carport(700, 600, 210);
+		Shed shed = new Shed(250, (int) Math.ceil(carportService.calcShedDepth(carport)),191);
+		carport.setShed(shed);
+
+		double resultDepth = carport.getShedDepth();
+		double expectedDepth = 530;
+
+		assertEquals(expectedDepth, resultDepth);
+	}
+
+	@Test
+	public void calcShedHeight191() throws DatabaseException {
+		carport = new Carport(700, 600, 210);
+		Shed shed = new Shed(250, 530,(int) Math.ceil(carportService.calcShedHeight(carport)));
+		carport.setShed(shed);
+
+		double resultHeight = carport.getShedHeight();
+		double expectedHeight = 191;
+
+		assertEquals(expectedHeight, resultHeight);
+	}
+
+	@Test
+	public void calcNumberOfShedPosts2() throws DatabaseException {
+		carport = new Carport(700, 600, 210);
+		Shed shed = new Shed(250, 530, 191);
+		carport.setShed(shed);
+
+		double resultQuantity = carportService.calcNumberOfShedPosts(carport);
+		double expectedQuantity = 2;
+
+		assertEquals(expectedQuantity, resultQuantity);
+	}
+
+	@Test
+	public void calcNumberOfShedPosts0() throws DatabaseException {
+		carport = new Carport(700, 600, 210);
+		Shed shed = new Shed(285, 530, 191);
+		carport.setShed(shed);
+
+		double resultQuantity = carportService.calcNumberOfShedPosts(carport);
+		double expectedQuantity = 0;
+
+		assertEquals(expectedQuantity, resultQuantity);
+	}
+
+	@Test
+	public void calcNumberOfCladding174() throws DatabaseException {
+		carport = new Carport(700, 600, 210);
+		Shed shed = new Shed(250, 530, 191);
+		carport.setShed(shed);
+
+		double resultQuantity = carportService.calcNumberOfCladding(carport);
+		double expectedQuantity = 208;
+
+		assertEquals(expectedQuantity, resultQuantity);
+	}
 	*/
 
 	@Test
-	public void createCarportD700W600H210() {
+	public void createCarportD700W600H210() throws DatabaseException {
 		carport = carportService.createCarport(700, 600, 210);
 
 		int expectedPostQuantity = 6;
@@ -252,7 +316,7 @@ class CarportServiceTest {
 	}
 
 	@Test
-	public void createCarportD1100W360H270() {
+	public void createCarportD1100W360H270() throws DatabaseException {
 		carport = carportService.createCarport(1100, 360, 270);
 
 
@@ -278,7 +342,7 @@ class CarportServiceTest {
 	}
 
 	@Test
-	public void createCarportD720W1080H240() {
+	public void createCarportD720W1080H240() throws DatabaseException {
 		carport = carportService.createCarport(720, 1080, 240);
 
 		int expectedPostQuantity = 9;

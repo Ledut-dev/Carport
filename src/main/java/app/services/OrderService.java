@@ -20,7 +20,7 @@ public class OrderService {
         this.orderMapper = new OrderMapper(connectionPool);
     }
 
-	public Order createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phone, boolean hasShed, int shedWidth, double shedDepthFactor) throws DatabaseException {
+	public Order createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phone) throws DatabaseException {
 		CustomerService customerService = new CustomerService(connectionPool);
 		CarportService carportService = new CarportService(connectionPool);
 
@@ -33,7 +33,33 @@ public class OrderService {
 		//Set the customer on our order.
 		order.setCustomer(customer);
 
-		Carport carport = carportService.createCarport(depth, width, height, hasShed, shedWidth, shedDepthFactor);
+		Carport carport = carportService.createCarport(depth, width, height);
+
+		//After carport has been created, and calcs have been run during creation, the carport is then set on our order.
+		order.setCarport(carport);
+
+		//Full order is then saved to our DB via saveOrder.
+		//orderId is then set in the same call. orderMapper.saveOrder returns the id assigned to the created order by our DB serial.
+		//Could have this call a separate method in OrderService called saveOrder instead of directly calling the mapper.
+		order.setId(orderMapper.saveOrder(order));
+
+		return order;
+	}
+
+	public Order createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phone, int shedWidth, double shedDepthFactor) throws DatabaseException {
+		CustomerService customerService = new CustomerService(connectionPool);
+		CarportService carportService = new CarportService(connectionPool);
+
+		Order order = new Order(OrderStatus.INQUIRY);
+
+		//Possible we should call a userService.getCustomerByEmail first, to check if customer already exists.
+		//Also possible to do the moment we try and save a customer - in that case not touching the customers table if the user/email already exists, but instead mapping the customer from the DB.
+		Customer customer = customerService.createCustomer(name, email, address, zip, phone);
+
+		//Set the customer on our order.
+		order.setCustomer(customer);
+
+		Carport carport = carportService.createCarport(depth, width, height, shedWidth, shedDepthFactor);
 
 		//After carport has been created, and calcs have been run during creation, the carport is then set on our order.
 		order.setCarport(carport);
