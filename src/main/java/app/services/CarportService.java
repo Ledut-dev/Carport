@@ -3,6 +3,7 @@ package app.services;
 import app.entities.Carport;
 import app.entities.Material;
 import app.entities.PartLine;
+import app.entities.Shed;
 import app.exceptions.DatabaseException;
 import app.persistence.CarportMapper;
 import app.persistence.ConnectionPool;
@@ -38,10 +39,9 @@ public class CarportService {
 		carport.setSideSternLength(calcSideSternLength(carport));
 
 		if (hasShed) {
-			carport.setShedWidth(shedWidth);
-			carport.setShedHeight(calcShedHeight(carport));
-			addShedPosts(carport);
-			carport.setCladdingQuantity(calcCladdingQuantity(carport));
+			carport.setShed(new Shed(shedWidth, (int) Math.ceil(calcShedDepth(carport)), (int) Math.ceil(calcShedHeight(carport))));
+			carport.getShed().setNumberOfShedPosts(calcNumberOfShedPosts(carport));
+			carport.getShed().setNumberOfCladding(calcNumberOfCladding(carport));
 		}
 
 		//This method should call addPartsToPartsList, as far as I remember us talking about, meaning that when OrderService calls CarportService.createCarport,
@@ -56,19 +56,21 @@ public class CarportService {
 
     public void addPartsToPartsList(Carport carport) throws DatabaseException {
         //Numbers are placeholders for the type_variant_id used for the specific part
-        carport.getPartsList().add(newPartLine((int) Math.ceil(carport.getPostLength()), 101, carport.getNumberOfPosts()));
-        carport.getPartsList().add(newPartLine(carport.getFrontSternLength(), 102, carport.getNumberOfFrontSterns()));
-        carport.getPartsList().add(newPartLine(carport.getBackSternLength(), 102, carport.getNumberOfBackSterns()));
-        carport.getPartsList().add(newPartLine((int) Math.ceil(carport.getSideSternLength()), 102, carport.getNumberOfSideSterns()));
-        carport.getPartsList().add(newPartLine(carport.getRafterLength(), 201, carport.getNumberOfRafters()));
-        carport.getPartsList().add(newPartLine(carport.getPurlinLength(), 201, carport.getNumberOfPurlins()));
-		if (carport.getShedWidth != null) {
-			carport.getPartsList().add(newPartLine(carport.getShedHeight(), 301, carport.getCladdingQuantity()));
-			// Eventuelt en stolpe til døren og et Z til bag døren
+        carport.getPartsList().add(newPartLine("Stolpe", (int) Math.ceil(carport.getPostLength()), 101, carport.getNumberOfPosts()));
+        carport.getPartsList().add(newPartLine("Forstern", carport.getFrontSternLength(), 102, carport.getNumberOfFrontSterns()));
+        carport.getPartsList().add(newPartLine("Bagstern", carport.getBackSternLength(), 102, carport.getNumberOfBackSterns()));
+        carport.getPartsList().add(newPartLine("Sidestern", (int) Math.ceil(carport.getSideSternLength()), 102, carport.getNumberOfSideSterns()));
+        carport.getPartsList().add(newPartLine("Spær", carport.getRafterLength(), 201, carport.getNumberOfRafters()));
+        carport.getPartsList().add(newPartLine("Rem", carport.getPurlinLength(), 201, carport.getNumberOfPurlins()));
+		if (carport.getShed() != null) {
+			carport.getPartsList().add(newPartLine("Belægning til skur", carport.getShedHeight(), 301, carport.getNumberOfCladding()));
+			carport.getPartsList().add(newPartLine("Stolpe til skur", (int) Math.ceil(carport.getPostLength()), 101, carport.getNumberOfShedPosts()));
+			carport.getPartsList().add(newPartLine("Stolpe til dør", 300, 101, 1));
+			// Z til dør
 		}
     }
 
-    private PartLine newPartLine(int intendedLength, int typeVariantId, int quantity) throws DatabaseException {
+    private PartLine newPartLine(String purpose, int intendedLength, int typeVariantId, int quantity) throws DatabaseException {
         List<Material> materials = carportMapper.getMaterialsByTypeVariantId(typeVariantId);
 
         int multiples = 0; // Multiples are repeatedly increased in order to try with more materials if none are long enough, so it needs to start at 0
@@ -90,7 +92,7 @@ public class CarportService {
             }
         }
 
-        return new PartLine(optimal, multiples*quantity);
+        return new PartLine(purpose, optimal, multiples*quantity);
     }
 
 	private List<Material> getLongEnoughMaterials(List<Material> materials, int intendedLength) {
@@ -160,25 +162,30 @@ public class CarportService {
 		return calcMaterialsInLine(distance, maxRafterDistance);
 	}
 
-	private double calcShedHeight(Carport carport) {
-		return carport.getHeight()-carport.getPurlinDimensions()[0]-carport.getRafterDimensions()[0];
+	private double calcShedDepth(Carport carport) {
+		return carport.getWidth() - carport.getOverhangSides();
 	}
 
-	private void addShedPosts(Carport carport) {
+	private double calcShedHeight(Carport carport) {
+		return carport.getHeight()-carport.getRafterDimensions()[0];
+	}
+
+	private int calcNumberOfShedPosts(Carport carport) {
 		int depthMinusOverhang = carport.getDepth() -
 				(carport.getOverhangFront() + carport.getOverhangBack());
 
-		if (depthMinusOverhang / (calcPostsDepth(carport)-1) - carport.getShedWidth > carport.getPostSideLength() / 2 + carport.getCladdingDimensions()[0]) {
-			carport.setPostQuantity(carport.getPostQuantity()+calcPostsWidth(carport));
+		if ((double) depthMinusOverhang / (calcPostsDepth(carport)-1) - carport.getShedWidth() <= carport.getPostSideLength() / 2 + carport.getCladdingDimensions()[0]) {
+			return 0;
+		} else {
+			return 2;
 		}
 	}
 
-	private int calcCladdingQuantity(Carport carport) {
+	private int calcNumberOfCladding(Carport carport) {
 		double boardWidth = carport.getCladdingDimensions()[1];
 		double overlay = carport.getCladdingOverlay();
-		int shedDepth = carport.getWidth() - carport.getOverhangSides();
 		int shedWidth = carport.getShedWidth();
-		int numberOfBoardsDepth = (int) Math.ceil((shedDepth - overlay) / (boardWidth - overlay));
+		int numberOfBoardsDepth = (int) Math.ceil((carport.getShedDepth() - overlay) / (boardWidth - overlay));
 		int numberOfBoardsWidth = (int) Math.ceil((shedWidth - overlay) / (boardWidth - overlay));
 		return numberOfBoardsDepth * 2 + numberOfBoardsWidth *2;
 	}

@@ -94,8 +94,9 @@ public class CarportMapper {
                     //We are currently ignoring 'totalCost' and 'description' in our PartLine object.
                     //I'd think our totalCost gets calculated on the PartLine construction, but need to talk through how we wanna do it.
                     String description = rs.getString("help_text");
+                    String purpose = rs.getString("purpose");
 
-                    partLines.add(new PartLine(material, quantity));
+                    partLines.add(new PartLine(purpose, material, quantity));
                 }
             }
         } catch (SQLException e) {

@@ -8,6 +8,9 @@ public class Carport {
 	private int width;
 	private int height;
 	private List<PartLine> partsList;
+
+	private Shed shed;
+
 	// Illustration in future
 	private final int maxPostDistanceWidth = 550;
 	private final int maxPostDistanceDepth = 310;
@@ -21,6 +24,8 @@ public class Carport {
 	private double[] sternDimensions = {2.5, 20}; // Smallest number first. Stern boards are 25x200 mm.
 	private double[] rafterDimensions = {4.5, 19.5}; // Smallest number first. Rafter boards are 45x195 mm.
 	private double[] purlinDimensions = {4.5, 19.5}; // Smallest number first. Purlin boards are 45x195 mm.
+	private double[] claddingDimensions = {1.6, 10}; // Smallest number first. Cladding boards are 16x100 mm.
+	private double claddingOverlay = 2.5;
 
 	// === Material quantities ===
 	private int numberOfPosts;
@@ -90,6 +95,14 @@ public class Carport {
 		this.height = height;
 	}
 
+	public Shed getShed() {
+		return shed;
+	}
+
+	public void setShed(Shed shed) {
+		this.shed = shed;
+	}
+
 	public List<PartLine> getPartsList() {
 		return partsList;
 	}
@@ -152,6 +165,22 @@ public class Carport {
 
 	public void setPurlinDimensions(double[] purlinDimensions) {
 		this.purlinDimensions = purlinDimensions;
+	}
+
+	public double[] getCladdingDimensions() {
+		return claddingDimensions;
+	}
+
+	public void setCladdingDimensions(double[] claddingDimensions) {
+		this.claddingDimensions = claddingDimensions;
+	}
+
+	public double getCladdingOverlay() {
+		return claddingOverlay;
+	}
+
+	public void setCladdingOverlay(double claddingOverlay) {
+		this.claddingOverlay = claddingOverlay;
 	}
 
 	public int getNumberOfPosts() {
@@ -250,4 +279,24 @@ public class Carport {
 		this.purlinLength = purlinLength;
 	}
 
+	// Setters for shed are in the Shed class
+	public int getShedWidth() {
+		return shed.getWidth();
+	}
+
+	public int getShedDepth() {
+		return shed.getDepth();
+	}
+
+	public int getShedHeight() {
+		return shed.getHeight();
+	}
+
+	public int getNumberOfCladding() {
+		return shed.getNumberOfCladding();
+	}
+
+	public int getNumberOfShedPosts() {
+		return shed.getNumberOfShedPosts();
+	}
 }
