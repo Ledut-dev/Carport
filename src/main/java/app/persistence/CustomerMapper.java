@@ -108,4 +108,32 @@ public class CustomerMapper {
         }
         return customer;
     }
+
+    public Customer getCustomerByOrderId(int id) throws DatabaseException {
+        String query = """
+            SELECT name, email, address, zip, phone
+            FROM customers c
+            JOIN orders o ON o.customer_id = c.id
+            WHERE o.id = ?
+            """;
+        Customer customer = null;
+        try (Connection connection = connectionPool.getConnection();
+             PreparedStatement stm = connection.prepareStatement(query)) {
+            stm.setInt(1, id);
+            try (ResultSet rs = stm.executeQuery()) {
+                if (rs.next()) {
+                    String name = rs.getString("name");
+                    String email = rs.getString("email");
+                    String address = rs.getString("address");
+                    String zip = rs.getString("zip");
+                    String phone = rs.getString("phone");
+                    customer = new Customer(id, name, email, address, zip, phone);
+                }
+            }
+        } catch (SQLException e) {
+            logger.error(e.getMessage());
+            throw new DatabaseException("Kunden kunne ikke findes.");
+        }
+        return customer;
+    }
 }
