@@ -11,6 +11,7 @@ public class Order {
 	private Carport carport;
 	private double price;
 	private double suggestedPrice;
+	private double contributionRatio;
 	private Customer customer;
 
 	public Order(int id, LocalDate date, OrderStatus status, double price, double suggestedPrice) {
@@ -64,12 +65,24 @@ public class Order {
 		return this.price;
 	}
 
+	public void setPrice(double price) {
+		this.price = price;
+	}
+
 	public double getSuggestedPrice() {
 		return suggestedPrice;
 	}
 
 	public void setSuggestedPrice(double suggestedPrice) {
 		this.suggestedPrice = suggestedPrice;
+	}
+
+	public double getContributionRatio() {
+		return contributionRatio;
+	}
+
+	public void setContributionRatio(double contributionRatio) {
+		this.contributionRatio = contributionRatio;
 	}
 
 	public Customer getCustomer() {
