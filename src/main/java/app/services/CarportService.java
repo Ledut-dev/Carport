@@ -56,18 +56,12 @@ public class CarportService {
 
     public void addPartsToPartsList(Carport carport) throws DatabaseException {
         //Numbers are placeholders for the type_variant_id used for the specific part
-        carport.getPartsList().add(getPartLine((int) Math.ceil(carport.getPostLength()), 101, carport.getNumberOfPosts()));
-        carport.getPartsList().add(getPartLine(carport.getFrontSternLength(), 102, carport.getNumberOfFrontSterns()));
-        carport.getPartsList().add(getPartLine(carport.getBackSternLength(), 102, carport.getNumberOfBackSterns()));
-        carport.getPartsList().add(getPartLine((int) Math.ceil(carport.getSideSternLength()), 102, carport.getNumberOfSideSterns()));
-        carport.getPartsList().add(getPartLine(carport.getRafterLength(), 201, carport.getNumberOfRafters()));
-        carport.getPartsList().add(getPartLine(carport.getPurlinLength(), 201, carport.getNumberOfPurlins()));
-        carport.getPartsList().add(newPartLine((int) Math.ceil(carport.getPostLength()), 101, carport.getPostQuantity()));
-        carport.getPartsList().add(newPartLine(carport.getFrontSternLength(), 102, carport.getFrontSternQuantity()));
-        carport.getPartsList().add(newPartLine(carport.getBackSternLength(), 102, carport.getBackSternQuantity()));
-        carport.getPartsList().add(newPartLine((int) Math.ceil(carport.getSideSternLength()), 102, carport.getSideSternQuantity()));
-        carport.getPartsList().add(newPartLine(carport.getRafterLength(), 201, carport.getRafterQuantity()));
-        carport.getPartsList().add(newPartLine(carport.getPurlinLength(), 201, carport.getPurlinQuantity()));
+        carport.getPartsList().add(newPartLine((int) Math.ceil(carport.getPostLength()), 101, carport.getNumberOfPosts()));
+        carport.getPartsList().add(newPartLine(carport.getFrontSternLength(), 102, carport.getNumberOfFrontSterns()));
+        carport.getPartsList().add(newPartLine(carport.getBackSternLength(), 102, carport.getNumberOfBackSterns()));
+        carport.getPartsList().add(newPartLine((int) Math.ceil(carport.getSideSternLength()), 102, carport.getNumberOfSideSterns()));
+        carport.getPartsList().add(newPartLine(carport.getRafterLength(), 201, carport.getNumberOfRafters()));
+        carport.getPartsList().add(newPartLine(carport.getPurlinLength(), 201, carport.getNumberOfPurlins()));
 		if (carport.getShedWidth != null) {
 			carport.getPartsList().add(newPartLine(carport.getShedHeight(), 301, carport.getCladdingQuantity()));
 			// Eventuelt en stolpe til døren og et Z til bag døren
