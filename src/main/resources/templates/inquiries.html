@@ -22,24 +22,25 @@
     </tr>
     </thead>
     <tbody>
-    <tr class="clickable-row" th:each="inquiry : ${inquiriesList}">
-        <td><span th:if="${inquiry.orderDate != null}" th:text="${#temporals.format(inquiry.orderDate, 'dd.MM.yyyy')}">Bestillingsdato</span>
+    <tr class="clickable-row" th:each="order : ${ordersList}">
+        <td><span th:if="${order.orderDate != null}" th:text="${#temporals.format(order.orderDate, 'dd.MM.yyyy')}">Bestillingsdato</span>
         </td>
-        <td><span th:if="${inquiry.orderId != null}" th:text="${inquiry.orderId}">Ordre-ID</span></td>
-        <td><span th:if="${inquiry.getArea() != null}" th:utext="${inquiry.getArea()} + ' m<sup>2</sup>'">Areal</span></td>
-        <td><span th:if="${inquiry.email != null}" th:text="${inquiry.email}">Email</span></td>
-        <td><span th:if="${inquiry.suggestedPrice != null}"
-                  th:text="${inquiry.suggestedPrice} + ' kr.'">Prisforslag</span></td>
-        <td><span th:if="${inquiry.price != null}" th:text="${inquiry.price} + ' kr.'">Pris</span></td>
+        <td><span th:if="${order.orderId != null}" th:text="${order.orderId}">Ordre-ID</span></td>
+        <td><span th:if="${order.getArea() != null}" th:utext="${order.getArea()} + ' m<sup>2</sup>'">Areal</span></td>
+        <td><span th:if="${order.email != null}" th:text="${order.email}">Email</span></td>
+        <td><span th:if="${order.suggestedPrice != null}"
+                  th:text="${order.suggestedPrice} + ' kr.'">Prisforslag</span></td>
+        <td><span th:if="${order.price != null}" th:text="${order.price} + ' kr.'">Pris</span></td>
         <td>
-            <a th:href="@{/order-details/{id}(id=${inquiry.orderId})}"
-               aria-label="Gå til forespørgsel" class="fa fa-external-link"></a>
+            <a th:href="@{/order-details/{id}(id=${order.orderId})}" aria-label="Gå til forespørgsel">
+                <span class="fa fa-external-link"></span>
+            </a>
         </td>
     </tr>
     </tbody>
 </table>
 
-<div class="empty-list-information" th:if="${inquiriesList.isEmpty()}">
+<div class="empty-list-information" th:if="${ordersList.isEmpty()}">
     <p>Alle ordrer er behandlet</p>
 </div>
 

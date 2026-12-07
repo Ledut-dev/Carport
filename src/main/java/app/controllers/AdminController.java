@@ -62,7 +62,7 @@ public class AdminController {
             ctx.attribute ("errorMessage", e.getMessage());     //original databaseException message saved as attribute
         }
 
-        ctx.attribute("inquiriesList", inquiriesList);
+        ctx.attribute("ordersList", inquiriesList);
 
         ctx.render("inquiries");
     }
