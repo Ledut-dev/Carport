@@ -25,7 +25,7 @@ public class CarportService {
 	}
 
 	// === Methods ===
-	public Carport createCarport(int depth, int width, int height, boolean hasShed, int shedWidth) throws DatabaseException {
+	public Carport createCarport(int depth, int width, int height, boolean hasShed, int shedWidth, double shedDepthFactor) throws DatabaseException {
 
 		Carport carport = new Carport(depth, width, height);
 		carport.setNumberOfPosts(calcPostQuantity(carport));
@@ -39,7 +39,7 @@ public class CarportService {
 		carport.setSideSternLength(calcSideSternLength(carport));
 
 		if (hasShed) {
-			carport.setShed(new Shed(shedWidth, (int) Math.ceil(calcShedDepth(carport)), (int) Math.ceil(calcShedHeight(carport))));
+			carport.setShed(new Shed(shedWidth, (int) Math.ceil(calcShedDepth(carport)*shedDepthFactor), (int) Math.ceil(calcShedHeight(carport))));
 			carport.getShed().setNumberOfShedPosts(calcNumberOfShedPosts(carport));
 			carport.getShed().setNumberOfCladding(calcNumberOfCladding(carport));
 		}

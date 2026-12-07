@@ -1,19 +1,33 @@
 const hasShed = document.getElementById('has-shed');
-const shedWidthOption = document.getElementById('shed-width-option');
-const shedWidthInput = document.getElementById('shedWidth');
 
-function toggleShedWidth() {
-const checked = hasShed.checked;
-shedWidthOption.hidden = !checked;
-shedWidthInput.required = checked;
+// Everything that should only be visible/required when a shed is wanted
+const shedOptions = [
+    document.getElementById('shed-depth-option'),
+    document.getElementById('shed-width-option')
+];
 
-// Clear the value when unchecked so a stale number isn't submitted
-    if (!checked) {
-        shedWidthInput.value = '';
-    }
+function toggleShedOptions() {
+    const checked = hasShed.checked;
+
+    shedOptions.forEach(option => {
+        option.hidden = !checked;
+
+        option.querySelectorAll('input').forEach(input => {
+            input.required = checked;
+
+            // Clear values when unchecked so stale data isn't submitted
+            if (!checked) {
+                if (input.type === 'radio') {
+                    input.checked = false;
+                } else {
+                    input.value = '';
+                }
+            }
+        });
+    });
 }
 
-hasShed.addEventListener('change', toggleShedWidth);
+hasShed.addEventListener('change', toggleShedOptions);
 
-// Run once on load, in case the browser restores the checkbox state (e.g. back button)
-toggleShedWidth();
+// Run once on load, in case the browser restores the checkbox state
+toggleShedOptions();

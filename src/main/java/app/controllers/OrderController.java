@@ -35,6 +35,7 @@ public class OrderController {
         int width = Integer.parseInt(ctx.formParam("width"));
         int depth = Integer.parseInt(ctx.formParam("depth"));
         boolean hasShed = Objects.equals(ctx.formParam("hasShed"), "true");
+        double shedDepthFactor = Double.parseDouble(ctx.formParam("shed-depth"));
         int shedWidth = Integer.parseInt(ctx.formParam("shed-width"));
         String name = ctx.formParam("name");
         String address = ctx.formParam("address");
@@ -45,7 +46,7 @@ public class OrderController {
         //Reloading the page with an error message attribute in our ctx if the DB operation fails, otherwise redirecting to order-success.html.
         try {
             //createOrder is an empty method at the moment, and is just a call here. Need to actually create the createOrder() method.
-            orderService.createOrder(height, width, depth, name, address, zip, email, phone, hasShed, shedWidth);
+            orderService.createOrder(height, width, depth, name, address, zip, email, phone, hasShed, shedWidth, shedDepthFactor);
             ctx.redirect("/order-success");
         } catch (DatabaseException e) {
             ctx.attribute("error", e.getMessage());

@@ -20,7 +20,7 @@ public class OrderService {
         this.orderMapper = new OrderMapper(connectionPool);
     }
 
-	public Order createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phone, boolean hasShed, int shedWidth) throws DatabaseException {
+	public Order createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phone, boolean hasShed, int shedWidth, double shedDepthFactor) throws DatabaseException {
 		CustomerService customerService = new CustomerService(connectionPool);
 		CarportService carportService = new CarportService(connectionPool);
 
@@ -33,7 +33,7 @@ public class OrderService {
 		//Set the customer on our order.
 		order.setCustomer(customer);
 
-		Carport carport = carportService.createCarport(depth, width, height, hasShed, shedWidth);
+		Carport carport = carportService.createCarport(depth, width, height, hasShed, shedWidth, shedDepthFactor);
 
 		//After carport has been created, and calcs have been run during creation, the carport is then set on our order.
 		order.setCarport(carport);
