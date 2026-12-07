@@ -6,7 +6,7 @@ public class Customer {
     private String name;
     private String email;
     private String address;
-    private String zipCode;
+    private String zip;
     private String phone;
 
     public Customer(int id, String email) { //used for simple overview. SSort by Orderstatus
@@ -14,12 +14,12 @@ public class Customer {
         this.email = email;
     }
 
-    public Customer(int id, String name, String email, String address, String zipCode, String phone) { // Mapper constructor
+    public Customer(int id, String name, String email, String address, String zip, String phone) { // Mapper constructor
         this.id = id;
         this.name = name;
         this.email = email;
         this.address = address;
-        this.zipCode = zipCode;
+        this.zip = zip;
         this.phone = phone;
     }
 

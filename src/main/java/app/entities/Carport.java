@@ -23,12 +23,12 @@ public class Carport {
 	private double[] purlinDimensions = {4.5, 19.5}; // Smallest number first. Purlin boards are 45x195 mm.
 
 	// === Material quantities ===
-	private int postQuantity;
-	private int purlinQuantity;
-	private int rafterQuantity;
-	private int sideSternQuantity = 2; // Maybe 2 per side? Maybe that's in the parts list
-	private int frontSternQuantity = 1;
-	private int backSternQuantity = 1;
+	private int numberOfPosts;
+	private int numberOfPurlins;
+	private int numberOfRafters;
+	private int numberOfSideSterns = 2; // Maybe 2 per side? Maybe that's in the parts list
+	private int numberOfFrontSterns = 1;
+	private int numberOfBackSterns = 1;
 
 	// === Material intended lengths ===
 	private double postLength;
@@ -60,9 +60,8 @@ public class Carport {
 		double totalCostPrice = 0;
 
 		for (PartLine pl : partsList) {
-			totalCostPrice += pl.getMaterial().getCost();
+			totalCostPrice += pl.getTotalCost();
 		}
-
 		return totalCostPrice;
 	}
 	// === Getters/Setters ===
@@ -155,12 +154,12 @@ public class Carport {
 		this.purlinDimensions = purlinDimensions;
 	}
 
-	public int getPostQuantity() {
-		return postQuantity;
+	public int getNumberOfPosts() {
+		return numberOfPosts;
 	}
 
-	public void setPostQuantity(int postQuantity) {
-		this.postQuantity = postQuantity;
+	public void setNumberOfPosts(int numberOfPosts) {
+		this.numberOfPosts = numberOfPosts;
 	}
 
 	public double getPostLength() {
@@ -171,12 +170,12 @@ public class Carport {
 		this.postLength = postLength;
 	}
 
-	public int getSideSternQuantity() {
-		return sideSternQuantity;
+	public int getNumberOfSideSterns() {
+		return numberOfSideSterns;
 	}
 
-	public void setSideSternQuantity(int sideSternQuantity) {
-		this.sideSternQuantity = sideSternQuantity;
+	public void setNumberOfSideSterns(int numberOfSideSterns) {
+		this.numberOfSideSterns = numberOfSideSterns;
 	}
 
 	public double getSideSternLength() {
@@ -187,12 +186,12 @@ public class Carport {
 		this.sideSternLength = sideSternLength;
 	}
 
-	public int getFrontSternQuantity() {
-		return frontSternQuantity;
+	public int getNumberOfFrontSterns() {
+		return numberOfFrontSterns;
 	}
 
-	public void setFrontSternQuantity(int frontSternQuantity) {
-		this.frontSternQuantity = frontSternQuantity;
+	public void setNumberOfFrontSterns(int numberOfFrontSterns) {
+		this.numberOfFrontSterns = numberOfFrontSterns;
 	}
 
 	public int getFrontSternLength() {
@@ -203,12 +202,12 @@ public class Carport {
 		this.frontSternLength = frontSternLength;
 	}
 
-	public int getBackSternQuantity() {
-		return backSternQuantity;
+	public int getNumberOfBackSterns() {
+		return numberOfBackSterns;
 	}
 
-	public void setBackSternQuantity(int backSternQuantity) {
-		this.backSternQuantity = backSternQuantity;
+	public void setNumberOfBackSterns(int numberOfBackSterns) {
+		this.numberOfBackSterns = numberOfBackSterns;
 	}
 
 	public int getBackSternLength() {
@@ -219,12 +218,12 @@ public class Carport {
 		this.backSternLength = backSternLength;
 	}
 
-	public int getRafterQuantity() {
-		return rafterQuantity;
+	public int getNumberOfRafters() {
+		return numberOfRafters;
 	}
 
-	public void setRafterQuantity(int rafterQuantity) {
-		this.rafterQuantity = rafterQuantity;
+	public void setNumberOfRafters(int numberOfRafters) {
+		this.numberOfRafters = numberOfRafters;
 	}
 
 	public int getRafterLength() {
@@ -235,12 +234,12 @@ public class Carport {
 		this.rafterLength = rafterLength;
 	}
 
-	public int getPurlinQuantity() {
-		return purlinQuantity;
+	public int getNumberOfPurlins() {
+		return numberOfPurlins;
 	}
 
-	public void setPurlinQuantity(int purlinQuantity) {
-		this.purlinQuantity = purlinQuantity;
+	public void setNumberOfPurlins(int numberOfPurlins) {
+		this.numberOfPurlins = numberOfPurlins;
 	}
 
 	public int getPurlinLength() {
