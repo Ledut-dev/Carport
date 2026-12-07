@@ -1,83 +1,24 @@
-#headline{
-border-bottom: 3px solid darkblue;
-}
-
-.inquiry{
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
-
-    outline: 1px solid blue; /*change color */
-
-    padding: 10px;
-    margin-top: 10px;
-    margin-bottom: 10px;
-
-    p{
-        outline: 1px solid darkblue;
-        margin: 0 20px 0 20px;
-    }
-}
-
-.orders{
-    padding: 10px;
-    outline: 1px dashed red;
-}
-
-table {
-    border-collapse: collapse;
-
-    th {
-        padding: 1rem;
+tr.clickable-row {
+    &:focus-within, &:hover {
+        outline: 0.188rem solid var(--black);
+        outline-offset: -0.313rem;
     }
 
-    td {
-        padding: 1.5rem 1rem;
-    }
+    a {
+        color: var(--brand-blue);
+        display: grid;
+        place-content: center;
+        text-decoration: none;
 
-    thead tr {
-        background-color: var(--brand-blue);
-        color: white;
-        font-size: 1.125rem;
-    }
-
-    tbody tr {
-        background-color: var(--grey-05);
-        position: relative;
-
-        &:focus-within, &:hover {
-            outline: 0.188rem solid var(--black);
-            outline-offset: -0.313rem;
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
         }
 
-        &:nth-child(even) {
-            background-color: var(--grey-30);
-            );
+        span.fa-external-link {
+            font-size: 1.5rem;
         }
 
-        th {
-            text-align: left;
-        }
-
-        td {
-            text-align: center;
-        }
-
-        a {
-            color: var(--brand-blue);
-            display: grid;
-            place-content: center;
-            text-decoration: none;
-
-            &::after {
-                content: "";
-                position: absolute;
-                inset: 0;
-            }
-
-            span.fa-external-link {
-                font-size: 1.5rem;
-            }
-
-        }
     }
 }

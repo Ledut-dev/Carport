@@ -1,0 +1,38 @@
+table, th, td {
+    border-style: solid;
+    border-width: 0.1rem;
+    border-color: var(--black);
+}
+table {
+    border-collapse: collapse;
+    th {
+        padding: 1rem;
+    }
+
+    td {
+        padding: 1rem;
+    }
+
+    thead tr {
+        background-color: var(--brand-blue);
+        color: white;
+        font-size: 1.125rem;
+    }
+
+    tbody tr {
+        background-color: var(--grey-05);
+
+        &:nth-child(even) {
+            background-color: var(--grey-30);
+        );
+        }
+
+        th {
+            text-align: left;
+        }
+
+        td {
+            text-align: center;
+        }
+    }
+}
