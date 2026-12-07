@@ -60,23 +60,13 @@ table {
 
         td {
             text-align: center;
-
-            &:has(button) {
-                padding: 0.5rem;
-            }
         }
 
-        button {
-            appearance: none;
-            background: none;
-            border: none;
+        a {
             color: var(--brand-blue);
             display: grid;
             place-content: center;
-
-            &:focus {
-                outline: none;
-            }
+            text-decoration: none;
 
             &::after {
                 content: "";
@@ -84,9 +74,10 @@ table {
                 inset: 0;
             }
 
-            span.material-symbols-outlined {
-                font-size: 2rem;
+            span.fa-external-link {
+                font-size: 1.5rem;
             }
+
         }
     }
 }
