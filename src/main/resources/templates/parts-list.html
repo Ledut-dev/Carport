@@ -5,18 +5,18 @@
     <title>Stykliste</title>
 </head>
 <body>
-
-<table>
-    <thead>
-    <th scope="col">Varenummer</th>
-    <th scope="col">Antal</th>
-    <th scope="col">Varebeskrivelse</th>
-    <th scope="col">Hjælpetekst</th>
-    <th scope="col">Længde</th>
-    <!--In the video, Martin also has a width and height for each line in the partslist.
-    Can't really see why, as those dimensions are listed under "Vare Beskrivelse", potentially to look them up faster instead of in the "description"-->
-    </thead>
-    <tbody>
+<div th:fragment="parts-list-content">
+    <table>
+        <thead>
+        <th scope="col">Varenummer</th>
+        <th scope="col">Antal</th>
+        <th scope="col">Varebeskrivelse</th>
+        <th scope="col">Hjælpetekst</th>
+        <th scope="col">Længde</th>
+        <!--In the video, Martin also has a width and height for each line in the partslist.
+        Can't really see why, as those dimensions are listed under "Vare Beskrivelse", potentially to look them up faster instead of in the "description"-->
+        </thead>
+        <tbody>
 
         <tr th:each="partline : ${inquiry.carport.partsList}">
 

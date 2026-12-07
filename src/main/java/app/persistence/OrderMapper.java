@@ -122,7 +122,7 @@ public class OrderMapper {
 				stm.setInt(3, pl.getMaterial().getId());
 				stm.setInt(4, pl.getIntendedLength());
 				stm.setInt(5, pl.getQuantity());
-				stm.setString(6, pl.getDescription());
+				stm.setString(6, pl.getHelpText());
 
 				stm.executeUpdate();
 			}
