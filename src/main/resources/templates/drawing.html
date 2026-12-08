@@ -31,6 +31,58 @@
 
     <rect class="post" th:x="${session.drawing.rightPostsX}" th:y="${session.drawing.backPostsY}" th:width="${session.drawing.postDimensions}" th:height="${session.drawing.postDimensions}"></rect> <!--back right post-->
 
+    <!-- left posts -->
+
+    <rect
+            th:if="${session.drawing.numberOfPostsDepth > 0}"
+            class="posts"
+            th:each="i : ${#numbers.sequence(0, session.drawing.numberOfPostsDepth - 1)}"
+            th:x="${session.drawing.leftPostsX}"
+            th:y="${(session.drawing.frontPostsY + session.drawing.postDimensions + session.drawing.spaceBetweenPostsDepth)+(i*session.drawing.spaceBetweenPostsDepth)}"
+            th:width="${session.drawing.postDimensions}"
+            th:height="${session.drawing.postDimensions}">
+    </rect>
+
+    <!-- right posts -->
+
+    <rect
+            th:if="${session.drawing.numberOfPostsDepth > 0}"
+            class="posts"
+            th:each="i : ${#numbers.sequence(0, session.drawing.numberOfPostsDepth - 1)}"
+            th:x="${session.drawing.rightPostsX}"
+            th:y="${(session.drawing.frontPostsY + session.drawing.postDimensions + session.drawing.spaceBetweenPostsDepth)+(i*session.drawing.spaceBetweenPostsDepth)}"
+            th:width="${session.drawing.postDimensions}"
+            th:height="${session.drawing.postDimensions}">
+    </rect>
+
+    <!-- front posts -->
+
+    <rect
+            th:if="${session.drawing.numberOfPostsWidth > 0}"
+            class="posts"
+            th:each="i : ${#numbers.sequence(0, session.drawing.numberOfPostsWidth - 1)}"
+            th:x="${(session.drawing.leftPostsX + session.drawing.postDimensions + session.drawing.spaceBetweenPostsWidth)+(i*session.drawing.spaceBetweenPostsWidth)}"
+            th:y="${session.drawing.frontPostsY}"
+            th:width="${session.drawing.postDimensions}"
+            th:height="${session.drawing.postDimensions}">
+    </rect>
+
+    <!-- back posts -->
+
+    <rect
+            th:if="${session.drawing.numberOfPostsWidth > 0}"
+            class="posts"
+            th:each="i : ${#numbers.sequence(0, session.drawing.numberOfPostsWidth - 1)}"
+            th:x="${(session.drawing.leftPostsX + session.drawing.postDimensions + session.drawing.spaceBetweenPostsWidth)+(i*session.drawing.spaceBetweenPostsWidth)}"
+            th:y="${session.drawing.backPostsY}"
+            th:width="${session.drawing.postDimensions}"
+            th:height="${session.drawing.postDimensions}">
+    </rect>
+
+
+
+
+
     <!-- purlin  -->
 
     <rect class="purlin" x="0" th:y="${session.drawing.frontPostsY}" th:width="${session.drawing.width}" th:height="${session.drawing.purlinDimensions}"></rect> <!--front purlin-->

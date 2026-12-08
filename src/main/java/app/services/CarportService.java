@@ -148,4 +148,12 @@ public class CarportService {
 		int maxRafterDistance = carport.getMaxRafterDistance();
 		return calcMaterialsInLine(distance, maxRafterDistance);
 	}
+
+	public int postsDepth(Carport carport){ //used in drawing
+		return calcPostsDepth(carport);
+	}
+	public int postsWidth(Carport carport){ //used in drawing
+		return calcPostsWidth(carport);
+	}
+
 }
