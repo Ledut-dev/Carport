@@ -31,7 +31,7 @@
 
     <rect class="post" th:x="${session.drawing.rightPostsX}" th:y="${session.drawing.backPostsY}" th:width="${session.drawing.postDimensions}" th:height="${session.drawing.postDimensions}"></rect> <!--back right post-->
 
-    <!-- purlin not sure -->
+    <!-- purlin  -->
 
     <rect class="purlin" x="0" th:y="${session.drawing.frontPostsY}" th:width="${session.drawing.width}" th:height="${session.drawing.purlinDimensions}"></rect> <!--front purlin-->
 
@@ -46,12 +46,21 @@
     <rect
             class="rafter"
             th:each="i : ${#numbers.sequence(0, session.drawing.numberOfRafters - 1)}"
-            x="0"
-            th:y="${i * session.drawing.spaceBetweenRafters}"
-            th:width="${session.drawing.width}"
+            th:x="${session.drawing.sternDimensions}"
+            th:y="${session.drawing.sternDimensions + (i * session.drawing.spaceBetweenRafters)}"
+            th:width="${session.drawing.rafterLength}"
             th:height="${session.drawing.RafterDimensions}">
     </rect>
 
+    <!--stern -->
+
+    <rect class="stern" x="0" y="0" th:width="${session.drawing.width}" th:height="${session.drawing.sternDimensions}"></rect> <!--front stern-->
+
+    <rect class="stern" x="0" y="0" th:width="${session.drawing.sternDimensions}" th:height="${session.drawing.depth}"></rect> <!--left stern-->
+
+    <rect class="stern" th:x="${session.drawing.width - session.drawing.sternDimensions}" y="0" th:width="${session.drawing.sternDimensions}" th:height="${session.drawing.depth}"></rect> <!--right stern-->
+
+    <rect class="stern" x="0" th:y="${session.drawing.depth - session.drawing.backSternPlacement}" th:width="${session.drawing.width}" th:height="${session.drawing.sternDimensions}"></rect> <!--back stern placed by default 15 cm from backend-->
 
 </svg>
 

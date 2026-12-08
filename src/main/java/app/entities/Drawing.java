@@ -9,6 +9,8 @@ public class Drawing {
 
         private double ratio;
 
+        private double backSternPlacement = 15;
+
         private Carport carport;
 
         //carportens ydermål
@@ -107,15 +109,13 @@ public class Drawing {
         public double getBackPurlinY(){
             return (getDepth()-getOverhangBack())-getPurlinDimensions();
         }
-        public double getRightPurlinX(){
-            return (getWidth()-getOverhangSides())-getPurlinDimensions();
-        }
+        public double getRightPurlinX(){return (getWidth()-getOverhangSides())-getPurlinDimensions();}
 
         public double spaceBetweenCornerPostsDepth(){
             return (getWidth()-(2*getPostDimensions()))-getOverhangFront()-getOverhangBack();
         }
 
-        public double getSpaceBetweenRafters(){return spaceBetweenCornerPostsDepth()/carport.getNumberOfRafters();}
+        public double getSpaceBetweenRafters(){return ((getDepth()-getRafterDimensions())-getSternDimensions())/(carport.getNumberOfRafters()-1);} //-1 because there is one less spacebetween than there are rafters. subtract rafter dimensions to accomodate placement of last rafter. subtract sternDimensions to place rafters on the inside of the stern
 
         public int getNumberOfRafters(){return carport.getNumberOfRafters();}
 
@@ -123,9 +123,11 @@ public class Drawing {
             return carport.getRafterDimensions()[0]*getRatio();
         }
 
+        public double getRafterlength(){
+            return getWidth()-(2*getSternDimensions());
+        }
 
-
-
-
-
+    public double getBackSternPlacement() {
+        return backSternPlacement*getRatio();
+    }
 }

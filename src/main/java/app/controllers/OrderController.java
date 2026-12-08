@@ -19,7 +19,7 @@ public class OrderController {
     public OrderController(ConnectionPool connectionPool) {
         this.connectionPool = connectionPool;
         this.orderService = new OrderService(connectionPool);
-        this.carportService= new CarportService();
+        this.carportService= new CarportService(connectionPool);
     }
 
     public void setRoutes(JavalinConfig config) {
