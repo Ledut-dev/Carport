@@ -115,9 +115,9 @@ public class Drawing {
             return (getWidth()-(2*getPostDimensions()))-getOverhangFront()-getOverhangBack();
         }
 
-        public double spaceBetweenRafters(){return spaceBetweenCornerPostsDepth()/carport.getNumberOfRafters();}
+        public double getSpaceBetweenRafters(){return spaceBetweenCornerPostsDepth()/carport.getNumberOfRafters();}
 
-        public int numberOfRafters(){return carport.getNumberOfRafters();}
+        public int getNumberOfRafters(){return carport.getNumberOfRafters();}
 
         public double getRafterDimensions(){
             return carport.getRafterDimensions()[0]*getRatio();

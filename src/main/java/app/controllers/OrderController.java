@@ -6,6 +6,7 @@ import app.entities.Order;
 import app.enums.OrderStatus;
 import app.exceptions.DatabaseException;
 import app.persistence.ConnectionPool;
+import app.services.CarportService;
 import app.services.OrderService;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
@@ -13,10 +14,12 @@ import io.javalin.http.Context;
 public class OrderController {
     private ConnectionPool connectionPool;
     private OrderService orderService;
+    private CarportService carportService;
 
     public OrderController(ConnectionPool connectionPool) {
         this.connectionPool = connectionPool;
         this.orderService = new OrderService(connectionPool);
+        this.carportService= new CarportService();
     }
 
     public void setRoutes(JavalinConfig config) {
@@ -27,7 +30,7 @@ public class OrderController {
         config.routes.post("/create-order", ctx -> createOrder(ctx));
         config.routes.post("/order/{id}/status", ctx -> updateOrderStatus(ctx));
 
-        config.routes.get("/templates/carport.html", ctx -> renderDrawing(ctx));
+        config.routes.get("/drawing", ctx -> renderDrawing(ctx));
     }
 
     //Grabs user inputs in the form, then calls createOrder with the specified data.
@@ -76,16 +79,18 @@ public class OrderController {
         }
     }
 
-    private void renderDrawing(Context ctx) {
+    private void renderDrawing(Context ctx) throws DatabaseException {
 
-        Carport carport = new Carport(800, 500, 300);
+        Carport carport = carportService.createCarport(800, 500, 300);
         Drawing drawing = new Drawing(carport, 1000, 500);
 
         ctx.sessionAttribute("carport", carport);
 
         ctx.sessionAttribute("drawing", drawing);
 
-        ctx.render("carportTwo");
+        //System.out.println(drawing.getS);
+
+        ctx.render("drawing");
     }
 
 }
