@@ -1,0 +1,33 @@
+.svg-area{
+    border: 1px dashed black;
+}
+
+.cross{
+    stroke: red;
+    stroke-dasharray:10,5;
+}
+
+.post{
+    stroke: none;
+    fill: #0066cc;
+}
+
+.outline{
+    fill: #86b4cb;
+    stroke: black;
+}
+
+.overhang{
+    fill: none;
+    stroke: yellow;
+}
+
+.purlin{
+    fill: #fed218;
+    stroke: none;
+}
+
+.rafter{
+    fill: mediumvioletred;
+    stroke: none;
+}

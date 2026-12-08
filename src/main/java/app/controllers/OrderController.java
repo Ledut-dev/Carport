@@ -1,5 +1,7 @@
 package app.controllers;
 
+import app.entities.Carport;
+import app.entities.Drawing;
 import app.entities.Order;
 import app.enums.OrderStatus;
 import app.exceptions.DatabaseException;
@@ -24,6 +26,8 @@ public class OrderController {
 
         config.routes.post("/create-order", ctx -> createOrder(ctx));
         config.routes.post("/order/{id}/status", ctx -> updateOrderStatus(ctx));
+
+        config.routes.get("/templates/carport.html", ctx -> renderDrawing(ctx));
     }
 
     //Grabs user inputs in the form, then calls createOrder with the specified data.
@@ -71,4 +75,17 @@ public class OrderController {
             ctx.attribute("error", e.getMessage());
         }
     }
+
+    private void renderDrawing(Context ctx) {
+
+        Carport carport = new Carport(800, 500, 300);
+        Drawing drawing = new Drawing(carport, 1000, 500);
+
+        ctx.sessionAttribute("carport", carport);
+
+        ctx.sessionAttribute("drawing", drawing);
+
+        ctx.render("carportTwo");
+    }
+
 }
