@@ -1,27 +1,19 @@
 package app.entities;
 
 public class Shed {
-    private int width;
     private int depth;
+    private int width;
     private int height;
     private int numberOfShedPosts;
     private int numberOfCladding;
 
     public Shed(int width, int depth, int height) {
-        this.width = width;
         this.depth = depth;
+        this.width = width;
         this.height = height;
     }
 
     // === Getters/Setters ===
-
-    public int getWidth() {
-        return width;
-    }
-
-    public void setWidth(int width) {
-        this.width = width;
-    }
 
     public int getDepth() {
         return depth;
@@ -29,6 +21,14 @@ public class Shed {
 
     public void setDepth(int depth) {
         this.depth = depth;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public void setWidth(int width) {
+        this.width = width;
     }
 
     public int getHeight() {

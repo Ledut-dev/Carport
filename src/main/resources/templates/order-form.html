@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Opret forespørgsel</title>
-    <link rel="stylesheet" href="../public/css/order-form-style.css">
-    <script src="../public/js/order-form.js" defer></script>
+    <link rel="stylesheet" href="/css/order-form-style.css">
+    <script src="/js/order-form.js" defer></script>
 </head>
 <body>
 <div id="form-container">
@@ -82,18 +82,18 @@
                 <input type="checkbox" id="has-shed" name="has-shed">
             </div>
 
-            <div class="form-option radio" id="shed-depth-option" hidden>
-                <label for="shed-depth-option">Længde på skur</label>
-                <label for="full-depth">Fuld bredde</label>
-                <input type="radio" id="full-depth" name="shed-depth" value="1">
-                <label for="half-depth">Halv bredde</label>
-                <input type="radio" id="half-depth" name="shed-depth" value="0.5">
+            <div class="form-option radio" class="shed-option" hidden>
+                <label>Bredde på skur</label>
+                <label for="full-width">Fuld bredde</label>
+                <input type="radio" id="full-width" name="shed-width" value="1">
+                <label for="half-width">Halv bredde</label>
+                <input type="radio" id="half-width" name="shed-width" value="0.5">
             </div>
 
-            <div class="form-option" id="shed-width-option" hidden>
-                <label for="shed-width">Bredde på skur</label>
+            <div class="form-option" class="shed-option" hidden>
+                <label for="shed-depth">Bredde på skur</label>
                 <div class="input-with-unit">
-                    <input type="number" id="shed-width" name="shed-width" placeholder="Bredde i cm" min="100" max="700">
+                    <input type="number" id="shed-depth" name="shed-depth" placeholder="Længde i cm" min="100" max="700">
                     <span>cm</span>
                 </div>
                 <span class="range-error">Skal være et helt tal mellem 100 og 700 cm</span>

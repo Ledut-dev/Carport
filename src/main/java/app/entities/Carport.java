@@ -280,12 +280,12 @@ public class Carport {
 	}
 
 	// Setters for shed are in the Shed class
-	public int getShedWidth() {
-		return shed.getWidth();
-	}
-
 	public int getShedDepth() {
 		return shed.getDepth();
+	}
+
+	public int getShedWidth() {
+		return shed.getWidth();
 	}
 
 	public int getShedHeight() {

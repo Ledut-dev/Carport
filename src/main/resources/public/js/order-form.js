@@ -1,10 +1,5 @@
 const hasShed = document.getElementById('has-shed');
-
-// Everything that should only be visible/required when a shed is wanted
-const shedOptions = [
-    document.getElementById('shed-depth-option'),
-    document.getElementById('shed-width-option')
-];
+const shedOptions = document.querySelectorAll('.shed-option');
 
 function toggleShedOptions() {
     const checked = hasShed.checked;

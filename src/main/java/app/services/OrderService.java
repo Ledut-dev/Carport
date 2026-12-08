@@ -46,7 +46,7 @@ public class OrderService {
 		return order;
 	}
 
-	public Order createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phone, int shedWidth, double shedDepthFactor) throws DatabaseException {
+	public Order createOrder(int height, int width, int depth, String name, String address, String zip, String email, String phone, int shedDepth, double shedWidthFactor) throws DatabaseException {
 		CustomerService customerService = new CustomerService(connectionPool);
 		CarportService carportService = new CarportService(connectionPool);
 
@@ -59,7 +59,7 @@ public class OrderService {
 		//Set the customer on our order.
 		order.setCustomer(customer);
 
-		Carport carport = carportService.createCarport(depth, width, height, shedWidth, shedDepthFactor);
+		Carport carport = carportService.createCarport(depth, width, height, shedDepth, shedWidthFactor);
 
 		//After carport has been created, and calcs have been run during creation, the carport is then set on our order.
 		order.setCarport(carport);

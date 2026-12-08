@@ -64,7 +64,7 @@ public class CarportMapper {
         //Can optionally add an "ORDER BY ol.id" if we want to always have the first-saved to be first-loaded. Mostly if it makes a difference in sorting/holding the data in our ArrayList.
         //If we don't do order by, then we actually don't need the order_line id, since our PartLine doesn't have an Id.
         String query = """
-                SELECT ol.id AS order_line_id, ol.material_id, ol.quantity, ol.help_text,
+                SELECT ol.id AS order_line_id, ol.material_id, ol.quantity, ol.help_text, ol.purpose
                        m.id AS material_id, m.length, m.cost,
                        t.id AS type_id, t.description,
                        v.id AS variant_id, v.width AS variant_width, v.height AS variant_height

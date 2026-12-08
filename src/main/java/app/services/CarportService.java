@@ -48,7 +48,7 @@ public class CarportService {
 		return carport;
 	}
 
-	public Carport createCarport(int depth, int width, int height, int shedWidth, double shedDepthFactor) throws DatabaseException {
+	public Carport createCarport(int depth, int width, int height, int shedDepth, double shedWidthFactor) throws DatabaseException {
 
 		Carport carport = new Carport(depth, width, height);
 		carport.setNumberOfPosts(calcPostQuantity(carport));
@@ -61,7 +61,7 @@ public class CarportService {
 		carport.setBackSternLength(carport.getRafterLength()); // Back stern is the same length as a rafter board
 		carport.setSideSternLength(calcSideSternLength(carport));
 
-		carport.setShed(new Shed(shedWidth, (int) Math.ceil(calcShedDepth(carport)*shedDepthFactor), (int) Math.ceil(calcShedHeight(carport))));
+		carport.setShed(new Shed(shedDepth, (int) Math.ceil(calcShedWidth(carport)*shedWidthFactor), (int) Math.ceil(calcShedHeight(carport))));
 		carport.getShed().setNumberOfShedPosts(calcNumberOfShedPosts(carport));
 		carport.getShed().setNumberOfCladding(calcNumberOfCladding(carport));
 
@@ -183,7 +183,7 @@ public class CarportService {
 		return calcMaterialsInLine(distance, maxRafterDistance);
 	}
 
-	private double calcShedDepth(Carport carport) {
+	private double calcShedWidth(Carport carport) {
 		return carport.getWidth() - carport.getOverhangSides();
 	}
 
@@ -196,7 +196,7 @@ public class CarportService {
 				(carport.getOverhangFront() + carport.getOverhangBack());
 		double distanceBetweenPosts = (double) depthMinusOverhang / (calcPostsDepth(carport)-1);
 
-		if (distanceBetweenPosts - carport.getShedWidth() <= carport.getPostSideLength() / 2 + carport.getCladdingDimensions()[0]) {
+		if (distanceBetweenPosts - carport.getShedDepth() <= carport.getPostSideLength() / 2 + carport.getCladdingDimensions()[0]) {
 			return 0;
 		} else {
 			return 2;
@@ -206,8 +206,8 @@ public class CarportService {
 	private int calcNumberOfCladding(Carport carport) {
 		double boardWidth = carport.getCladdingDimensions()[1];
 		double overlay = carport.getCladdingOverlay();
-		int numberOfBoardsDepth = (int) Math.ceil((carport.getShedDepth() - overlay) / (boardWidth - overlay));
 		int numberOfBoardsWidth = (int) Math.ceil((carport.getShedWidth() - overlay) / (boardWidth - overlay));
-		return numberOfBoardsDepth * 2 + numberOfBoardsWidth *2;
+		int numberOfBoardsDepth = (int) Math.ceil((carport.getShedDepth() - overlay) / (boardWidth - overlay));
+		return numberOfBoardsWidth * 2 + numberOfBoardsDepth *2;
 	}
 }
