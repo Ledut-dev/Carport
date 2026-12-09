@@ -81,7 +81,7 @@ public class OrderController {
 
     private void renderDrawing(Context ctx) throws DatabaseException {
 
-        Carport carport = carportService.createCarport(800, 500, 300);
+        Carport carport = carportService.createCarport(600, 500, 300);
         Drawing drawing = new Drawing(carport, 1000, 500, carportService);
 
         ctx.sessionAttribute("carport", carport);
