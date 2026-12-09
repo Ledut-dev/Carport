@@ -81,14 +81,14 @@ public class OrderController {
 
     private void renderDrawing(Context ctx) throws DatabaseException {
 
-        Carport carport = carportService.createCarport(600, 500, 300);
-        Drawing drawing = new Drawing(carport, 1000, 500, carportService);
+        Carport carport = carportService.createCarport(600, 500, 300); //dummy data
+        Drawing drawing = new Drawing(carport, 1000, 500, carportService); //refactoring of access to service needed
 
         ctx.sessionAttribute("carport", carport);
 
         ctx.sessionAttribute("drawing", drawing);
 
-        ctx.render("drawing");
+        ctx.render("drawing"); //the drawing should be a fragment
     }
 
 }
