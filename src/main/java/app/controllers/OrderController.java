@@ -88,8 +88,6 @@ public class OrderController {
 
         ctx.sessionAttribute("drawing", drawing);
 
-        System.out.println(carportService.postsWidth(carport));
-
         ctx.render("drawing");
     }
 

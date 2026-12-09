@@ -1,5 +1,11 @@
 .svg-area{
     border: 1px dashed black;
+    fill: none;
+}
+
+.outline{
+    fill: var(--brand-blue);
+    stroke: var(--white);
 }
 
 .cross{
@@ -8,30 +14,35 @@
 }
 
 .post{
-    stroke: none;
-    fill: #0066cc;
+    stroke: var(--white);
+    stroke-width: 2;
+    fill: color-mix(in srgb, var(--white) 30%, transparent)
 }
 
-.outline{
-    fill: #86b4cb;
-    stroke: black;
+.posts{
+    stroke: var(--white);
+    stroke-width: 2;
+    fill: color-mix(in srgb, var(--white) 30%, transparent)
 }
 
 .overhang{
-    fill: none;
-    stroke: yellow;
+    stroke: var(--white);
+    stroke-width: 0.5;
 }
 
 .purlin{
-    fill: #fed218;
-    stroke: none;
+   /* fill: color-mix(in srgb, var(--white) 50%, transparent);*/
+    stroke: var(--white);
+    stroke-width: 2;
 }
 
 .rafter{
-    fill: mediumvioletred;
-    stroke: none;
+    fill: color-mix(in srgb, var(--white) 20%, transparent);
+    stroke: var(--white);
+    stroke-width: 1;
 }
 .stern{
-    fill: orange;
-    stroke: none;
+    fill: color-mix(in srgb, var(--white) 70%, transparent);
+    stroke: var(--white);
+    stroke-width: 1;
 }
