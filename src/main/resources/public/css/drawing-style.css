@@ -31,7 +31,6 @@
 }
 
 .purlin{
-   /* fill: color-mix(in srgb, var(--white) 50%, transparent);*/
     stroke: var(--white);
     stroke-width: 2;
 }

@@ -3,126 +3,338 @@ package app.entities;
 import app.services.CarportService;
 
 public class Drawing {
-    private double viewboxDepth = 1000;
-    private double viewboxWidth;
 
+    private final double viewboxDepth = 1000;
+
+    private double viewboxWidth;
     private double svgWidth;
     private double svgHeight;
-
     private double ratio;
 
-    private double backSternPlacement = 15;
+    private double backSternPlacement;
 
     private Carport carport;
     private CarportService carportService;
 
-    //carportens ydermål
-    private double depth; //skal være 100%
+    // Carportens mål
     private double width;
 
-    //hvor mange stolper
-    private int widthPosts; //hvor mange stolper på langsiden
-    private int depthPosts; //hvor mange stolper på den korte side - if>2 gør noget
+    // Antal stolper
+    private int widthPosts;
+    private int depthPosts;
 
-    //mellemrum mellem stolper
+    // Afstand mellem stolper
     private double spaceBetweenWidthPosts;
     private double spaceBetweenDepthPosts;
 
-    //hvor store stolper
+    // Stolpernes dimensioner og placeringer
     private double postDimensions;
-
-    //stolper koordinater
     private double leftPostsX;
-    private double leftPostsY;
-
-    private double frontPostsX;
+    private double frontPostsY;
+    private double rightPostsX;
     private double backPostsY;
 
-    //udhæng
+    // Udhæng
     private double overhangFront;
     private double overhangBack;
     private double overhangSides;
 
-    public Drawing(Carport carport, int svgWidth, int svgHeight, CarportService carportService) {
+    // Spær, stern og rem
+    private double sternDimensions;
+    private double purlinDimensions;
+    private double rafterDimensions;
+    private double rafterLength;
+    private double backPurlinY;
+    private double rightPurlinX;
+    private double spaceBetweenRafters;
+    private int numberOfRafters;
+
+    // Afstand mellem hjørnestolper
+    private double spaceBetweenCornerPostsDepth;
+    private double spaceBetweenCornerPostsWidth;
+
+
+    public Drawing(Carport carport, int svgWidth, int svgHeight,
+                   CarportService carportService) {
+
         this.carport = carport;
+        this.carportService = carportService;
         this.svgWidth = svgWidth;
         this.svgHeight = svgHeight;
-        this.carportService = carportService;
+
+        // Grundlæggende mål
+        this.ratio = calculateRatio();
+        this.width = calculateWidth();
+        this.viewboxWidth = width;
+
+        // Udhæng
+        this.overhangFront = calculateOverhangFront();
+        this.overhangBack = calculateOverhangBack();
+        this.overhangSides = calculateOverhangSides();
+
+        // Stolper
+        this.postDimensions = calculatePostDimensions();
+        this.depthPosts = calculateNumberOfPostsDepth();
+        this.widthPosts = calculateNumberOfPostsWidth();
+
+        this.spaceBetweenCornerPostsDepth =
+                calculateSpaceBetweenCornerPostsDepth();
+
+        this.spaceBetweenCornerPostsWidth =
+                calculateSpaceBetweenCornerPostsWidth();
+
+        this.spaceBetweenDepthPosts =
+                calculateSpaceBetweenPostsDepth();
+
+        this.spaceBetweenWidthPosts =
+                calculateSpaceBetweenPostsWidth();
+
+        this.leftPostsX = calculateLeftPostsX();
+        this.frontPostsY = calculateFrontPostsY();
+        this.rightPostsX = calculateRightPostsX();
+        this.backPostsY = calculateBackPostsY();
+
+        // Stern og rem
+        this.sternDimensions = calculateSternDimensions();
+        this.purlinDimensions = calculatePurlinDimensions();
+
+        this.backPurlinY = calculateBackPurlinY();
+        this.rightPurlinX = calculateRightPurlinX();
+
+        // Spær
+        this.numberOfRafters = calculateNumberOfRafters();
+        this.rafterDimensions = calculateRafterDimensions();
+        this.rafterLength = calculateRafterLength();
+        this.spaceBetweenRafters = calculateSpaceBetweenRafters();
+
+        // Placering af bageste stern
+        this.backSternPlacement = calculateBackSternPlacement();
     }
+
+
+    // PRIVATE CALCULATE METHODS
+
+    private double calculateRatio() {
+        return viewboxDepth / carport.getDepth();
+    }
+
+    private double calculateWidth() {
+        return carport.getWidth() * ratio;
+    }
+
+    private double calculateOverhangFront() {
+        return carport.getOverhangFront() * ratio;
+    }
+
+    private double calculateOverhangBack() {
+        return carport.getOverhangBack() * ratio;
+    }
+
+    private double calculateOverhangSides() {
+        return carport.getOverhangSides() * ratio;
+    }
+
+    private double calculatePostDimensions() {
+        return carport.getPostSideLength() * ratio;
+    }
+
+    private int calculateNumberOfPostsDepth() {
+        return carportService.postsDepth(carport) - 2;
+    }
+
+    private int calculateNumberOfPostsWidth() {
+        return carportService.postsWidth(carport) - 2;
+    }
+
+    private double calculateSpaceBetweenCornerPostsDepth() {
+        return viewboxDepth - overhangFront - overhangBack;
+    }
+
+    private double calculateSpaceBetweenCornerPostsWidth() {
+        return width - (2 * overhangSides);
+    }
+
+    private double calculateSpaceBetweenPostsDepth() {
+        return spaceBetweenCornerPostsDepth / (depthPosts + 1);
+    }
+
+    private double calculateSpaceBetweenPostsWidth() {
+        return spaceBetweenCornerPostsWidth / (widthPosts + 1);
+    }
+
+    private double calculateLeftPostsX() {
+        return overhangSides;
+    }
+
+    private double calculateFrontPostsY() {
+        return overhangFront;
+    }
+
+    private double calculateRightPostsX() {
+        return (width - overhangSides) - postDimensions;
+    }
+
+    private double calculateBackPostsY() {
+        return (viewboxDepth - overhangBack) - postDimensions;
+    }
+
+    private double calculateSternDimensions() {
+        return carport.getSternDimensions()[0] * ratio;
+    }
+
+    private double calculatePurlinDimensions() {
+        return carport.getPurlinDimensions()[0] * ratio;
+    }
+
+    private double calculateBackPurlinY() {
+        return (viewboxDepth - overhangBack) - purlinDimensions;
+    }
+
+    private double calculateRightPurlinX() {
+        return (width - overhangSides) - purlinDimensions;
+    }
+
+    private int calculateNumberOfRafters() {
+        return carport.getNumberOfRafters();
+    }
+
+    private double calculateRafterDimensions() {
+        return carport.getRafterDimensions()[0] * ratio;
+    }
+
+    private double calculateRafterLength() {
+        return width - (2 * sternDimensions);
+    }
+
+    private double calculateSpaceBetweenRafters() {
+        return ((viewboxDepth - rafterDimensions) - sternDimensions)
+                / (numberOfRafters - 1);
+    }
+
+    private double calculateBackSternPlacement() {
+        return 15 * ratio;
+    }
+
+
+    // PUBLIC GETTERS
 
     public double getViewboxDepth() {
         return viewboxDepth;
     }
 
     public double getViewboxWidth() {
-        return ((double) carport.getWidth() * getRatio());
+        return viewboxWidth;
     }
 
-    public double getSvgWidth() {return svgWidth;}
+    public double getSvgWidth() {
+        return svgWidth;
+    }
 
-    public double getSvgHeight() {return svgHeight;}
+    public double getSvgHeight() {
+        return svgHeight;
+    }
 
-    public double getRatio() {return (double) viewboxDepth / carport.getDepth();}
+    public double getRatio() {
+        return ratio;
+    }
 
     public double getDepth() {
         return viewboxDepth;
     }
 
     public double getWidth() {
-        return ((double) carport.getWidth() * getRatio());
+        return width;
     }
 
-    public double getOverhangFront() {return ((double) carport.getOverhangFront() * getRatio());}
+    public double getOverhangFront() {
+        return overhangFront;
+    }
 
-    public double getOverhangBack() {return ((double) carport.getOverhangBack() * getRatio());}
+    public double getOverhangBack() {
+        return overhangBack;
+    }
 
-    public double getOverhangSides() {return ((double) carport.getOverhangSides() * getRatio());}
+    public double getOverhangSides() {
+        return overhangSides;
+    }
 
     public double getPostDimensions() {
-        return (carport.getPostSideLength() * getRatio());
+        return postDimensions;
     }
 
-    public double getLeftPostsX() {return getOverhangSides();}
+    public double getLeftPostsX() {
+        return leftPostsX;
+    }
 
     public double getFrontPostsY() {
-        return getOverhangFront();
+        return frontPostsY;
     }
 
-    public double getRightPostsX() { //-70
-        return (getWidth() - getOverhangSides()) - getPostDimensions();
+    public double getRightPostsX() {
+        return rightPostsX;
     }
 
-    public double getBackPostsY() {return (getDepth() - getOverhangBack()) - getPostDimensions();}
+    public double getBackPostsY() {
+        return backPostsY;
+    }
 
-    public double spaceBetweenCornerPostsDepth() {return getDepth() - getOverhangFront() - getOverhangBack();}
+    public double getSpaceBetweenCornerPostsDepth() {
+        return spaceBetweenCornerPostsDepth;
+    }
 
-    public double getSpaceBetweenPostsDepth() {return spaceBetweenCornerPostsDepth()/(getNumberOfPostsDepth()+1);} //subtract one because of there is one less space between than there are posts
+    public double getSpaceBetweenPostsDepth() {
+        return spaceBetweenDepthPosts;
+    }
 
-    public int getNumberOfPostsDepth(){return carportService.postsDepth(carport)-2;}
+    public int getNumberOfPostsDepth() {
+        return depthPosts;
+    }
 
-    public double spaceBetweenCornerPostsWidth() {return getWidth()-(2*getOverhangSides());}
+    public double getSpaceBetweenCornerPostsWidth() {
+        return spaceBetweenCornerPostsWidth;
+    }
 
-    public int getNumberOfPostsWidth(){return carportService.postsWidth(carport)-2;}
+    public int getNumberOfPostsWidth() {
+        return widthPosts;
+    }
 
-    public double getSpaceBetweenPostsWidth() {return spaceBetweenCornerPostsWidth()/(getNumberOfPostsWidth()+1);} //subtract one because of there is one less space between than there are posts
+    public double getSpaceBetweenPostsWidth() {
+        return spaceBetweenWidthPosts;
+    }
 
-    public double getSternDimensions() {return carport.getSternDimensions()[0] * getRatio();}
+    public double getSternDimensions() {
+        return sternDimensions;
+    }
 
-    public double getPurlinDimensions() {return carport.getPurlinDimensions()[0] * getRatio();}
+    public double getPurlinDimensions() {
+        return purlinDimensions;
+    }
 
-    public double getBackPurlinY() {return (getDepth() - getOverhangBack()) - getPurlinDimensions();}
+    public double getBackPurlinY() {
+        return backPurlinY;
+    }
 
-    public double getRightPurlinX() {return (getWidth() - getOverhangSides()) - getPurlinDimensions();}
+    public double getRightPurlinX() {
+        return rightPurlinX;
+    }
 
-    public double getSpaceBetweenRafters() {return ((getDepth() - getRafterDimensions()) - getSternDimensions()) / (carport.getNumberOfRafters() - 1);} //-1 because there is one less spacebetween than there are rafters. subtract rafter dimensions to accomodate placement of last rafter. subtract sternDimensions to place rafters on the inside of the stern
+    public double getSpaceBetweenRafters() {
+        return spaceBetweenRafters;
+    }
 
-    public int getNumberOfRafters() {return carport.getNumberOfRafters();}
+    public int getNumberOfRafters() {
+        return numberOfRafters;
+    }
 
-    public double getRafterDimensions() {return carport.getRafterDimensions()[0] * getRatio();}
+    public double getRafterDimensions() {
+        return rafterDimensions;
+    }
 
-    public double getRafterlength() {return getWidth() - (2 * getSternDimensions());}
+    public double getRafterLength() {
+        return rafterLength;
+    }
 
-    public double getBackSternPlacement() {return backSternPlacement * getRatio();}
-
-
+    public double getBackSternPlacement() {
+        return backSternPlacement;
+    }
 }

@@ -30,7 +30,7 @@ public class OrderController {
         config.routes.post("/create-order", ctx -> createOrder(ctx));
         config.routes.post("/order/{id}/status", ctx -> updateOrderStatus(ctx));
 
-        config.routes.get("/drawing", ctx -> renderDrawing(ctx));
+        config.routes.get("/illustration", ctx -> renderIllustration(ctx));
     }
 
     //Grabs user inputs in the form, then calls createOrder with the specified data.
@@ -79,16 +79,16 @@ public class OrderController {
         }
     }
 
-    private void renderDrawing(Context ctx) throws DatabaseException {
+    private void renderIllustration(Context ctx) throws DatabaseException {
 
         Carport carport = carportService.createCarport(600, 500, 300); //dummy data
         Drawing drawing = new Drawing(carport, 1000, 500, carportService); //refactoring of access to service needed
 
         ctx.sessionAttribute("carport", carport);
 
-        ctx.sessionAttribute("drawing", drawing);
+        ctx.attribute("drawing", drawing);
 
-        ctx.render("drawing"); //the drawing should be a fragment
+        ctx.render("illustration"); //the drawing should be a fragment
     }
 
 }
