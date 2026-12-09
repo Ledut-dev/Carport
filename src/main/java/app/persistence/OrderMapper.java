@@ -135,7 +135,7 @@ public class OrderMapper {
     public List<OrderCustomerDimensionsDTO> getOrderSummariesByStatus (OrderStatus orderStatus) throws DatabaseException{
         List <OrderCustomerDimensionsDTO> allOrdersByStatus = new ArrayList<>();
         String query= """                                                           
-                SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price, c.email
+                SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price, o.price, c.email
                 FROM orders o
                 JOIN customers c ON o.customer_id = c.id 
                 WHERE o.status = ?
@@ -153,10 +153,11 @@ public class OrderMapper {
 					int width = rs.getInt("width");
 					int depth = rs.getInt("depth");
 					double suggestedPrice = rs.getDouble("suggested_price");
+					double price = rs.getDouble("price");
 					int customerId = rs.getInt("customer_id");
 					String email = rs.getString("email");
 
-					OrderCustomerDimensionsDTO orderCustomerDimensionsDTO = new OrderCustomerDimensionsDTO(orderId, orderDate, suggestedPrice, width, depth, customerId, email);
+					OrderCustomerDimensionsDTO orderCustomerDimensionsDTO = new OrderCustomerDimensionsDTO(orderId, orderDate, suggestedPrice, price, width, depth, customerId, email);
 
                     allOrdersByStatus.add(orderCustomerDimensionsDTO);
                 }

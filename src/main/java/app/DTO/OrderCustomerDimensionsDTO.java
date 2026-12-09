@@ -9,6 +9,7 @@ public class OrderCustomerDimensionsDTO {
     private final double price;
     private final int width;
     private final int depth;
+
 	private final int customerId;
 	private final String email;
 
