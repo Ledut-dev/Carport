@@ -3,17 +3,16 @@ package app.DTO;
 import java.time.LocalDate;
 
 public class OrderCustomerDimensionsDTO {
-	private int orderId;
-	private LocalDate orderDate;
-	private double suggestedPrice;
-	private double price;
-	private int width;
-	private int depth;
+    private final int orderId;
+    private final LocalDate orderDate;
+    private final double suggestedPrice;
+    private final double price;
+    private final int width;
+    private final int depth;
+	private final int customerId;
+	private final String email;
 
-	private int customerId;
-	private String email;
-
-	public OrderCustomerDimensionsDTO(int orderId, LocalDate orderDate, double suggestedPrice, int width, int depth, int customerId, String email) {
+	public OrderCustomerDimensionsDTO(int orderId, LocalDate orderDate, double suggestedPrice, double price, int width, int depth, int customerId, String email) {
 		this.orderId = orderId;
 		this.orderDate = orderDate;
 		this.suggestedPrice = suggestedPrice;
@@ -21,6 +20,7 @@ public class OrderCustomerDimensionsDTO {
 		this.depth = depth;
 		this.customerId = customerId;
 		this.email = email;
+        this.price = price;
 	}
 
 	// === Methods ===
@@ -34,64 +34,32 @@ public class OrderCustomerDimensionsDTO {
 		return orderId;
 	}
 
-	public void setOrderId(int orderId) {
-		this.orderId = orderId;
-	}
+    public LocalDate getOrderDate() {
+        return orderDate;
+    }
 
-	public LocalDate getOrderDate() {
-		return orderDate;
-	}
+    public double getSuggestedPrice() {
+        return suggestedPrice;
+    }
 
-	public void setOrderDate(LocalDate orderDate) {
-		this.orderDate = orderDate;
-	}
+    public double getPrice() {
+        return price;
+    }
 
-	public double getSuggestedPrice() {
-		return suggestedPrice;
-	}
+    public int getWidth() {
+        return width;
+    }
 
-	public void setSuggestedPrice(double suggestedPrice) {
-		this.suggestedPrice = suggestedPrice;
-	}
+    public int getDepth() {
+        return depth;
+    }
 
-	public double getPrice() {
-		return price;
-	}
+    public int getCustomerId() {
+        return customerId;
+    }
 
-	public void setPrice(double price) {
-		this.price = price;
-	}
-
-	public int getWidth() {
-		return width;
-	}
-
-	public void setWidth(int width) {
-		this.width = width;
-	}
-
-	public int getDepth() {
-		return depth;
-	}
-
-	public void setDepth(int depth) {
-		this.depth = depth;
-	}
-
-	public int getCustomerId() {
-		return customerId;
-	}
-
-	public void setCustomerId(int customerId) {
-		this.customerId = customerId;
-	}
-
-	public String getEmail() {
-		return email;
-	}
-
-	public void setEmail(String email) {
-		this.email = email;
-	}
+    public String getEmail() {
+        return email;
+    }
 }
 
