@@ -35,8 +35,6 @@ public class OrderController {
         int width = Integer.parseInt(ctx.formParam("width"));
         int depth = Integer.parseInt(ctx.formParam("depth"));
         boolean hasShed = Objects.equals(ctx.formParam("hasShed"), "true");
-        double shedWidthFactor = Double.parseDouble(ctx.formParam("shed-width"));
-        int shedDepth = Integer.parseInt(ctx.formParam("shed-depth"));
         String name = ctx.formParam("name");
         String address = ctx.formParam("address");
         String zip = ctx.formParam("zip");
@@ -47,6 +45,8 @@ public class OrderController {
         try {
             //createOrder is an empty method at the moment, and is just a call here. Need to actually create the createOrder() method.
             if (hasShed) {
+                double shedWidthFactor = Double.parseDouble(ctx.formParam("shed-width"));
+                int shedDepth = Integer.parseInt(ctx.formParam("shed-depth"));
                 orderService.createOrder(height, width, depth, name, address, zip, email, phone, shedDepth, shedWidthFactor);
             } else {
                 orderService.createOrder(height, width, depth, name, address, zip, email, phone);
