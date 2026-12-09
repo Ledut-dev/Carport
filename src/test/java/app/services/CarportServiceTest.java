@@ -2,6 +2,8 @@ package app.services;
 
 import app.entities.Carport;
 import app.entities.Order;
+import app.entities.Shed;
+import app.exceptions.DatabaseException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -21,7 +23,7 @@ class CarportServiceTest {
 	// === calcPostsWidth() ===
 	@Test
 	public void calcPostsWidth300() {
-		carport.setWidth(300);
+		carport.setDepth(300);
 
 		int expectedPosts = 2;
 		assertEquals(expectedPosts, carportService.calcPostsWidth(carport));
@@ -29,7 +31,7 @@ class CarportServiceTest {
 
 	@Test
 	public void calcPostsWidth550() {
-		carport.setWidth(550);
+		carport.setDepth(550);
 
 		int expectedPosts = 2;
 		assertEquals(expectedPosts, carportService.calcPostsWidth(carport));
@@ -37,7 +39,7 @@ class CarportServiceTest {
 
 	@Test
 	public void calcPostsWidth600() {
-		carport.setWidth(600);
+		carport.setDepth(600);
 
 		int expectedPosts = 3;
 		assertEquals(expectedPosts, carportService.calcPostsWidth(carport));
@@ -45,7 +47,7 @@ class CarportServiceTest {
 
 	@Test
 	public void calcPostsWidth2100() {
-		carport.setWidth(2100);
+		carport.setDepth(2100);
 
 		int expectedPosts = 6;
 		assertEquals(expectedPosts, carportService.calcPostsWidth(carport));
@@ -55,7 +57,7 @@ class CarportServiceTest {
 	// === calcPostsDepth() ===
 	@Test
 	public void calcPostsDepth300() {
-		carport.setDepth(300);
+		carport.setWidth(300);
 
 		int expectedPosts = 2;
 		assertEquals(expectedPosts, carportService.calcPostsDepth(carport));
@@ -63,7 +65,7 @@ class CarportServiceTest {
 
 	@Test
 	public void calcPostsDepth620() {
-		carport.setDepth(620);
+		carport.setWidth(620);
 
 		int expectedPosts = 3;
 		assertEquals(expectedPosts, carportService.calcPostsDepth(carport));
@@ -71,7 +73,7 @@ class CarportServiceTest {
 
 	@Test
 	public void calcPostsDepth1500() {
-		carport.setDepth(1500);
+		carport.setWidth(1500);
 
 		int expectedPosts = 6;
 		assertEquals(expectedPosts, carportService.calcPostsDepth(carport));
@@ -81,8 +83,8 @@ class CarportServiceTest {
 	// === calcPostQuantity() ===
 	@Test
 	public void calcPostQuantityWidth300Depth400() {
-		carport.setWidth(300);
-		carport.setDepth(400);
+		carport.setDepth(300);
+		carport.setWidth(400);
 
 		int expectedPosts = 4;
 		assertEquals(expectedPosts, carportService.calcPostQuantity(carport));
@@ -90,8 +92,8 @@ class CarportServiceTest {
 
 	@Test
 	public void calcPostQuantityWidth300Depth600() {
-		carport.setWidth(300);
-		carport.setDepth(600);
+		carport.setDepth(300);
+		carport.setWidth(600);
 
 		int expectedPosts = 6;
 		assertEquals(expectedPosts, carportService.calcPostQuantity(carport));
@@ -99,8 +101,8 @@ class CarportServiceTest {
 
 	@Test
 	public void calcPostQuantityWidth300Depth1500() {
-		carport.setWidth(300);
-		carport.setDepth(1500);
+		carport.setDepth(300);
+		carport.setWidth(1500);
 
 		int expectedPosts = 12;
 		assertEquals(expectedPosts, carportService.calcPostQuantity(carport));
@@ -135,7 +137,7 @@ class CarportServiceTest {
 
 	@Test
 	public void calcPurlinLengthDepth200() {
-		carport.setDepth(200);
+		carport.setWidth(200);
 		carport.setSternDimensions(new double[]{2.5, 20});
 
 		int expectedLength = 195;
@@ -144,7 +146,7 @@ class CarportServiceTest {
 
 	@Test
 	public void calcPurlinLengthDepth0() {
-		carport.setDepth(0);
+		carport.setWidth(0);
 		carport.setSternDimensions(new double[]{2.5, 20});
 
 		int expectedLength = -5;
@@ -153,7 +155,7 @@ class CarportServiceTest {
 
 	@Test
 	public void calcPurlinLengthDepth1() {
-		carport.setDepth(1);
+		carport.setWidth(1);
 		carport.setSternDimensions(new double[]{2.5, 20});
 
 		int expectedLength = -4;
@@ -164,7 +166,7 @@ class CarportServiceTest {
 
 	@Test
 	public void calcRafterLengthWidth600() {
-		carport.setWidth(600);
+		carport.setDepth(600);
 		carport.setSternDimensions(new double[]{2.5, 20});
 
 		int expectedLength = 595;
@@ -173,7 +175,7 @@ class CarportServiceTest {
 
 	@Test
 	public void calcRafterLengthWidth0() {
-		carport.setWidth(0);
+		carport.setDepth(0);
 		carport.setSternDimensions(new double[]{2.5, 20});
 
 		int expectedLength = -5;
@@ -182,7 +184,7 @@ class CarportServiceTest {
 
 	@Test
 	public void calcRafterLengthWidth1() {
-		carport.setWidth(1);
+		carport.setDepth(1);
 		carport.setSternDimensions(new double[]{2.5, 20});
 
 		int expectedLength = -4;
@@ -192,7 +194,7 @@ class CarportServiceTest {
 	// === calcSideSternLength() ===
 	@Test
 	public void calcSideSternLengthDepth0() {
-		carport.setDepth(0);
+		carport.setWidth(0);
 		carport.setSternDimensions(new double[]{2.5, 20});
 
 		int expectedLength = -2;
@@ -201,7 +203,7 @@ class CarportServiceTest {
 
 	@Test
 	public void calcSideSternLengthDepth1() {
-		carport.setDepth(1);
+		carport.setWidth(1);
 		carport.setSternDimensions(new double[]{2.5, 20});
 
 		int expectedLength = -1;
@@ -210,7 +212,7 @@ class CarportServiceTest {
 
 	@Test
 	public void calcSideSternLengthDepth720() {
-		carport.setDepth(720);
+		carport.setWidth(720);
 		carport.setSternDimensions(new double[]{2.5, 20});
 
 		int expectedLength = 718;
@@ -219,15 +221,77 @@ class CarportServiceTest {
 
 	@Test
 	public void calcRafterQuantityDepth700() {
-		carport.setDepth(700);
+		carport.setWidth(700);
 		// Rafter thickness is 4.5 cm
 
 		int expectedQuantity = 13;
 	}
+
+	// === Shed calcs ===
+
+	@Test
+	public void calcShedDepth530() throws DatabaseException {
+		carport = new Carport(700, 600, 210);
+		Shed shed = new Shed(250, (int) Math.ceil(carportService.calcShedDepth(carport)),191);
+		carport.setShed(shed);
+
+		double resultDepth = carport.getShedWidth();
+		double expectedDepth = 530;
+
+		assertEquals(expectedDepth, resultDepth);
+	}
+
+	@Test
+	public void calcShedHeight191() throws DatabaseException {
+		carport = new Carport(700, 600, 210);
+		Shed shed = new Shed(250, 530,(int) Math.ceil(carportService.calcShedHeight(carport)));
+		carport.setShed(shed);
+
+		double resultHeight = carport.getShedHeight();
+		double expectedHeight = 191;
+
+		assertEquals(expectedHeight, resultHeight);
+	}
+
+	@Test
+	public void calcNumberOfShedPosts2() throws DatabaseException {
+		carport = new Carport(700, 600, 210);
+		Shed shed = new Shed(250, 530, 191);
+		carport.setShed(shed);
+
+		double resultQuantity = carportService.calcNumberOfShedPosts(carport);
+		double expectedQuantity = 2;
+
+		assertEquals(expectedQuantity, resultQuantity);
+	}
+
+	@Test
+	public void calcNumberOfShedPosts0() throws DatabaseException {
+		carport = new Carport(700, 600, 210);
+		Shed shed = new Shed(285, 530, 191);
+		carport.setShed(shed);
+
+		double resultQuantity = carportService.calcNumberOfShedPosts(carport);
+		double expectedQuantity = 0;
+
+		assertEquals(expectedQuantity, resultQuantity);
+	}
+
+	@Test
+	public void calcNumberOfCladding174() throws DatabaseException {
+		carport = new Carport(700, 600, 210);
+		Shed shed = new Shed(250, 530, 191);
+		carport.setShed(shed);
+
+		double resultQuantity = carportService.calcNumberOfCladding(carport);
+		double expectedQuantity = 208;
+
+		assertEquals(expectedQuantity, resultQuantity);
+	}
 	*/
 
 	@Test
-	public void createCarportD700W600H210() {
+	public void createCarportD700W600H210() throws DatabaseException {
 		carport = carportService.createCarport(700, 600, 210);
 
 		int expectedPostQuantity = 6;
@@ -252,7 +316,7 @@ class CarportServiceTest {
 	}
 
 	@Test
-	public void createCarportD1100W360H270() {
+	public void createCarportD1100W360H270() throws DatabaseException {
 		carport = carportService.createCarport(1100, 360, 270);
 
 
@@ -278,7 +342,7 @@ class CarportServiceTest {
 	}
 
 	@Test
-	public void createCarportD720W1080H240() {
+	public void createCarportD720W1080H240() throws DatabaseException {
 		carport = carportService.createCarport(720, 1080, 240);
 
 		int expectedPostQuantity = 9;
