@@ -45,19 +45,5 @@ public class EmailSender {
         System.out.println("Email sent successfully to " + to);
     }
 
-    // 🧪 Main-metode til test
-    public static void main(String[] args) {
-        EmailSender sender = new EmailSender();
-
-        String to = "olga.willadsen@gmail.com";  // Erstat med din modtager
-        String subject = "Testmail fra Java";
-        String body = "Hej! Dette er en simpel testmail sendt med Java og Jakarta Mail.";
-
-        try {
-            sender.sendPlainTextEmail(to, subject, body);
-        } catch (MessagingException e) {
-            e.printStackTrace();
-        }
-    }
 
 }
