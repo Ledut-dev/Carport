@@ -113,7 +113,7 @@
     <!-- left posts -->
 
     <rect
-            th:if="${illustration.numberOfPostsDepth > 0}"
+            th:if="${(illustration.carport.numberOfPostsDepth-2) > 0}"
             class="posts"
             th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsDepth - 1)}"
             th:x="${illustration.leftPostsX}"
@@ -125,7 +125,7 @@
     <!-- right posts -->
 
     <rect
-            th:if="${illustration.numberOfPostsDepth > 0}"
+            th:if="${(illustration.carport.numberOfPostsDepth-2) > 0}"
             class="posts"
             th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsDepth - 1)}"
             th:x="${illustration.rightPostsX}"
@@ -137,7 +137,7 @@
     <!-- front posts -->
 
     <rect
-            th:if="${illustration.numberOfPostsWidth > 0}"
+            th:if="${(illustration.carport.numberOfPostsWidth-2) > 0}"
             class="posts"
             th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsWidth - 1)}"
             th:x="${(illustration.leftPostsX + illustration.postDimensions + illustration.spaceBetweenPostsWidth)+(i*illustration.spaceBetweenPostsWidth)}"
@@ -149,7 +149,7 @@
     <!-- back posts -->
 
     <rect
-            th:if="${illustration.numberOfPostsWidth > 0}"
+            th:if="${(illustration.carport.numberOfPostsWidth-2) > 0}"
             class="posts"
             th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsWidth - 1)}"
             th:x="${(illustration.leftPostsX + illustration.postDimensions + illustration.spaceBetweenPostsWidth)+(i*illustration.spaceBetweenPostsWidth)}"

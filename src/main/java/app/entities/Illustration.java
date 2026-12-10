@@ -74,8 +74,8 @@ public class Illustration {
 
         // Stolper
         this.postDimensions = calculatePostDimensions();
-        this.depthPosts = calculateNumberOfPostsDepth();
-        this.widthPosts = calculateNumberOfPostsWidth();
+        /*this.depthPosts = calculateNumberOfPostsDepth();
+        this.widthPosts = calculateNumberOfPostsWidth();*/
 
         this.spaceBetweenCornerPostsDepth = calculateSpaceBetweenCornerPostsDepth();
 
@@ -134,13 +134,13 @@ public class Illustration {
         return carport.getPostSideLength() * ratio;
     }
 
-    private int calculateNumberOfPostsDepth() {
+    /*private int calculateNumberOfPostsDepth() {
         return carportService.postsDepth(carport) - 2;
     }
 
     private int calculateNumberOfPostsWidth() {
         return carportService.postsWidth(carport) - 2;
-    }
+    }*/
 
     private double calculateSpaceBetweenCornerPostsDepth() {
         return viewboxDepth - overhangFront - overhangBack;
