@@ -1,44 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Title</title>
-  <link rel="stylesheet" href="/css/inquiries-style.css">
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/color.css">
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/css/inquiries-style.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/color.css">
 </head>
 <body>
+<table class="clickable-table" id="inquiries-table">
+    <thead>
+    <tr>
+        <th scope="col">Bestillingsdato</th>
+        <th scope="col">Ordre-ID</th>
+        <th scope="col">Areal</th>
+        <th scope="col">Kunde e-mail</th>
+        <th scope="col">Prisforslag</th>
+        <th scope="col">Pris</th>
+        <th scope="col">Gå til forespørgsel</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="clickable-row" th:each="order : ${ordersList}">
+        <td><span th:if="${order.orderDate != null}" th:text="${#temporals.format(order.orderDate, 'dd.MM.yyyy')}">Bestillingsdato</span>
+        </td>
+        <td><span th:if="${order.orderId != null}" th:text="${order.orderId}">Ordre-ID</span></td>
+        <td><span th:if="${order.getArea() != null}" th:utext="${order.getArea()} + ' m<sup>2</sup>'">Areal</span></td>
+        <td><span th:if="${order.email != null}" th:text="${order.email}">Email</span></td>
+        <td><span th:if="${order.suggestedPrice != null}"
+                  th:text="${order.suggestedPrice} + ' kr.'">Prisforslag</span></td>
+        <td><span th:if="${order.price != null}" th:text="${order.price} + ' kr.'">Pris</span></td>
+        <td>
+            <a th:href="@{/order-details/{id}(id=${order.orderId})}" aria-label="Gå til forespørgsel">
+                <span class="fa fa-external-link"></span>
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
 
-<div class="orders">
-  <div  class="inquiry">
-    <p>Bestillings dato</p>
-    <p>Ordre id</p>
-    <p>Areal</p>
-    <p>Kunde e-mail</p>
-    <p>Prisforslag</p>
-    <p>Tilbudt pris</p>
-  </div>
-
-  <div class="orders">
-    <div th:if="${!inquiriesList.isEmpty()} "class="inquiry" th:each="order : ${inquiriesList}" th:data-id="${order.id}">
-      <p th:text="${#temporals.format(order.date, 'dd.MM.yyyy')}">Bestillings dato</p>
-      <p th:text="${order.id}"></p>
-      <p th:text="${order.area}+' kvm'"></p>
-      <p th:text="${order.customer.email}"></p>
-      <p th:text="${order.suggestedPrice}+ ' kr.'"></p>
-      <p th:text="${order.price}+ ' kr.'"></p>
-    </div>
-
-    <div class="empty-list-information" th:if="${inquiriesList.isEmpty()}">
-      <p>Alle ordrer er behandlet</p>
-    </div>
-
-    <div class="empty-list-information" th:if="${errorMessage != null and !errorMessage.isEmpty()}">
-      <p th:text="${errorMessage}"></p>
-    </div>
-
+<div class="empty-list-information" th:if="${ordersList.isEmpty()}">
+    <p>Alle ordrer er behandlet</p>
 </div>
 
+<div class="empty-list-information" th:if="${errorMessage != null and !errorMessage.isEmpty()}">
+    <p th:text="${errorMessage}"></p>
+</div>
 
 </body>
 </html>

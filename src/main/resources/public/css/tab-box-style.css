@@ -1,5 +1,5 @@
 .tab-box {
-    max-width: 500px; /*OBS should be responsive*/
+    max-width: 80%; /*OBS should be responsive*/
     border: 1px solid var(--brand-blue);
     overflow: hidden;
     font-family: 'Barlow Condensed', sans-serif;
@@ -39,4 +39,35 @@
 
 .tab-content.active {
     display: block;
+}
+
+#parts-list-content {
+    display: grid;
+    grid-template-areas:
+        "a a a a"
+        "b b c c";
+    justify-content: center;
+
+    table {
+        grid-area: a;
+    }
+
+    #suggested-price-box {
+        grid-area: c;
+        /* Remove arrows from number input field */
+        /* Chrome, Safari, Edge, Opera */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        /* Firefox */
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        input {
+            font-size: 1rem;
+        }
+    }
 }

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ordredetaljer</title>
+    <link rel="stylesheet" href="/css/color.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/tab-box-style.css">
+
+    <script src="/js/order-overview.js" defer></script>
+</head>
+<body>
+
+<div class="tab-box">
+
+    <!-- role = screenreader info
+    aria : accecible rich internet aplications
+    aria-selected = sscreenreader info, screenreader cannot read classnames
+    data-tab : custom attribute, JavaScript(fx.) gets it via .tab -->
+
+    <div class="tab-buttons" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-1">Kunde</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-2">Dimensioner</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-3">Stykliste</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-4">Illustration</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-5">Resumé</button>
+    </div>
+
+    <div class="tab-content active" id="tab-1" role="tabpanel">
+        <h2>Kundeinfo</h2>
+        <br>
+        <div class="customer-name" th:text="|Navn: ${session.inquiry.customer.name}|"></div>
+        <div class="address" th:text="|Adresse: ${session.inquiry.customer.address}, ${session.inquiry.customer.zip}|"></div>
+        <div class="customer-phone" th:text="|Tlf.: ${session.inquiry.customer.phone}|"></div>
+        <div class="customer-email" th:text="|E-mail: ${session.inquiry.customer.email}|"></div>
+    </div>
+    <div th:if="${session.inquiry.customer} == null" th:text="|${error} Kundeinfo er ikke tilgængeligt|"></div>
+
+    <div class="tab-content" id="tab-2" role="tabpanel">
+        <h2>Dimensioner</h2>
+        <br>
+
+        <div class="dimension" th:text="|Længde: ${session.inquiry.carport.depth} cm|"></div>
+        <div class="dimension" th:text="|Bredde: ${session.inquiry.carport.width} cm|"></div>
+        <div class="dimension" th:text="|Højde: ${session.inquiry.carport.height} cm|"></div>
+        <br>
+
+        <!-- Don't know why the compiler is unhappy with line 48. It seems to work fine-->
+        <div class="dimension" th:utext="|Areal: ${session.inquiry.carport.getArea()} m<sup>2</sup>|"></div>
+        <div th:if="${session.inquiry} == null" th:text="|${error} Mål er ikke tilgængelige.|"></div>
+    </div>
+    <div class="tab-content" id="tab-3" role="tabpanel">
+        <div th:insert="~{parts-list :: parts-list-content}">
+            <h2>Indhold til STYKLISTE fane.</h2>
+        </div>
+    </div>
+    <div class="tab-content" id="tab-4" role="tabpanel">
+        <h2>Indhold til ILLUSTRATION fane.</h2>
+    </div>
+    <div class="tab-content" id="tab-5" role="tabpanel">
+        <h2 th:text="|Ordre ${session.inquiry.id}|"></h2>
+
+        <div class="customer-email" th:text="|E-mail: ${session.inquiry.customer.email}|"></div>
+        <div class="address" th:text="|Adresse: ${session.inquiry.customer.address}, ${session.inquiry.customer.zip}|"></div>
+        <br>
+
+        <div class="dimension" id="depth" th:text="|Længde: ${session.inquiry.carport.depth} cm|"></div>
+        <div class="dimension" id="width" th:text="|Bredde: ${session.inquiry.carport.width} cm|"></div>
+        <div class="dimension" id="height" th:text="|Højde: ${session.inquiry.carport.height} cm|"></div>
+        <br>
+
+        <div id="price" th:text="|Salgspris: ${session.inquiry.price} kr.|"></div>
+        <div id="contribution-ratio" th:text="|Dækningsgrad: ${session.inquiry.contributionRatio}%|"></div>
+        <br>
+
+        <form th:action="@{/orders/{id}/status(id=${session.inquiry.id})}" method="post"
+              th:if="${session.inquiry.status == 'INQUIRY'}">
+            <input type="hidden" name="status" value="OFFERED"/>
+            <button type="submit">Send tilbud</button>
+        </form>
+
+        <p th:if="${session.inquiry.status == 'OFFERED'}">Tilbud er afsendt.</p>
+
+        <p th:if="${session.inquiry.status == 'PAID'}">Tilbud er accepteret of betalt.</p>
+
+        <p th:if="${error != null}" th:text="|${error} Tilbud kunne ikke sendes.|"></p>
+    </div>
+</div>
+
+
+</body>
+</html>

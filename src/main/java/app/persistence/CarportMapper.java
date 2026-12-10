@@ -29,7 +29,7 @@ public class CarportMapper {
         String query = """
             SELECT m.id, t.description, v.width, v.height, m.length, m.cost
             FROM materials m
-            JOIN type_variants tv ON m.type_variant_id = tv.id
+            JOIN types_variants tv ON m.type_variant_id = tv.id
             JOIN types t ON tv.type_id = t.id
             JOIN variants v ON tv.variant_id = v.id
             WHERE tv.id = ?
@@ -64,7 +64,7 @@ public class CarportMapper {
         //Can optionally add an "ORDER BY ol.id" if we want to always have the first-saved to be first-loaded. Mostly if it makes a difference in sorting/holding the data in our ArrayList.
         //If we don't do order by, then we actually don't need the order_line id, since our PartLine doesn't have an Id.
         String query = """
-                SELECT ol.id AS order_line_id, ol.material_id, ol.quantity, ol.help_text,
+                SELECT ol.id AS order_line_id, ol.purpose, ol.material_id, ol.intended_length, ol.quantity, ol.help_text,
                        m.id AS material_id, m.length, m.cost,
                        t.id AS type_id, t.description,
                        v.id AS variant_id, v.width AS variant_width, v.height AS variant_height
@@ -90,12 +90,14 @@ public class CarportMapper {
 
                     Material material = new Material(materialId, materialType, materialVariant, length, cost);
 
+                    String purpose = rs.getString("purpose");
                     int quantity = rs.getInt("quantity");
-                    //We are currently ignoring 'totalCost' and 'description' in our PartLine object.
-                    //I'd think our totalCost gets calculated on the PartLine construction, but need to talk through how we wanna do it.
-                    String description = rs.getString("help_text");
+                    int intendedLength = rs.getInt("intended_length");
+                    String helpText = rs.getString("help_text");
 
-                    partLines.add(new PartLine(material, quantity));
+                    //I'd think our totalCost gets calculated on the PartLine construction, but need to talk through how we wanna do it.
+
+                    partLines.add(new PartLine(purpose, material, quantity, helpText, intendedLength));
                 }
             }
         } catch (SQLException e) {

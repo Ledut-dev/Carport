@@ -28,6 +28,20 @@ public class Order {
 		this.status = status;
 	}
 
+	// === Methods ===
+	public double getSuggestedWithVat() {
+		return suggestedPrice * 1.25;
+	}
+
+	public double getPriceWithVat() {
+		return price * 1.25;
+	}
+
+	public double getContributionRatio() {
+		return (price - carport.getTotalCost()) / price * 100;
+	}
+
+	// === Getters/setters ===
 	public int getId() {
 		return id;
 	}
@@ -62,6 +76,10 @@ public class Order {
 
 	public double getPrice() {
 		return this.price;
+	}
+
+	public void setPrice(double price) {
+		this.price = price;
 	}
 
 	public double getSuggestedPrice() {
