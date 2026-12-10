@@ -1,26 +1,26 @@
-#headline{
-border-bottom: 3px solid darkblue;
-}
-
-.inquiry{
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
-
-    outline: 1px solid blue; /*change color */
-
-    padding: 10px;
-    margin-top: 10px;
-    margin-bottom: 10px;
-
-    p{
-        outline: 1px solid darkblue;
-        margin: 0 20px 0 20px;
+tr.clickable-row {
+    &:focus-within, &:hover {
+        outline: 0.188rem solid var(--black);
+        outline-offset: -0.313rem;
     }
-}
 
-.orders{
-    padding: 10px;
-    outline: 1px dashed red;
+    a {
+        color: var(--brand-blue);
+        display: grid;
+        place-content: center;
+        text-decoration: none;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+
+        span.fa-external-link {
+            font-size: 1.5rem;
+        }
+
+    }
 }
 
 table {

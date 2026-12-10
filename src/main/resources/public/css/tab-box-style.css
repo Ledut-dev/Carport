@@ -1,5 +1,5 @@
 .tab-box {
-    max-width: 500px; /*OBS should be responsive*/
+    max-width: 80%; /*OBS should be responsive*/
     border: 1px solid var(--brand-blue);
     overflow: hidden;
     font-family: 'Barlow Condensed', sans-serif;
