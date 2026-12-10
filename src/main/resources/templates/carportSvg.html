@@ -1,4 +1,4 @@
-<svg th:fragment="carportSvg" class="svg-area" th:width="${drawing.svgWidth}" th:height="${drawing.svgHeight}" th:attr="viewBox=|0 0 ${drawing.viewboxWidth} ${drawing.viewboxDepth}|">
+<svg th:fragment="carportSvg" class="svg-area" th:width="${illustration.svgWidth}" th:height="${illustration.svgHeight}" th:attr="viewBox=|0 0 ${illustration.viewboxWidth} ${illustration.viewboxDepth}|">
 
     <style>
         :root {
@@ -56,106 +56,106 @@
 
     </style>
 
-    <rect class="outline" x="0" y="0" th:width="${drawing.width}" th:height="${drawing.depth}"></rect> <!--border of carport-->
+    <rect class="outline" x="0" y="0" th:width="${illustration.width}" th:height="${illustration.depth}"></rect> <!--border of carport-->
 
     <!-- overhang -->
 
-    <rect class="overhang" x="0" y="0" th:width="${drawing.width}" th:height="${drawing.overhangFront}"></rect> <!--overhang front-->
+    <rect class="overhang" x="0" y="0" th:width="${illustration.width}" th:height="${illustration.overhangFront}"></rect> <!--overhang front-->
 
-    <rect class="overhang" x="0" y="0" th:width="${drawing.overhangSides}" th:height="${drawing.depth}"></rect> <!--overhang left-->
+    <rect class="overhang" x="0" y="0" th:width="${illustration.overhangSides}" th:height="${illustration.depth}"></rect> <!--overhang left-->
 
-    <rect class="overhang" th:x="${drawing.width - drawing.overhangSides}" y="0" th:width="${drawing.overhangSides}" th:height="${drawing.depth}"></rect> <!--overhang right-->
+    <rect class="overhang" th:x="${illustration.width - illustration.overhangSides}" y="0" th:width="${illustration.overhangSides}" th:height="${illustration.depth}"></rect> <!--overhang right-->
 
-    <rect class="overhang" x="0" th:y="${drawing.depth - drawing.overhangBack}" th:width="${drawing.width}" th:height="${drawing.overhangBack}"> </rect> <!--overhang back-->
+    <rect class="overhang" x="0" th:y="${illustration.depth - illustration.overhangBack}" th:width="${illustration.width}" th:height="${illustration.overhangBack}"> </rect> <!--overhang back-->
 
 
     <!-- purlin  -->
 
-    <rect class="purlin" x="0" th:y="${drawing.frontPostsY}" th:width="${drawing.width}" th:height="${drawing.purlinDimensions}"></rect> <!--front purlin-->
+    <rect class="purlin" x="0" th:y="${illustration.frontPostsY}" th:width="${illustration.width}" th:height="${illustration.purlinDimensions}"></rect> <!--front purlin-->
 
-    <rect class="purlin" x="0" th:y="${drawing.backPurlinY}" th:width="${drawing.width}" th:height="${drawing.purlinDimensions}"></rect> <!--back purlin-->
+    <rect class="purlin" x="0" th:y="${illustration.backPurlinY}" th:width="${illustration.width}" th:height="${illustration.purlinDimensions}"></rect> <!--back purlin-->
 
-    <rect class="purlin" th:x="${drawing.leftPostsX}" y="0" th:width="${drawing.purlinDimensions}" th:height="${drawing.depth}"></rect> <!--left purlin-->
+    <rect class="purlin" th:x="${illustration.leftPostsX}" y="0" th:width="${illustration.purlinDimensions}" th:height="${illustration.depth}"></rect> <!--left purlin-->
 
-    <rect class="purlin" th:x="${drawing.rightPurlinX}" y="0" th:width="${drawing.purlinDimensions}" th:height="${drawing.depth}"></rect> <!--right purlin-->
+    <rect class="purlin" th:x="${illustration.rightPurlinX}" y="0" th:width="${illustration.purlinDimensions}" th:height="${illustration.depth}"></rect> <!--right purlin-->
 
     <!--rafters -->
 
     <rect
             class="rafter"
-            th:each="i : ${#numbers.sequence(0, drawing.numberOfRafters - 1)}"
-            th:x="${drawing.sternDimensions}"
-            th:y="${drawing.sternDimensions + (i * drawing.spaceBetweenRafters)}"
-            th:width="${drawing.rafterLength}"
-            th:height="${drawing.RafterDimensions}">
+            th:each="i : ${#numbers.sequence(0, illustration.numberOfRafters - 1)}"
+            th:x="${illustration.sternDimensions}"
+            th:y="${illustration.sternDimensions + (i * illustration.spaceBetweenRafters)}"
+            th:width="${illustration.rafterLength}"
+            th:height="${illustration.RafterDimensions}">
     </rect>
 
     <!--stern -->
 
-    <rect class="stern" x="0" y="0" th:width="${drawing.width}" th:height="${drawing.sternDimensions}"></rect> <!--front stern-->
+    <rect class="stern" x="0" y="0" th:width="${illustration.width}" th:height="${illustration.sternDimensions}"></rect> <!--front stern-->
 
-    <rect class="stern" x="0" y="0" th:width="${drawing.sternDimensions}" th:height="${drawing.depth}"></rect> <!--left stern-->
+    <rect class="stern" x="0" y="0" th:width="${illustration.sternDimensions}" th:height="${illustration.depth}"></rect> <!--left stern-->
 
-    <rect class="stern" th:x="${drawing.width - drawing.sternDimensions}" y="0" th:width="${drawing.sternDimensions}" th:height="${drawing.depth}"></rect> <!--right stern-->
+    <rect class="stern" th:x="${illustration.width - illustration.sternDimensions}" y="0" th:width="${illustration.sternDimensions}" th:height="${illustration.depth}"></rect> <!--right stern-->
 
-    <rect class="stern" x="0" th:y="${drawing.depth - drawing.backSternPlacement}" th:width="${drawing.width}" th:height="${drawing.sternDimensions}"></rect> <!--back stern placed by default 15 cm from backend-->
+    <rect class="stern" x="0" th:y="${illustration.depth - illustration.backSternPlacement}" th:width="${illustration.width}" th:height="${illustration.sternDimensions}"></rect> <!--back stern placed by default 15 cm from backend-->
 
     <!-- corner posts -->
 
-    <rect class="post" th:x="${drawing.leftPostsX}" th:y="${drawing.frontPostsY}" th:width="${drawing.postDimensions}" th:height="${drawing.postDimensions}"></rect> <!--front left post-->
+    <rect class="post" th:x="${illustration.leftPostsX}" th:y="${illustration.frontPostsY}" th:width="${illustration.postDimensions}" th:height="${illustration.postDimensions}"></rect> <!--front left post-->
 
-    <rect class="post" th:x="${drawing.rightPostsX}" th:y="${drawing.frontPostsY}" th:width="${drawing.postDimensions}" th:height="${drawing.postDimensions}"></rect> <!--front right post-->
+    <rect class="post" th:x="${illustration.rightPostsX}" th:y="${illustration.frontPostsY}" th:width="${illustration.postDimensions}" th:height="${illustration.postDimensions}"></rect> <!--front right post-->
 
-    <rect class="post" th:x="${drawing.leftPostsX}" th:y="${drawing.backPostsY}" th:width="${drawing.postDimensions}" th:height="${drawing.postDimensions}"></rect> <!--back left post-->
+    <rect class="post" th:x="${illustration.leftPostsX}" th:y="${illustration.backPostsY}" th:width="${illustration.postDimensions}" th:height="${illustration.postDimensions}"></rect> <!--back left post-->
 
-    <rect class="post" th:x="${drawing.rightPostsX}" th:y="${drawing.backPostsY}" th:width="${drawing.postDimensions}" th:height="${drawing.postDimensions}"></rect> <!--back right post-->
+    <rect class="post" th:x="${illustration.rightPostsX}" th:y="${illustration.backPostsY}" th:width="${illustration.postDimensions}" th:height="${illustration.postDimensions}"></rect> <!--back right post-->
 
     <!-- left posts -->
 
     <rect
-            th:if="${drawing.numberOfPostsDepth > 0}"
+            th:if="${illustration.numberOfPostsDepth > 0}"
             class="posts"
-            th:each="i : ${#numbers.sequence(0, drawing.numberOfPostsDepth - 1)}"
-            th:x="${drawing.leftPostsX}"
-            th:y="${(drawing.frontPostsY + drawing.postDimensions + drawing.spaceBetweenPostsDepth)+(i*drawing.spaceBetweenPostsDepth)}"
-            th:width="${drawing.postDimensions}"
-            th:height="${drawing.postDimensions}">
+            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsDepth - 1)}"
+            th:x="${illustration.leftPostsX}"
+            th:y="${(illustration.frontPostsY + illustration.postDimensions + illustration.spaceBetweenPostsDepth)+(i*illustration.spaceBetweenPostsDepth)}"
+            th:width="${illustration.postDimensions}"
+            th:height="${illustration.postDimensions}">
     </rect>
 
     <!-- right posts -->
 
     <rect
-            th:if="${drawing.numberOfPostsDepth > 0}"
+            th:if="${illustration.numberOfPostsDepth > 0}"
             class="posts"
-            th:each="i : ${#numbers.sequence(0, drawing.numberOfPostsDepth - 1)}"
-            th:x="${drawing.rightPostsX}"
-            th:y="${(drawing.frontPostsY + drawing.postDimensions + drawing.spaceBetweenPostsDepth)+(i*drawing.spaceBetweenPostsDepth)}"
-            th:width="${drawing.postDimensions}"
-            th:height="${drawing.postDimensions}">
+            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsDepth - 1)}"
+            th:x="${illustration.rightPostsX}"
+            th:y="${(illustration.frontPostsY + illustration.postDimensions + illustration.spaceBetweenPostsDepth)+(i*illustration.spaceBetweenPostsDepth)}"
+            th:width="${illustration.postDimensions}"
+            th:height="${illustration.postDimensions}">
     </rect>
 
     <!-- front posts -->
 
     <rect
-            th:if="${drawing.numberOfPostsWidth > 0}"
+            th:if="${illustration.numberOfPostsWidth > 0}"
             class="posts"
-            th:each="i : ${#numbers.sequence(0, drawing.numberOfPostsWidth - 1)}"
-            th:x="${(drawing.leftPostsX + drawing.postDimensions + drawing.spaceBetweenPostsWidth)+(i*drawing.spaceBetweenPostsWidth)}"
-            th:y="${drawing.frontPostsY}"
-            th:width="${drawing.postDimensions}"
-            th:height="${drawing.postDimensions}">
+            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsWidth - 1)}"
+            th:x="${(illustration.leftPostsX + illustration.postDimensions + illustration.spaceBetweenPostsWidth)+(i*illustration.spaceBetweenPostsWidth)}"
+            th:y="${illustration.frontPostsY}"
+            th:width="${illustration.postDimensions}"
+            th:height="${illustration.postDimensions}">
     </rect>
 
     <!-- back posts -->
 
     <rect
-            th:if="${drawing.numberOfPostsWidth > 0}"
+            th:if="${illustration.numberOfPostsWidth > 0}"
             class="posts"
-            th:each="i : ${#numbers.sequence(0, drawing.numberOfPostsWidth - 1)}"
-            th:x="${(drawing.leftPostsX + drawing.postDimensions + drawing.spaceBetweenPostsWidth)+(i*drawing.spaceBetweenPostsWidth)}"
-            th:y="${drawing.backPostsY}"
-            th:width="${drawing.postDimensions}"
-            th:height="${drawing.postDimensions}">
+            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsWidth - 1)}"
+            th:x="${(illustration.leftPostsX + illustration.postDimensions + illustration.spaceBetweenPostsWidth)+(i*illustration.spaceBetweenPostsWidth)}"
+            th:y="${illustration.backPostsY}"
+            th:width="${illustration.postDimensions}"
+            th:height="${illustration.postDimensions}">
     </rect>
 
 

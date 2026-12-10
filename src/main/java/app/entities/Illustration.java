@@ -2,7 +2,7 @@ package app.entities;
 
 import app.services.CarportService;
 
-public class Drawing {
+public class Illustration {
 
     private final double viewboxDepth = 1000;
 
@@ -54,8 +54,8 @@ public class Drawing {
     private double spaceBetweenCornerPostsWidth;
 
 
-    public Drawing(Carport carport, int svgWidth, int svgHeight,
-                   CarportService carportService) {
+    public Illustration(Carport carport, int svgWidth, int svgHeight,
+                        CarportService carportService) {
 
         this.carport = carport;
         this.carportService = carportService;

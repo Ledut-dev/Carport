@@ -1,7 +1,7 @@
 package app.controllers;
 
 import app.entities.Carport;
-import app.entities.Drawing;
+import app.entities.Illustration;
 import app.entities.Order;
 import app.enums.OrderStatus;
 import app.exceptions.DatabaseException;
@@ -82,13 +82,13 @@ public class OrderController {
     private void renderIllustration(Context ctx) throws DatabaseException {
 
         Carport carport = carportService.createCarport(600, 500, 300); //dummy data
-        Drawing drawing = new Drawing(carport, 1000, 500, carportService); //refactoring of access to service needed
+        Illustration illustration = new Illustration(carport, 1000, 500, carportService); //refactoring of access to service needed
 
         ctx.sessionAttribute("carport", carport);
 
-        ctx.attribute("drawing", drawing);
+        ctx.attribute("illustration", illustration);
 
-        ctx.render("illustration"); //the drawing should be a fragment
+        ctx.render("illustration");
     }
 
 }
