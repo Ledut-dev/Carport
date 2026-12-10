@@ -4,9 +4,8 @@
     <meta charset="UTF-8">
     <title>Title</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="/css/inquiries-style.css">
-    <link rel="stylesheet" href="/css/styles.css">
-    <link rel="stylesheet" href="/css/color.css">
+    <link rel="stylesheet" href="../public/css/color.css">
+    <link rel="stylesheet" href="../public/css/table-style.css">
 </head>
 <body>
 <table class="clickable-table" id="inquiries-table">
@@ -22,7 +21,7 @@
     </tr>
     </thead>
     <tbody>
-    <tr class="clickable-row" th:each="order : ${ordersList}">
+    <tr th:each="order : ${ordersList}">
         <td><span th:if="${order.orderDate != null}" th:text="${#temporals.format(order.orderDate, 'dd.MM.yyyy')}">Bestillingsdato</span>
         </td>
         <td><span th:if="${order.orderId != null}" th:text="${order.orderId}">Ordre-ID</span></td>
