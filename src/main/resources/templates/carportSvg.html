@@ -113,23 +113,37 @@
     <!-- left posts -->
 
     <rect
-            th:if="${(illustration.carport.numberOfPostsDepth-2) > 0}"
+            th:if="${(illustration.numberOfPostsDepth - 2) > 0}"
             class="posts"
-            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsDepth - 1)}"
+            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsDepth - 3)}"
             th:x="${illustration.leftPostsX}"
-            th:y="${(illustration.frontPostsY + illustration.postDimensions + illustration.spaceBetweenPostsDepth)+(i*illustration.spaceBetweenPostsDepth)}"
+            th:y="${(illustration.frontPostsY + illustration.spaceBetweenPostsDepth)+(i*illustration.spaceBetweenPostsDepth)}"
             th:width="${illustration.postDimensions}"
             th:height="${illustration.postDimensions}">
     </rect>
 
+    <!-- middle posts -->
+
+    <rect
+            th:if="${illustration.numberOfPostsWidth == 3}"
+            class="posts"
+            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsDepth - 3)}"
+            th:x="${(illustration.leftPostsX + illustration.spaceBetweenPostsWidth)}"
+            th:y="${(illustration.frontPostsY + illustration.spaceBetweenPostsDepth)+(i*illustration.spaceBetweenPostsDepth)}"
+            th:width="${illustration.postDimensions}"
+            th:height="${illustration.postDimensions}">
+    </rect>
+
+
+
     <!-- right posts -->
 
     <rect
-            th:if="${(illustration.carport.numberOfPostsDepth-2) > 0}"
+            th:if="${(illustration.numberOfPostsDepth - 2) > 0}"
             class="posts"
-            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsDepth - 1)}"
+            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsDepth - 3)}"
             th:x="${illustration.rightPostsX}"
-            th:y="${(illustration.frontPostsY + illustration.postDimensions + illustration.spaceBetweenPostsDepth)+(i*illustration.spaceBetweenPostsDepth)}"
+            th:y="${(illustration.frontPostsY + illustration.spaceBetweenPostsDepth)+(i*illustration.spaceBetweenPostsDepth)}"
             th:width="${illustration.postDimensions}"
             th:height="${illustration.postDimensions}">
     </rect>
@@ -137,10 +151,10 @@
     <!-- front posts -->
 
     <rect
-            th:if="${(illustration.carport.numberOfPostsWidth-2) > 0}"
+            th:if="${(illustration.numberOfPostsWidth - 2) > 0}"
             class="posts"
-            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsWidth - 1)}"
-            th:x="${(illustration.leftPostsX + illustration.postDimensions + illustration.spaceBetweenPostsWidth)+(i*illustration.spaceBetweenPostsWidth)}"
+            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsWidth - 3)}"
+            th:x="${(illustration.leftPostsX + illustration.spaceBetweenPostsWidth)+(i*illustration.spaceBetweenPostsWidth)}"
             th:y="${illustration.frontPostsY}"
             th:width="${illustration.postDimensions}"
             th:height="${illustration.postDimensions}">
@@ -149,10 +163,10 @@
     <!-- back posts -->
 
     <rect
-            th:if="${(illustration.carport.numberOfPostsWidth-2) > 0}"
+            th:if="${(illustration.numberOfPostsWidth - 2) > 0}"
             class="posts"
-            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsWidth - 1)}"
-            th:x="${(illustration.leftPostsX + illustration.postDimensions + illustration.spaceBetweenPostsWidth)+(i*illustration.spaceBetweenPostsWidth)}"
+            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsWidth - 3)}"
+            th:x="${(illustration.leftPostsX + illustration.spaceBetweenPostsWidth)+(i*illustration.spaceBetweenPostsWidth)}"
             th:y="${illustration.backPostsY}"
             th:width="${illustration.postDimensions}"
             th:height="${illustration.postDimensions}">
@@ -160,16 +174,16 @@
 
     <!-- left shed post -->
 
-    <rect
+   <!-- <rect
             th:if="${illustration.carport.shed != null}"
             class="posts"
-            th:x=${(illustration.leftPostsX"
-            th:y="${}"
+            th:x="${illustration.leftPostsX}"
+            th:y="${(illustration.depth-illustration.carport.shed.depth)-illustration.postDimensions}"
             th:width="${illustration.postDimensions}"
             th:height="${illustration.postDimensions}">
-            >
 
-    </rect>
+
+    </rect> -->
 
 
 </svg>

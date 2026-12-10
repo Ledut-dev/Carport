@@ -18,10 +18,11 @@ public class Illustration {
 
     // Carportens mål
     private double width;
+    private double depth;
 
     // Antal stolper
-    private int widthPosts;
-    private int depthPosts;
+    private int numberOfPostsWidth;
+    private int numberOfPostsDepth;
 
     // Afstand mellem stolper
     private double spaceBetweenWidthPosts;
@@ -74,8 +75,8 @@ public class Illustration {
 
         // Stolper
         this.postDimensions = calculatePostDimensions();
-        /*this.depthPosts = calculateNumberOfPostsDepth();
-        this.widthPosts = calculateNumberOfPostsWidth();*/
+        this.numberOfPostsDepth = calculateNumberOfPostsDepth();
+        this.numberOfPostsWidth = calculateNumberOfPostsWidth();
 
         this.spaceBetweenCornerPostsDepth = calculateSpaceBetweenCornerPostsDepth();
 
@@ -134,28 +135,28 @@ public class Illustration {
         return carport.getPostSideLength() * ratio;
     }
 
-    /*private int calculateNumberOfPostsDepth() {
-        return carportService.postsDepth(carport) - 2;
+    private int calculateNumberOfPostsDepth() {
+        return carport.getNumberOfPostsDepth();
     }
 
     private int calculateNumberOfPostsWidth() {
-        return carportService.postsWidth(carport) - 2;
-    }*/
+        return carport.getNumberOfPostsWidth();
+    }
 
     private double calculateSpaceBetweenCornerPostsDepth() {
-        return viewboxDepth - overhangFront - overhangBack;
+        return viewboxDepth-overhangFront-overhangBack;
     }
 
     private double calculateSpaceBetweenCornerPostsWidth() {
-        return width - (2 * overhangSides);
+        return width -(2*overhangSides);
     }
 
     private double calculateSpaceBetweenPostsDepth() {
-        return spaceBetweenCornerPostsDepth / (depthPosts + 1);
+        return spaceBetweenCornerPostsDepth/(numberOfPostsDepth -1);
     }
 
     private double calculateSpaceBetweenPostsWidth() {
-        return spaceBetweenCornerPostsWidth / (widthPosts + 1);
+        return spaceBetweenCornerPostsWidth/(numberOfPostsWidth -1);
     }
 
     private double calculateLeftPostsX() {
@@ -280,7 +281,7 @@ public class Illustration {
     }
 
     public int getNumberOfPostsDepth() {
-        return depthPosts;
+        return carport.getNumberOfPostsDepth();
     }
 
     public double getSpaceBetweenCornerPostsWidth() {
@@ -288,7 +289,7 @@ public class Illustration {
     }
 
     public int getNumberOfPostsWidth() {
-        return widthPosts;
+        return carport.getNumberOfPostsWidth();
     }
 
     public double getSpaceBetweenPostsWidth() {
@@ -330,4 +331,5 @@ public class Illustration {
     public double getBackSternPlacement() {
         return backSternPlacement;
     }
+
 }

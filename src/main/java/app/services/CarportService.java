@@ -54,16 +54,16 @@ public class CarportService {
 
     public void addPartsToPartsList(Carport carport) throws DatabaseException {
         //Numbers are placeholders for the type_variant_id used for the specific part
-        carport.getPartsList().add(newPartLine("Stolpe", (int) Math.ceil(carport.getPostLength()), 101, carport.getNumberOfPosts()));
-        carport.getPartsList().add(newPartLine("Forstern", carport.getFrontSternLength(), 102, carport.getNumberOfFrontSterns()));
-        carport.getPartsList().add(newPartLine("Bagstern", carport.getBackSternLength(), 102, carport.getNumberOfBackSterns()));
-        carport.getPartsList().add(newPartLine("Sidestern", (int) Math.ceil(carport.getSideSternLength()), 102, carport.getNumberOfSideSterns()));
-        carport.getPartsList().add(newPartLine("Spær", carport.getRafterLength(), 201, carport.getNumberOfRafters()));
-        carport.getPartsList().add(newPartLine("Rem", carport.getPurlinLength(), 201, carport.getNumberOfPurlins()));
+        carport.getPartsList().add(newPartLine("Stolpe", (int) Math.ceil(carport.getPostLength()), 1, carport.getNumberOfPosts()));
+        carport.getPartsList().add(newPartLine("Forstern", carport.getFrontSternLength(), 3, carport.getNumberOfFrontSterns()));
+        carport.getPartsList().add(newPartLine("Bagstern", carport.getBackSternLength(), 3, carport.getNumberOfBackSterns()));
+        carport.getPartsList().add(newPartLine("Sidestern", (int) Math.ceil(carport.getSideSternLength()), 3, carport.getNumberOfSideSterns()));
+        carport.getPartsList().add(newPartLine("Spær", carport.getRafterLength(), 2, carport.getNumberOfRafters()));
+        carport.getPartsList().add(newPartLine("Rem", carport.getPurlinLength(), 2, carport.getNumberOfPurlins()));
 		if (carport.getShed() != null) {
 			carport.getPartsList().add(newPartLine("Belægning til skur", carport.getShedHeight(), 301, carport.getNumberOfCladding()));
-			carport.getPartsList().add(newPartLine("Stolpe til skur", (int) Math.ceil(carport.getPostLength()), 101, carport.getNumberOfShedPosts()));
-			carport.getPartsList().add(newPartLine("Stolpe til dør", 300, 101, 1));
+			carport.getPartsList().add(newPartLine("Stolpe til skur", (int) Math.ceil(carport.getPostLength()), 1, carport.getNumberOfShedPosts()));
+			carport.getPartsList().add(newPartLine("Stolpe til dør", 300, 1, 1));
 			// Z til dør
 		}
     }
@@ -83,7 +83,7 @@ public class CarportService {
         }
 
         // Get shortest of remaining materials
-        Material optimal = null;
+        Material optimal = longEnoughMaterials.getFirst();
         for (Material material : longEnoughMaterials) {
             if (material.getLength() < optimal.getLength()) {
                 optimal = material;
@@ -92,7 +92,7 @@ public class CarportService {
         return new PartLine(purpose, optimal, multiples*quantity);
     }
 
-	private List<Material> getLongEnoughMaterials(List<Material> materials, int intendedLength) {
+	private List<Material> getLongEnoughMaterials(List<Material> materials, int intendedLength) { //if the list is empty the shile loop in newPartLine() is never ending
 		List<Material> longEnoughMaterials = new ArrayList<>();
 		for (Material material : materials) {
 			if (material.getLength() >= intendedLength) {

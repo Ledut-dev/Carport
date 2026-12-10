@@ -90,7 +90,7 @@ public class OrderController {
 
     private void renderIllustration(Context ctx) throws DatabaseException {
 
-        Carport carport = carportService.createCarport(600, 500, 300); //dummy data
+        Carport carport = carportService.createCarport(1000, 800, 300); //dummy data
         Illustration illustration = new Illustration(carport, 1000, 500, carportService); //refactoring of access to service needed
 
         ctx.sessionAttribute("carport", carport);
