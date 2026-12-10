@@ -1,0 +1,9 @@
+.nav-option{
+    background: color-mix(in srgb, var(--steel-blue) 50%, transparent);
+    border: 1px solid var(--brand-blue);
+}
+
+.nav-option:hover {
+    background-color: var(--off-white);
+    border-bottom: 3px solid var(--steel-blue);
+}

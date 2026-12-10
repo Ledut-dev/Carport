@@ -1,28 +1,3 @@
-tr.clickable-row {
-    &:focus-within, &:hover {
-        outline: 0.188rem solid var(--black);
-        outline-offset: -0.313rem;
-    }
-
-    a {
-        color: var(--brand-blue);
-        display: grid;
-        place-content: center;
-        text-decoration: none;
-
-        &::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-        }
-
-        span.fa-external-link {
-            font-size: 1.5rem;
-        }
-
-    }
-}
-
 table {
     border-collapse: collapse;
 
@@ -44,11 +19,6 @@ table {
         background-color: var(--grey-05);
         position: relative;
 
-        &:focus-within, &:hover {
-            outline: 0.188rem solid var(--black);
-            outline-offset: -0.313rem;
-        }
-
         &:nth-child(even) {
             background-color: var(--grey-30);
             );
@@ -60,6 +30,15 @@ table {
 
         td {
             text-align: center;
+        }
+    }
+}
+
+.clickable-table {
+    tbody tr {
+        &:focus-within, &:hover {
+            outline: 0.188rem solid var(--black);
+            outline-offset: -0.313rem;
         }
 
         a {
