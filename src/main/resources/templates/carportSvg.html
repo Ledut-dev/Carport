@@ -158,5 +158,18 @@
             th:height="${illustration.postDimensions}">
     </rect>
 
+    <!-- left shed post -->
+
+    <rect
+            th:if="${illustration.carport.shed != null}"
+            class="posts"
+            th:x=${(illustration.leftPostsX"
+            th:y="${}"
+            th:width="${illustration.postDimensions}"
+            th:height="${illustration.postDimensions}">
+            >
+
+    </rect>
+
 
 </svg>
