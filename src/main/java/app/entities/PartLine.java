@@ -15,7 +15,8 @@ public class PartLine {
         this.intendedLength = intendedLength;
     }
 
-    public PartLine(Material material, int quantity) {
+    public PartLine(String purpose, Material material, int quantity) {
+        this.purpose = purpose;
         this.material = material;
         this.quantity = quantity;
     }
