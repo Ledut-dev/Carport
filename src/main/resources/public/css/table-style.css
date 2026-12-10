@@ -21,7 +21,6 @@ table {
 
         &:nth-child(even) {
             background-color: var(--grey-30);
-            );
         }
 
         th {

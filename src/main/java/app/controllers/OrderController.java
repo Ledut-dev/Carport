@@ -27,10 +27,10 @@ public class OrderController {
         config.routes.get("/order-form", ctx -> renderOrderForm(ctx));
         config.routes.get("/order-success", ctx -> renderOrderSuccess(ctx));
         config.routes.get("/order/{id}/payment", ctx -> renderPayment(ctx));
-        config.routes.get("/order/{id}/pay", ctx -> payOffer(ctx));
 
         config.routes.post("/create-order", ctx -> createOrder(ctx));
         config.routes.post("/order/{id}/send-offer", ctx -> sendOffer(ctx));
+        config.routes.post("/order/{id}/pay", ctx -> payOffer(ctx));
 
     }
 
@@ -122,7 +122,31 @@ public class OrderController {
     }
 
     private void payOffer(Context ctx){
-        updateOrderStatus(ctx, OrderStatus.PAID);
+        Order order = ctx.sessionAttribute("inquiry");
+        System.out.println(order);
 
+        if (order != null) {
+            EmailSenderHtml sender = new EmailSenderHtml();
+            String to = order.getCustomer().getEmail();
+
+            String subject = "Ordrebekræftesle på ordre - " + order.getId();
+
+            Map<String, Object> variables = Map.of(
+                    "inquiry", order
+            );
+
+            String html = sender.renderTemplate("order-confirmation-email", variables);
+
+            try {
+                updateOrderStatus(ctx, OrderStatus.PAID);
+                sender.sendHtmlEmail(to, subject, html);
+            } catch (MessagingException e) {
+                ctx.result(e.getMessage());
+
+            }
+        }
+        else{
+            System.out.println("wtf? You said you were an actual order and not null");
+        }
     }
 }
