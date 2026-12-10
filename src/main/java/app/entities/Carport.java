@@ -29,6 +29,8 @@ public class Carport {
 
 	// === Material quantities ===
 	private int numberOfPosts;
+	private int numberOfPostsWidth;
+	private int numberOfPostsDepth;
 	private int numberOfPurlins;
 	private int numberOfRafters;
 	private int numberOfSideSterns = 2; // Maybe 2 per side? Maybe that's in the parts list
@@ -185,6 +187,22 @@ public class Carport {
 
 	public int getNumberOfPosts() {
 		return numberOfPosts;
+	}
+
+	public int getNumberOfPostsWidth() {
+		return numberOfPostsWidth;
+	}
+
+	public void setNumberOfPostsWidth(int numberOfPostsWidth) {
+		this.numberOfPostsWidth = numberOfPostsWidth;
+	}
+
+	public int getNumberOfPostsDepth() {
+		return numberOfPostsDepth;
+	}
+
+	public void setNumberOfPostsDepth(int numberOfPostsDepth) {
+		this.numberOfPostsDepth = numberOfPostsDepth;
 	}
 
 	public void setNumberOfPosts(int numberOfPosts) {
