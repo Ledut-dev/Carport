@@ -6,6 +6,9 @@
 </head>
 <body>
 
+<h1 th:text="|Hej ${inquiry.customer.name}!|">Kundenavn</h1>
+<h2 th:text="|Du har modtaget nedenstående tilbud på ordre ${inquiry.id}|">Infotext</h2>
+
 <p th:text="|Pris uden moms: ${inquiry.price}|">Pris uden moms</p>
 <p th:text="|Pris med moms: ${inquiry.vatPrice}|">Pris med moms</p>
 
