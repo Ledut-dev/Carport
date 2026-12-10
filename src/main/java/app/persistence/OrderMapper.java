@@ -39,7 +39,7 @@ public class OrderMapper {
 			try (ResultSet rs = stm.executeQuery()) {
 				while (rs.next()) {
 					LocalDate date = rs.getDate("order_date").toLocalDate();
-					OrderStatus status = OrderStatus.valueOf(rs.getString("status"));
+					OrderStatus status = OrderStatus.valueOf(rs.getString("status").toUpperCase());
 					double price = rs.getDouble("price");
 					double suggestedPrice = rs.getDouble("suggested_price");
 					int depth = rs.getInt("depth");
@@ -135,7 +135,7 @@ public class OrderMapper {
     public List<OrderCustomerDimensionsDTO> getOrderSummariesByStatus (OrderStatus orderStatus) throws DatabaseException{
         List <OrderCustomerDimensionsDTO> allOrdersByStatus = new ArrayList<>();
         String query= """                                                           
-                SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price, c.email
+                SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price, o.price, c.email
                 FROM orders o
                 JOIN customers c ON o.customer_id = c.id 
                 WHERE o.status = ?
@@ -144,7 +144,7 @@ public class OrderMapper {
 
         try (Connection connection = connectionPool.getConnection();
              PreparedStatement stm = connection.prepareStatement(query)) {
-            stm.setString(1, orderStatus.name());
+            stm.setString(1, orderStatus.name().toLowerCase());
 
 			try (ResultSet rs = stm.executeQuery();) {
 				while (rs.next()) {
@@ -153,10 +153,11 @@ public class OrderMapper {
 					int width = rs.getInt("width");
 					int depth = rs.getInt("depth");
 					double suggestedPrice = rs.getDouble("suggested_price");
+					double price = rs.getDouble("price");
 					int customerId = rs.getInt("customer_id");
 					String email = rs.getString("email");
 
-					OrderCustomerDimensionsDTO orderCustomerDimensionsDTO = new OrderCustomerDimensionsDTO(orderId, orderDate, suggestedPrice, width, depth, customerId, email);
+					OrderCustomerDimensionsDTO orderCustomerDimensionsDTO = new OrderCustomerDimensionsDTO(orderId, orderDate, suggestedPrice, price, width, depth, customerId, email);
 
                     allOrdersByStatus.add(orderCustomerDimensionsDTO);
                 }

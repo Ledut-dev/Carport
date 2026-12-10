@@ -73,8 +73,7 @@ public class OrderService {
 	}
 
 	public List<OrderCustomerDimensionsDTO> allInquiriesSummaries() throws DatabaseException {
-		List<OrderCustomerDimensionsDTO> inquiriesList;
-		return inquiriesList = orderMapper.getOrderSummariesByStatus(OrderStatus.INQUIRY);
+		return orderMapper.getOrderSummariesByStatus(OrderStatus.INQUIRY);
 	}
 
     public void updateOrderStatus(int id, OrderStatus orderStatus) throws DatabaseException {
@@ -90,8 +89,8 @@ public class OrderService {
 		//This could be changed to calling customerService, which then calls the customerMappers getCustomerByOrderId()
 		//getCustomerByOrderId() is not fully implemented yet. need to either have a getCustomerByOrderId, or maybe a DTO that returns the customer_id, when creating our order.
 
-		//Customer customer = customerMapper.getCustomerById();
-		//order.setCustomer(customer);
+		Customer customer = customerMapper.getCustomerByOrderId(id);
+		order.setCustomer(customer);
 
 		//Then calls our carportMapper to fetch the order_lines/partLines associated with said order id, creating
 		CarportMapper carportMapper = new CarportMapper(connectionPool);
