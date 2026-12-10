@@ -3,11 +3,12 @@ package app.controllers;
 import app.entities.Order;
 import app.enums.OrderStatus;
 import app.exceptions.DatabaseException;
-import app.exceptions.MessagingException;
 import app.persistence.ConnectionPool;
 import app.services.OrderService;
+import app.util.EmailSenderHtml;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
+import jakarta.mail.MessagingException;
 
 import java.util.Map;
 import java.util.Objects;
@@ -26,10 +27,11 @@ public class OrderController {
         config.routes.get("/order-form", ctx -> renderOrderForm(ctx));
         config.routes.get("/order-success", ctx -> renderOrderSuccess(ctx));
         config.routes.get("/order/{id}/payment", ctx -> renderPayment(ctx));
+        config.routes.get("/order/{id}/pay", ctx -> payOffer(ctx));
 
         config.routes.post("/create-order", ctx -> createOrder(ctx));
         config.routes.post("/order/{id}/send-offer", ctx -> sendOffer(ctx));
-        config.routes.post("/order/{id}/pay", ctx -> payOffer(ctx));
+
     }
 
     //Grabs user inputs in the form, then calls createOrder with the specified data.
@@ -84,7 +86,7 @@ public class OrderController {
         }
     }
 
-    private void sendOffer(Context ctx){
+    private void sendOffer(Context ctx) {
         EmailSenderHtml sender = new EmailSenderHtml();
 
         Order order = ctx.sessionAttribute("inquiry");
@@ -101,14 +103,14 @@ public class OrderController {
         try {
             updateOrderStatus(ctx, OrderStatus.OFFERED);
             sender.sendHtmlEmail(to, subject, html);
-        } catch (MessagingException | DatabaseException e){
+        } catch (MessagingException e) {
             ctx.result(e.getMessage());
-        }
 
+        }
     }
 
     private void renderPayment(Context ctx){
-        int orderId = Integer.parseInt(ctx.formParam("id"));
+        int orderId = Integer.parseInt(ctx.pathParam("id"));
 
         try {
             Order order = orderService.getOrderById(orderId);
