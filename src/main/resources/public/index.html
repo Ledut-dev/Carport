@@ -71,7 +71,7 @@
         <div id="contribution-ratio" th:text="|Dækningsgrad: ${order.contributionRatio}%|"></div>
         <br>
 
-        <form th:action="@{/orders/{id}/status(id=${order.id})}" method="post" th:if="${order.orderStatus == 'INQUIRY'}">
+        <form th:action="@{/order/{id}/status(id=${order.id})}" method="post" th:if="${order.orderStatus == 'INQUIRY'}">
             <input type="hidden" name="status" value="OFFERED"/>
             <button type="submit">Send tilbud</button>
         </form>
