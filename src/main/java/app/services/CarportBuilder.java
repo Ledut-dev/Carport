@@ -4,9 +4,22 @@ import app.entities.Carport;
 
 public class CarportBuilder {
 
+    public Carport buildCarportWithShed(int depth, int width, int heigth, int shedDepth, double shedWidthFactor) {
+        // Make carport without shed
+        Carport carport = buildCarport(depth, width, heigth);
+
+        // Add shed
+        ShedBuilder sb = new ShedBuilder();
+        carport.setShed(sb.buildShed(carport, shedDepth, shedWidthFactor));
+
+        return carport;
+    }
+
     public Carport buildCarport(int depth, int width, int height) {
         Carport carport = new Carport(depth, width, height);
-        carport.setNumberOfPosts(calcPostQuantity(carport));
+        carport.setNumberOfPostsWidth(calcPostsWidth(carport));
+        carport.setNumberOfPostsDepth(calcPostsDepth(carport));
+        carport.setNumberOfPosts(carport.getNumberOfPostsWidth() * carport.getNumberOfPostsDepth());
         carport.setPostLength(calcPostLength(carport));
         carport.setPurlinLength(calcPurlinLength(carport));
         carport.setNumberOfPurlins(calcPurlinQuantity(carport));
@@ -40,10 +53,6 @@ public class CarportBuilder {
         int depthMinusOverhang = carport.getDepth() -
                 (carport.getOverhangFront() + carport.getOverhangBack()); // Overhang 1m in front and 0.3m in back
         return calcMaterialsInLine(depthMinusOverhang, carport.getMaxPostDistanceDepth());
-    }
-
-    private int calcPostQuantity(Carport carport) {
-        return calcPostsWidth(carport) * calcPostsDepth(carport);
     }
 
     private double calcPostLength(Carport carport) {
