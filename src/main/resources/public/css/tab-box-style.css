@@ -1,24 +1,11 @@
 .tab-box {
     max-width: 80%; /*OBS should be responsive*/
-    border: 1px solid var(--brand-blue);
     overflow: hidden;
-    font-family: 'Barlow Condensed', sans-serif;
-}
-
-.tab-buttons {
-    display: flex;
-    background: color-mix(in srgb, var(--steel-blue) 50%, transparent);
-    border: 1px solid var(--brand-blue);
-}
-
-.tab-btn:hover {
-    background-color: var(--off-white);
-    border-bottom: 3px solid var(--steel-blue);
 }
 
 .tab-btn {
     flex: 1;
-    padding: 12px 16px; /*OBS universal style-rules?*/
+    padding: 12px 16px;
     border: none;
     background: transparent;
     font-size: 15px;
