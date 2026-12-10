@@ -102,5 +102,10 @@ public class OrderService {
 		return order;
 	}
 
+	public Order updateInquiryPrice(Order inquiry, double inputPrice) {
+		// Since input price includes VAT, we set the price to 80 % of that
+		inquiry.setPrice(inputPrice * 0.8);
+		return inquiry;
+	}
 
 }

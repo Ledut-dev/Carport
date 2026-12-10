@@ -36,12 +36,23 @@ public class AdminController {
 
         config.routes.get("/all-inquiries", ctx -> renderInquiries(ctx));
         config.routes.get("/order-details/{id}", ctx -> renderOrderDetails(ctx));
+
+        config.routes.post("/update-price", ctx -> updatePrice(ctx));
+    }
+
+    private void updatePrice(Context ctx) {
+        double inputPrice = Double.parseDouble(ctx.formParam("price-input"));
+        Order inquiry = getCurrentInquiry(ctx);
+        inquiry = orderService.updateInquiryPrice(inquiry, inputPrice);
+        ctx.sessionAttribute("inquiry", inquiry);
+        // Should we save it to the database here?
+        ctx.render("order-details");
     }
 
     private void renderOrderDetails(Context ctx) {
         int id = Integer.parseInt(ctx.pathParam("id"));
         try {
-            ctx.attribute("inquiry", orderService.getOrderById(id));
+            ctx.sessionAttribute("inquiry", orderService.getOrderById(id));
             ctx.render("order-details");
         } catch (DatabaseException e) {
             ctx.result(e.getMessage());
@@ -93,5 +104,13 @@ public class AdminController {
         ctx.redirect("/login");
     }
 
+    private Order getCurrentInquiry(Context ctx) {
+        if (ctx.sessionAttribute("inquiry") == null) {
+            ctx.redirect("/all-inquiries");
+            return null;
+        } else {
+            return ctx.sessionAttribute("inquiry");
+        }
+    }
 
 }

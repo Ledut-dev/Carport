@@ -5,7 +5,7 @@
     <title>Stykliste</title>
 </head>
 <body>
-<div th:fragment="parts-list-content">
+<div id="parts-list-content" th:fragment="parts-list-content">
     <table>
         <thead>
         <th scope="col">Varenummer</th>
@@ -18,7 +18,7 @@
         </thead>
         <tbody>
 
-        <tr th:each="partline : ${inquiry.carport.partsList}">
+        <tr th:each="partline : ${session.inquiry.carport.partsList}">
 
             <td><span th:text="${partline.material.id}">Varenummer</span></td>
             <td><span th:text="${partline.quantity}">Antal</span></td>
@@ -39,26 +39,32 @@
 
     <!--#numbers.formatDecimal here ensures at minimum 1 integer, then places a comma for our integer/decimal separator,
     specifies 2 decimals, then lastly specifies a POINT (.) as our thousand seperator/grouping-->
-    <div id="suggested-price"
-         th:text="|Foreslået pris: ${#numbers.formatDecimal(inquiry.suggestedPrice, 1, 'COMMA', 2, 'POINT')}|">Foreslået
-        pris
+    <div id="suggested-price-box">
+         <p th:text="|Prisforslag uden moms: ${#numbers.formatDecimal(session.inquiry.suggestedPrice, 1, 'COMMA', 2, 'POINT')} kr.|">
+             Foreslået pris
+         </p>
+        <p th:text="|Prisforslag med moms: ${#numbers.formatDecimal(session.inquiry.getSuggestedWithVat(), 1, 'COMMA', 2, 'POINT')} kr.|">
+            Foreslået pris med moms
+        </p>
+        <form action="/update-price" method="post">
+            <label for="price-input">Pris ved salg (inkl. moms): </label>
+            <input type="number" name="price-input" id="price-input" step="0.01" th:value="${session.inquiry.getPriceWithVat()}">
+            <span> kr.</span>
+            <button class="form-button" type="submit">Opdater</button>
+        </form>
     </div>
-    <br>
 
-    <div id="sale-price" th:text="|Pris uden moms: ${#numbers.formatDecimal(inquiry.price, 1, 'COMMA', 2, 'POINT')}|">
-        Pris uden moms
+    <div id="contribution-ratio-box">
+        <p class="price" th:text="|Pris uden moms: ${#numbers.formatDecimal(session.inquiry.price, 1, 'COMMA', 2, 'POINT')}|">
+            Pris uden moms
+        </p>
+        <p class="total-cost" th:text="|Samlet kostpris: ${#numbers.formatDecimal(session.inquiry.carport.getTotalCost(), 1, 'COMMA', 2, 'POINT')}|">
+            Samlet kostpris
+        </p>
+        <p class="contribution-ratio" th:text="|Dækningsgrad: ${#numbers.formatDecimal(session.inquiry.getContributionRatio(), 1, 'COMMA', 2, 'POINT')} %|">
+            Dækningsgrad
+        </p>
     </div>
-    <br>
-
-    <div id="sale-price-vat"
-         th:text="|Pris med moms: ${#numbers.formatDecimal(inquiry.price * 1.25, 1, 'COMMA', 2, 'POINT')}|">Pris med
-        moms
-    </div>
-
-    <div id="contribution-ratio"
-         th:text="|Dækningsgrad: ${#numbers.formatDecimal(((inquiry.price - inquiry.carport.getTotalCost()) / inquiry.price) * 100, 1, 'COMMA', 2, 'POINT')} %|"></div>
-
 </div>
-
 </body>
 </html>
