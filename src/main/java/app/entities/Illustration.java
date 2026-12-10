@@ -14,11 +14,13 @@ public class Illustration {
     private double backSternPlacement;
 
     private Carport carport;
-    private CarportService carportService;
 
     // Carportens mål
     private double width;
     private double depth;
+
+    //sskur mål
+    private double shedDepth;
 
     // Antal stolper
     private int numberOfPostsWidth;
@@ -55,11 +57,9 @@ public class Illustration {
     private double spaceBetweenCornerPostsWidth;
 
 
-    public Illustration(Carport carport, int svgWidth, int svgHeight,
-                        CarportService carportService) {
+    public Illustration(Carport carport, int svgWidth, int svgHeight) {
 
         this.carport = carport;
-        this.carportService = carportService;
         this.svgWidth = svgWidth;
         this.svgHeight = svgHeight;
 
@@ -67,6 +67,7 @@ public class Illustration {
         this.ratio = calculateRatio();
         this.width = calculateWidth();
         this.viewboxWidth = width;
+        this.shedDepth=calculateShedDepth();
 
         // Udhæng
         this.overhangFront = calculateOverhangFront();
@@ -107,6 +108,7 @@ public class Illustration {
         // Placering af bageste stern
         this.backSternPlacement = calculateBackSternPlacement();
     }
+
 
 
     // PRIVATE CALCULATE METHODS
@@ -208,6 +210,8 @@ public class Illustration {
     private double calculateBackSternPlacement() {
         return 15 * ratio;
     }
+
+    private double calculateShedDepth() {return carport.getShedDepth()*ratio;}
 
 
     // PUBLIC GETTERS

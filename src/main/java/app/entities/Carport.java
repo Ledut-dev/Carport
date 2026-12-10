@@ -11,6 +11,8 @@ public class Carport {
 
 	private Shed shed;
 
+	private String svgString;
+
 	// Illustration in future
 	private final int maxPostDistanceWidth = 550;
 	private final int maxPostDistanceDepth = 310;
@@ -317,4 +319,8 @@ public class Carport {
 	public int getNumberOfShedPosts() {
 		return shed.getNumberOfShedPosts();
 	}
+
+	public String getSvgString() {return svgString;}
+
+	public void setSvgString(String svgString) {this.svgString=svgString;}
 }

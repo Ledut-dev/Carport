@@ -54,6 +54,12 @@
             stroke-width: 1;
         }
 
+        .shed{
+            stroke: var(--white);
+            stroke-width: 1;
+            fill: color-mix(in srgb, var(--white) 10%, transparent)
+        }
+
     </style>
 
     <rect class="outline" x="0" y="0" th:width="${illustration.width}" th:height="${illustration.depth}"></rect> <!--border of carport-->
@@ -172,18 +178,18 @@
             th:height="${illustration.postDimensions}">
     </rect>
 
-    <!-- left shed post -->
+    <!--  shed  -->
 
-   <!-- <rect
+   <rect
             th:if="${illustration.carport.shed != null}"
-            class="posts"
-            th:x="${illustration.leftPostsX}"
-            th:y="${(illustration.depth-illustration.carport.shed.depth)-illustration.postDimensions}"
-            th:width="${illustration.postDimensions}"
-            th:height="${illustration.postDimensions}">
+            class="shed"
+            x="0"
+            th:y="${illustration.depth - illustration.shedDepth}"
+            th:width="${illustration.carport.getShedWidth()}"
+            th:height="${illustration.shedDepth}">
 
 
-    </rect> -->
+    </rect>
 
 
 </svg>

@@ -91,13 +91,20 @@ public class OrderController {
     private void renderIllustration(Context ctx) throws DatabaseException {
 
         Carport carport = carportService.createCarport(1000, 800, 300); //dummy data
-        Illustration illustration = new Illustration(carport, 1000, 500, carportService); //refactoring of access to service needed
 
         ctx.sessionAttribute("carport", carport);
 
+        resolveIllustration(ctx, 1000, 500);
+
+        ctx.render("illustration"); //whatever html where you want to use the fragment
+    }
+
+    private void resolveIllustration(Context ctx, int svgWidth, int svgHeight){
+
+        Carport carport = ctx.sessionAttribute("carport");
+        Illustration illustration =new Illustration(carport, svgWidth, svgHeight);
         ctx.attribute("illustration", illustration);
 
-        ctx.render("illustration");
     }
 
 }
