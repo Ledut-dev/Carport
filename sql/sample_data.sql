@@ -85,9 +85,9 @@ INSERT INTO public.order_lines (purpose, order_id, material_id, intended_length,
     ('Spær',5, 5, 480, 14,'Spær monteres på rem' ),
     ('Tagplader',5, 7, 600, 10,'Tagplader til taget' ),
 
-    ('Stolper',5, 2, 360, 6,  'Stolper nedgraves 90 cm i jord'),
-    ('Remme', 5, 4, 600, 2,'Remme monteres i toppen af stolper'  ),
-    ('Spær',5, 5, 480, 14,'Spær monteres på rem' ),
-    ('Tagplader',5, 7, 600, 10,'Tagplader til taget' );
+    ('Stolper',6, 2, 360, 6,  'Stolper nedgraves 90 cm i jord'),
+    ('Remme', 6, 4, 600, 2,'Remme monteres i toppen af stolper'  ),
+    ('Spær',6, 5, 480, 14,'Spær monteres på rem' ),
+    ('Tagplader',6, 7, 600, 10,'Tagplader til taget' );
 
 COMMIT;
