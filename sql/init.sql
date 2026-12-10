@@ -77,6 +77,8 @@ CREATE TABLE public.orders (
                                illustration character varying,
                                status character varying NOT NULL,
                                order_date date NOT NULL DEFAULT CURRENT_DATE,
+                               price double precision,
+                               suggested_price double precision,
                                CONSTRAINT orders_pkey PRIMARY KEY (id)
 );
 

@@ -1,6 +1,7 @@
 package app.controllers;
 
 import app.entities.Admin;
+import app.entities.Order;
 import app.exceptions.AdminLoginException;
 import app.DTO.OrderCustomerDimensionsDTO;
 import app.exceptions.DatabaseException;
@@ -33,9 +34,30 @@ public class AdminController {
 
         config.routes.get("/change-user", ctx -> changeUser(ctx));
 
-        config.routes.get("all-inquiries", ctx -> renderInquiries(ctx) );
+        config.routes.get("/all-inquiries", ctx -> renderInquiries(ctx));
+        config.routes.get("/order-details/{id}", ctx -> renderOrderDetails(ctx));
+
+        config.routes.post("/update-price", ctx -> updatePrice(ctx));
     }
 
+    private void updatePrice(Context ctx) {
+        double inputPrice = Double.parseDouble(ctx.formParam("price-input"));
+        Order inquiry = getCurrentInquiry(ctx);
+        inquiry = orderService.updateInquiryPrice(inquiry, inputPrice);
+        ctx.sessionAttribute("inquiry", inquiry);
+        // Should we save it to the database here?
+        ctx.render("order-details");
+    }
+
+    private void renderOrderDetails(Context ctx) {
+        int id = Integer.parseInt(ctx.pathParam("id"));
+        try {
+            ctx.sessionAttribute("inquiry", orderService.getOrderById(id));
+            ctx.render("order-details");
+        } catch (DatabaseException e) {
+            ctx.result(e.getMessage());
+        }
+    }
 
 
     private void renderLogin(Context ctx) {
@@ -51,7 +73,7 @@ public class AdminController {
             ctx.attribute ("errorMessage", e.getMessage());     //original databaseException message saved as attribute
         }
 
-        ctx.attribute("inquiriesList", inquiriesList);
+        ctx.attribute("ordersList", inquiriesList);
 
         ctx.render("inquiries");
     }
@@ -82,5 +104,13 @@ public class AdminController {
         ctx.redirect("/login");
     }
 
+    private Order getCurrentInquiry(Context ctx) {
+        if (ctx.sessionAttribute("inquiry") == null) {
+            ctx.redirect("/all-inquiries");
+            return null;
+        } else {
+            return ctx.sessionAttribute("inquiry");
+        }
+    }
 
 }

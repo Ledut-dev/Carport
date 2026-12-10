@@ -27,7 +27,7 @@ public class AdminMapper {
             String query="""
                     SELECT *
                     FROM admins
-                    WHERE id = ? AND passsword = ?
+                    WHERE id = ? AND password = ?
                     """;
 
             try (Connection connection = connectionPool.getConnection();

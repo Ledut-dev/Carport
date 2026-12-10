@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Opret forespørgsel</title>
-    <link rel="stylesheet" href="css/order-form-style.css">
+    <link rel="stylesheet" href="/css/order-form-style.css">
+    <script src="/js/order-form.js" defer></script>
 </head>
 <body>
 <div id="form-container">
@@ -76,9 +77,32 @@
                 <span class="range-error">Skal være et helt tal mellem 200 og 400 cm</span>
             </div>
 
+            <div class="form-option checkbox">
+                <label for="has-shed">Skur</label>
+                <input type="checkbox" id="has-shed" name="has-shed">
+            </div>
+
+            <div class="form-option radio" class="shed-option" hidden>
+                <label>Bredde på skur</label>
+                <label for="full-width">Fuld bredde</label>
+                <input type="radio" id="full-width" name="shed-width" value="1">
+                <label for="half-width">Halv bredde</label>
+                <input type="radio" id="half-width" name="shed-width" value="0.5">
+            </div>
+
+            <div class="form-option" class="shed-option" hidden>
+                <label for="shed-depth">Bredde på skur</label>
+                <div class="input-with-unit">
+                    <input type="number" id="shed-depth" name="shed-depth" placeholder="Længde i cm" min="100" max="700">
+                    <span>cm</span>
+                </div>
+                <span class="range-error">Skal være et helt tal mellem 100 og 700 cm</span>
+            </div>
+
             <div id="form-button">
                 <button type="submit">Send forespørgsel</button>
             </div>
+        </div>
     </form>
 
     <a href="/illustration">tegn carport</a>

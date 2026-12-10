@@ -82,3 +82,7 @@ At the moment, EVERY field is required, so potentially not relevant*/
     font-size: 1rem;
     cursor: pointer;
 }
+
+.form-option[hidden] {
+    display: none;
+}

@@ -4,18 +4,19 @@ public class PartLine {
     private String purpose;
     private Material material;
     private int quantity;
-    private String description;
+    private String helpText;
     private int intendedLength;
 
-    public PartLine(String purpose, Material material, int quantity, String description, int intendedLength) {
+    public PartLine(String purpose, Material material, int quantity, String helpText, int intendedLength) {
         this.purpose = purpose;
         this.material = material;
         this.quantity = quantity;
-        this.description = description;
+        this.helpText = helpText;
         this.intendedLength = intendedLength;
     }
 
-    public PartLine(Material material, int quantity) {
+    public PartLine(String purpose, Material material, int quantity) {
+        this.purpose = purpose;
         this.material = material;
         this.quantity = quantity;
     }
@@ -31,8 +32,8 @@ public class PartLine {
         return this.material;
     }
 
-    public String getDescription(){
-        return this.description;
+    public String getHelpText() {
+        return helpText;
     }
 
     public int getQuantity(){

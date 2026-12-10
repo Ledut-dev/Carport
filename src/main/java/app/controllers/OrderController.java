@@ -11,6 +11,8 @@ import app.services.OrderService;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
 
+import java.util.Objects;
+
 public class OrderController {
     private ConnectionPool connectionPool;
     private OrderService orderService;
@@ -39,6 +41,7 @@ public class OrderController {
         int height = Integer.parseInt(ctx.formParam("height"));
         int width = Integer.parseInt(ctx.formParam("width"));
         int depth = Integer.parseInt(ctx.formParam("depth"));
+        boolean hasShed = Objects.equals(ctx.formParam("hasShed"), "true");
         String name = ctx.formParam("name");
         String address = ctx.formParam("address");
         String zip = ctx.formParam("zip");
@@ -48,7 +51,13 @@ public class OrderController {
         //Reloading the page with an error message attribute in our ctx if the DB operation fails, otherwise redirecting to order-success.html.
         try {
             //createOrder is an empty method at the moment, and is just a call here. Need to actually create the createOrder() method.
-            orderService.createOrder(height, width, depth, name, address, zip, email, phone);
+            if (hasShed) {
+                double shedWidthFactor = Double.parseDouble(ctx.formParam("shed-width"));
+                int shedDepth = Integer.parseInt(ctx.formParam("shed-depth"));
+                orderService.createOrder(height, width, depth, name, address, zip, email, phone, shedDepth, shedWidthFactor);
+            } else {
+                orderService.createOrder(height, width, depth, name, address, zip, email, phone);
+            }
             ctx.redirect("/order-success");
         } catch (DatabaseException e) {
             ctx.attribute("error", e.getMessage());
