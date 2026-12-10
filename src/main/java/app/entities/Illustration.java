@@ -77,17 +77,13 @@ public class Illustration {
         this.depthPosts = calculateNumberOfPostsDepth();
         this.widthPosts = calculateNumberOfPostsWidth();
 
-        this.spaceBetweenCornerPostsDepth =
-                calculateSpaceBetweenCornerPostsDepth();
+        this.spaceBetweenCornerPostsDepth = calculateSpaceBetweenCornerPostsDepth();
 
-        this.spaceBetweenCornerPostsWidth =
-                calculateSpaceBetweenCornerPostsWidth();
+        this.spaceBetweenCornerPostsWidth = calculateSpaceBetweenCornerPostsWidth();
 
-        this.spaceBetweenDepthPosts =
-                calculateSpaceBetweenPostsDepth();
+        this.spaceBetweenDepthPosts = calculateSpaceBetweenPostsDepth();
 
-        this.spaceBetweenWidthPosts =
-                calculateSpaceBetweenPostsWidth();
+        this.spaceBetweenWidthPosts = calculateSpaceBetweenPostsWidth();
 
         this.leftPostsX = calculateLeftPostsX();
         this.frontPostsY = calculateFrontPostsY();
@@ -206,10 +202,7 @@ public class Illustration {
         return width - (2 * sternDimensions);
     }
 
-    private double calculateSpaceBetweenRafters() {
-        return ((viewboxDepth - rafterDimensions) - sternDimensions)
-                / (numberOfRafters - 1);
-    }
+    private double calculateSpaceBetweenRafters() {return ((viewboxDepth - rafterDimensions) - sternDimensions) / (numberOfRafters - 1);}
 
     private double calculateBackSternPlacement() {
         return 15 * ratio;
