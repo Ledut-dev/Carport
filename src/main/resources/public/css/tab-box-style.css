@@ -1,7 +1,6 @@
 .tab-box {
     max-width: 80%; /*OBS should be responsive*/
     overflow: hidden;
-    font-family: 'Barlow Condensed', sans-serif; /*OBS universal style-rules?*/
 }
 
 .tab-btn {
