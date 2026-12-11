@@ -88,7 +88,7 @@ CREATE TABLE public.order_lines (
                                     purpose character varying NOT NULL,
                                     order_id integer NOT NULL,
                                     material_id integer NOT NULL,
-                                    intended_length integer NOT NULL,
+                                    intended_length double precision NOT NULL,
                                     quantity integer NOT NULL,
                                     help_text character varying NOT NULL,
                                     CONSTRAINT order_lines_pkey PRIMARY KEY (id)
