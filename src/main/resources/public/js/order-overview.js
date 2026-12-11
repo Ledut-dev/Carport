@@ -1,5 +1,5 @@
 const box = document.querySelector('.tab-box');
-const buttons = box.querySelectorAll('.tab-btn');
+const buttons = box.querySelectorAll('.nav-option');
 const contents = box.querySelectorAll('.tab-content');
 
     buttons.forEach((btn) => {
