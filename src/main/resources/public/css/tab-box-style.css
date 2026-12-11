@@ -3,7 +3,7 @@
     overflow: hidden;
 }
 
-.tab-btn {
+.nav-option {
     flex: 1;
     padding: 12px 16px;
     border: none;
@@ -12,7 +12,7 @@
     color: var(--dark-blue);
 }
 
-.tab-btn.active {
+.nav-option.active {
     background: var(--off-white);
     color: var(--dark-blue);
     border-bottom: 3px solid var(--brand-blue);
