@@ -26,6 +26,7 @@
         </td>
         <td><span th:if="${order.orderId != null}" th:text="${order.orderId}">Ordre-ID</span></td>
         <td><span th:if="${order.getArea() != null}" th:utext="${order.getArea()} + ' m<sup>2</sup>'">Areal</span></td>
+        <td><span th:text="${order.hasShed} ? 'Ja' : 'Nej'">Skur</span></td>
         <td><span th:if="${order.email != null}" th:text="${order.email}">Email</span></td>
         <td><span th:if="${order.suggestedPrice != null}"
                   th:text="${order.suggestedPrice} + ' kr.'">Prisforslag</span></td>

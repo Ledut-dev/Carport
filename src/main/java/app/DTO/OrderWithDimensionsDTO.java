@@ -9,12 +9,16 @@ public class OrderWithDimensionsDTO {
     private final int width;
     private final int height;
     private final int depth;
+    private final int shedDepth;
+    private final double shedWidthFactor;
 
-    public OrderWithDimensionsDTO(Order order, int depth, int width, int height) {
+    public OrderWithDimensionsDTO(Order order, int depth, int width, int height, int shedDepth, double shedWidthFactor) {
         this.order = order;
         this.depth = depth;
         this.width = width;
         this.height = height;
+        this.shedDepth = 0;
+        this.shedWidthFactor = 0;
     }
 
     public Order getOrder() {
@@ -31,5 +35,13 @@ public class OrderWithDimensionsDTO {
 
     public int getHeight() {
         return height;
+    }
+
+    public int getShedDepth() {
+        return shedDepth;
+    }
+
+    public double getShedWidthFactor() {
+        return shedWidthFactor;
     }
 }

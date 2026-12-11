@@ -9,11 +9,12 @@ public class OrderCustomerDimensionsDTO {
     private final double price;
     private final int width;
     private final int depth;
+    private final boolean hasShed;
 
 	private final int customerId;
 	private final String email;
 
-	public OrderCustomerDimensionsDTO(int orderId, LocalDate orderDate, double suggestedPrice, double price, int width, int depth, int customerId, String email) {
+	public OrderCustomerDimensionsDTO(int orderId, LocalDate orderDate, double suggestedPrice, double price, int width, int depth, int customerId, String email, boolean hasShed) {
 		this.orderId = orderId;
 		this.orderDate = orderDate;
 		this.suggestedPrice = suggestedPrice;
@@ -22,6 +23,7 @@ public class OrderCustomerDimensionsDTO {
 		this.customerId = customerId;
 		this.email = email;
         this.price = price;
+        this.hasShed = hasShed;
 	}
 
 	// === Methods ===
@@ -61,6 +63,10 @@ public class OrderCustomerDimensionsDTO {
 
     public String getEmail() {
         return email;
+    }
+
+    public boolean getHasShed() {
+        return hasShed;
     }
 }
 

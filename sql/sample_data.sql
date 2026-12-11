@@ -4,7 +4,7 @@ BEGIN;
 
 TRUNCATE public.order_lines, public.orders, public.materials,
          public.types_variants, public.types, public.variants,
-         public.customers, public.admins
+         public.customers, public.admins, public.sheds
     RESTART IDENTITY CASCADE;
 
 -- admins (replace the passwords with real hashes if your app hashes them)
@@ -49,14 +49,20 @@ INSERT INTO public.materials (type_variant_id, length, cost) VALUES
     (3, 360, 249.00),
     (4, 600, 329.00);
 
+
+-- sheds
+INSERT INTO public.sheds () VALUES
+    (200, 1),
+    (250, 0.5);
+
 -- orders (ids 1-3), dimensions in cm
-INSERT INTO public.orders (customer_id, width, height, depth, illustration, status, order_date, price, suggested_price) VALUES
-    (1, 600, 210, 780, 'drawing_order1.svg', 'offered',  '2026-11-20', 20000.0, 23748.0),
-    (2, 540, 230, 600, NULL,                 'paid',     '2026-11-28', 17000.0, 20867.0) ,
-    (3, 480, 210, 720, 'drawing_order3.svg', 'shipped',  '2026-12-01', 16000.0, 19738.0),
-    (4, 480, 210, 720, 'drawing_order4.svg', 'inquiry',  '2026-12-01', 16000.0, 19738.0),
-    (4, 480, 210, 720, 'drawing_order5.svg', 'inquiry',  '2026-12-01', 16000.0, 19738.0),
-    (4, 480, 210, 720, 'drawing_order6.svg', 'inquiry',  '2026-12-01', 16000.0, 19738.0);
+INSERT INTO public.orders (customer_id, width, height, depth, illustration, status, order_date, price, suggested_price, shed_id) VALUES
+    (1, 600, 210, 780, 'drawing_order1.svg', 'offered',  '2026-11-20', 20000.0, 23748.0, null),
+    (2, 540, 230, 600, NULL,                 'paid',     '2026-11-28', 17000.0, 20867.0, null),
+    (3, 480, 210, 720, 'drawing_order3.svg', 'shipped',  '2026-12-01', 16000.0, 19738.0, 1),
+    (4, 480, 210, 720, 'drawing_order4.svg', 'inquiry',  '2026-12-01', 16000.0, 19738.0, null),
+    (4, 480, 210, 720, 'drawing_order5.svg', 'inquiry',  '2026-12-01', 16000.0, 19738.0, null),
+    (4, 480, 210, 720, 'drawing_order6.svg', 'inquiry',  '2026-12-01', 16000.0, 19738.0, 2);
 
 -- order_lines
 INSERT INTO public.order_lines (purpose, order_id, material_id, intended_length, quantity, help_text) VALUES
