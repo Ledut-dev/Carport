@@ -65,7 +65,11 @@ public class OrderMapper {
 
 	//saveOrder called when creating a brand new order. Returns the orderId assigned to the newly generated order.
 	public int saveOrder(Order order) throws DatabaseException {
-		int orderId = insertOrder(order);
+		int shedId = 0;
+		if (order.getCarport().getShed() != null) {
+			shedId = saveShed(order.getCarport().getShed());
+		}
+		int orderId = insertOrder(order, shedId);
 
 		saveOrderLines(orderId, order.getCarport());
 
@@ -73,12 +77,12 @@ public class OrderMapper {
 	}
 
 	//Private method called from saveOrder which inserts our Order into our order table.
-	private int insertOrder(Order order) throws DatabaseException {
+	private int insertOrder(Order order, int shedId) throws DatabaseException {
 		int orderId = 0;
 
 		String query = """
-				INSERT INTO orders (customer_id, width, height, depth, price, suggested_price, status, order_date)
-				VALUES(?, ?, ?, ?, ?, ?, ?, ?)
+				INSERT INTO orders (customer_id, width, height, depth, price, suggested_price, status, order_date, shed_id)
+				VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)
 				""";
 
 		try (Connection connection = connectionPool.getConnection();
@@ -91,6 +95,7 @@ public class OrderMapper {
 			stm.setDouble(6, order.getSuggestedPrice());
 			stm.setString(7, order.getStatus());
 			stm.setDate(8, Date.valueOf(order.getDate()));
+			stm.setInt(9, shedId);
 
 			stm.executeUpdate();
 			try (ResultSet rs = stm.getGeneratedKeys()) {
@@ -185,5 +190,32 @@ public class OrderMapper {
             throw new DatabaseException("Fejl ved opdatering af ordre.");
         }
     }
+
+	public int saveShed(Shed shed) throws DatabaseException {
+		int shedId = 0;
+
+		String query = """
+				INSERT INTO sheds (depth, width_factor)
+				VALUES(?, ?)
+				""";
+
+		try (Connection connection = connectionPool.getConnection();
+			 PreparedStatement stm = connection.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
+			stm.setInt(1, shed.getDepth());
+			stm.setDouble(2, shed.getWidthFactor());
+
+			stm.executeUpdate();
+			try (ResultSet rs = stm.getGeneratedKeys()) {
+				if (rs.next()) {
+					//Set getInt to 1 instead of directly looking for the column "id", so it always looks at the first returned column (which should only be id).
+					//Avoids any problems with naming mismatch for returned keys.
+					shedId = rs.getInt(1);
+				} else throw new DatabaseException("Fejl: kunne ikke gemme skur, ingen genereret id på skur");
+			}
+		} catch (SQLException e) {
+			throw new DatabaseException("Fejl: kunne ikke gemme skur");
+		}
+		return shedId;
+	}
 
 }
