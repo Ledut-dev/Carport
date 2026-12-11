@@ -1,13 +1,17 @@
 package app.persistence;
 
+import app.entities.Carport;
+import app.entities.Customer;
+import app.entities.Order;
+import app.enums.OrderStatus;
+import app.exceptions.DatabaseException;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.sql.Connection;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
+import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -19,16 +23,17 @@ class OrderMapperIT {
             "postgres",
             "jdbc:postgresql://localhost:5432/%s?currentSchema=test",
             "carport");
+    private OrderMapper mapper = new OrderMapper(connectionPool);
 
     @BeforeAll
     static void setupClass() {
         try (Connection connection = connectionPool.getConnection()) {
             try (Statement stmt = connection.createStatement()) {
                 // The test schema is already created, so we only need to delete/create test tables
-                stmt.execute("DROP TABLE IF EXISTS test.orders");
-                stmt.execute("DROP SEQUENCE IF EXISTS test.orders_id_seq CASCADE;");
                 stmt.execute("DROP TABLE IF EXISTS test.order_lines");
                 stmt.execute("DROP SEQUENCE IF EXISTS test.order_lines_id_seq CASCADE;");
+                stmt.execute("DROP TABLE IF EXISTS test.orders");
+                stmt.execute("DROP SEQUENCE IF EXISTS test.orders_id_seq CASCADE;");
 
                 // Create tables as copy of original public schema structure
                 stmt.execute("CREATE TABLE test.orders AS (SELECT * from public.orders) WITH NO DATA");
@@ -37,9 +42,9 @@ class OrderMapperIT {
                 stmt.execute("ALTER TABLE test.order_lines ADD CONSTRAINT order_lines_pkey PRIMARY KEY (id)");
 
                 // Create sequences for auto generating id's for orders and orderlines
-                stmt.execute("CREATE SEQUENCE test.orders_id_seq");
+                stmt.execute("CREATE SEQUENCE test.orders_id_seq OWNED BY test.orders.id");
                 stmt.execute("ALTER TABLE test.orders ALTER COLUMN id SET DEFAULT nextval('test.orders_id_seq')");
-                stmt.execute("CREATE SEQUENCE test.order_lines_id_seq");
+                stmt.execute("CREATE SEQUENCE test.order_lines_id_seq OWNED BY test.order_lines.id");
                 stmt.execute("ALTER TABLE test.order_lines ALTER COLUMN id SET DEFAULT nextval('test.order_lines_id_seq')");
 
                 // Foreign keys
@@ -123,5 +128,38 @@ class OrderMapperIT {
 
     @Test
     void saveOrder() {
+    }
+
+    @Test
+    void insertOrder() throws SQLException, DatabaseException {
+        LocalDate date = LocalDate.now();
+        Order order = new Order(7, date, OrderStatus.INQUIRY, 19999.00, 21700.00);
+        order.setCustomer(new Customer(8, "test@mail.com"));
+        order.setCarport(new Carport(300, 100, 200));
+        int savedId = mapper.saveOrder(order);
+        Order saved = mapper.getOrderById(savedId).getOrder();
+
+        assertTrue(saved.getId() > 6);
+        String sql = """
+                SELECT customer_id, width, height, depth, illustration, status, order_date, price, suggested_price
+                FROM test.orders
+                WHERE id = ?
+                """;
+        try (Connection c = connectionPool.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, saved.getId());
+            try (ResultSet rs = ps.executeQuery()) {
+                assertTrue(rs.next());
+                assertEquals(8, rs.getInt("customer_id"));
+                assertEquals(100, rs.getInt("width"));
+                assertEquals(200, rs.getInt("height"));
+                assertEquals(300, rs.getInt("depth"));
+                assertEquals("", rs.getString("illustration"));
+                assertEquals(OrderStatus.INQUIRY, OrderStatus.valueOf(rs.getString("status").toUpperCase()));
+                assertEquals(date, rs.getDate("order_date").toLocalDate());
+                assertEquals(19999.00, rs.getDouble("price"));
+                assertEquals(21700.00, rs.getDouble("suggested_price"));
+            }
+        }
     }
 }
