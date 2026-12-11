@@ -3,7 +3,7 @@
     overflow: hidden;
 }
 
-.tab-btn {
+.nav-option {
     flex: 1;
     padding: 12px 16px;
     border: none;
@@ -12,7 +12,7 @@
     color: var(--dark-blue);
 }
 
-.tab-btn.active {
+.nav-option.active {
     background: var(--off-white);
     color: var(--dark-blue);
     border-bottom: 3px solid var(--brand-blue);
@@ -35,12 +35,9 @@
         "b b c c";
     justify-content: center;
 
-    table {
-        grid-area: a;
-    }
+
 
     #suggested-price-box {
-        grid-area: c;
         /* Remove arrows from number input field */
         /* Chrome, Safari, Edge, Opera */
         input::-webkit-outer-spin-button,
@@ -57,4 +54,12 @@
             font-size: 1rem;
         }
     }
+}
+
+#parts-list-table{
+    grid-area: a;
+}
+
+#parts-list-pricing{
+    grid-area: c;
 }
