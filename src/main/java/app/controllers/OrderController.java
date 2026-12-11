@@ -87,7 +87,6 @@ public class OrderController {
     }
 
     private void sendOffer(Context ctx) {
-        EmailSenderHtml sender = new EmailSenderHtml();
 
         Order order = ctx.sessionAttribute("inquiry");
         String to = order.getCustomer().getEmail();
@@ -98,11 +97,10 @@ public class OrderController {
                 "inquiry", order
         );
 
-        String html = sender.renderTemplate("offer-email", variables);
-
         try {
             updateOrderStatus(ctx, OrderStatus.OFFERED);
-            sender.sendHtmlEmail(to, subject, html);
+            orderService.sendMail(to, subject, variables, "offer-email");
+
         } catch (MessagingException e) {
             ctx.result(e.getMessage());
 
