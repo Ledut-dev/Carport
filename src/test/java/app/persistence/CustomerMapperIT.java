@@ -1,9 +1,13 @@
 package app.persistence;
 
+import app.entities.Customer;
+import app.exceptions.DatabaseException;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -18,6 +22,7 @@ class CustomerMapperIT {
             "postgres",
             "jdbc:postgresql://localhost:5432/%s?currentSchema=test",
             "carport");
+    private CustomerMapper mapper = new CustomerMapper(connectionPool);
 
     @BeforeAll
     static void setupClass() {
@@ -67,8 +72,18 @@ class CustomerMapperIT {
         if (connectionPool != null) connectionPool.close();
     }
 
-    @Test
-    void getCustomerByEmail() {
+    @ParameterizedTest
+    @CsvSource({
+            "'magnus@mail.com', 1, 'Magnus', 'Vejnavn 1', '1234', '12345678'",
+            "'benny@mail.com', 2, 'Benny', 'Vejnavn 2', '2345', '23456789'"})
+    void findExistingCustomer(String email, int id, String name, String address, String zip, String phone) throws DatabaseException {
+        Customer customer = mapper.getCustomerByEmail(email);
+        assertNotNull(customer);
+        assertEquals(id, customer.getId());
+        assertEquals(name, customer.getName());
+        assertEquals(address, customer.getAddress());
+        assertEquals(zip, customer.getZip());
+        assertEquals(phone, customer.getPhone());
     }
 
     @Test
