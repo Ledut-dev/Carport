@@ -59,3 +59,24 @@ table {
         }
     }
 }
+
+/* Parts list table */
+#parts-list-table table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid black;
+}
+
+/* Borders around individual cells */
+#parts-list-table th,
+#parts-list-table td {
+    border: 1px solid black;
+    padding: 3px 5px;
+    text-align: left;
+}
+
+/* Table header */
+#parts-list-table th {
+    font-weight: bold;
+    text-align: center;
+}

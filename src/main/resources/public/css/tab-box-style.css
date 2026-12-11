@@ -35,12 +35,9 @@
         "b b c c";
     justify-content: center;
 
-    table {
-        grid-area: a;
-    }
+
 
     #suggested-price-box {
-        grid-area: c;
         /* Remove arrows from number input field */
         /* Chrome, Safari, Edge, Opera */
         input::-webkit-outer-spin-button,
@@ -57,4 +54,12 @@
             font-size: 1rem;
         }
     }
+}
+
+#parts-list-table{
+    grid-area: a;
+}
+
+#parts-list-pricing{
+    grid-area: c;
 }
