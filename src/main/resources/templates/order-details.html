@@ -44,6 +44,9 @@
         <div class="dimension" th:text="|Længde: ${session.inquiry.carport.depth} cm|"></div>
         <div class="dimension" th:text="|Bredde: ${session.inquiry.carport.width} cm|"></div>
         <div class="dimension" th:text="|Højde: ${session.inquiry.carport.height} cm|"></div>
+
+        <div th:unless="${session.inquiry.carport.shed} == null" th:text="|Skur længde: ${session.inquiry.carport.shedDepth} cm|"></div>
+        <div th:unless="${session.inquiry.carport.shed} == null" th:text="|Skur bredd: ${session.inquiry.carport.shedWidth} cm|"></div>
         <br>
 
         <!-- Don't know why the compiler is unhappy with line 48. It seems to work fine-->
