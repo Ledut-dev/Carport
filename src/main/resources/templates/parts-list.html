@@ -5,66 +5,79 @@
     <title>Stykliste</title>
 </head>
 <body>
-<div id="parts-list-content" th:fragment="parts-list-content">
+<div id="parts-list-content" th:fragment="parts-list-content(inquiry)">
+
+        <div th:replace="~{parts-list :: parts-list-table(inquiry=${inquiry})}">
+        </div>
+
+        <div th:replace="~{parts-list :: parts-list-pricing(inquiry=${inquiry})}">
+        </div>
+</div>
+<!--Separated table as fragment, taking an inquiry as parameter-->
+<div id="parts-list-table" th:fragment="parts-list-table(inquiry)">
     <table>
         <thead>
+        <tr>
         <th scope="col">Varenummer</th>
-        <th scope="col">Antal</th>
         <th scope="col">Varebeskrivelse</th>
-        <th scope="col">Hjælpetekst</th>
+        <th scope="col">Antal</th>
         <th scope="col">Længde</th>
+        <th scope="col">Hjælpetekst</th>
+        </tr>
         <!--In the video, Martin also has a width and height for each line in the partslist.
         Can't really see why, as those dimensions are listed under "Vare Beskrivelse", potentially to look them up faster instead of in the "description"-->
         </thead>
         <tbody>
 
-        <tr th:each="partline : ${session.inquiry.carport.partsList}">
+            <tr th:each="partline : ${inquiry.carport.partsList}">
 
-            <td><span th:text="${partline.material.id}">Varenummer</span></td>
-            <td><span th:text="${partline.quantity}">Antal</span></td>
-            <td><span
-                    th:text="${partline.material.type} + ' ' + ${partline.material.variant}">Vare Beskrivelse</span>
-            </td>
-            <td><span th:text="${partline.helpText}">Hjælpetekst</span></td>
+                <td><span th:text="${partline.material.id}">Varenummer</span></td>
+                <td><span
+                        th:text="${partline.material.variant} + ' ' + ${partline.material.type}">Vare Beskrivelse</span>
+                </td>
+                <td><span th:text="${partline.quantity}">Antal</span></td>
+                <td><span th:text="${partline.material.length}">Længde</span></td>
+                <td><span th:text="${partline.helpText}">Hjælpetekst</span></td>
 
-            <!--We might want to talk about how the partslist is presented, although currently it should *technically* be sorted already,
-            since our CarportService adds the individual PartLines sequentially, i.e. postMaterial, then sideSternMaterial, then ...-->
+                <!--We might want to talk about how the partslist is presented, although currently it should *technically* be sorted already,
+                since our CarportService adds the individual PartLines sequentially, i.e. postMaterial, then sideSternMaterial, then ...-->
 
-            <td><span th:text="${partline.material.length}">Længde</span></td>
-
-        </tr>
+            </tr>
 
         </tbody>
     </table>
+</div>
 
+<div id="parts-list-pricing" th:fragment="parts-list-pricing(inquiry)">
     <!--#numbers.formatDecimal here ensures at minimum 1 integer, then places a comma for our integer/decimal separator,
     specifies 2 decimals, then lastly specifies a POINT (.) as our thousand seperator/grouping-->
     <div id="suggested-price-box">
-         <p th:text="|Prisforslag uden moms: ${#numbers.formatDecimal(session.inquiry.suggestedPrice, 1, 'COMMA', 2, 'POINT')} kr.|">
+         <p th:text="|Prisforslag uden moms: ${#numbers.formatDecimal(inquiry.suggestedPrice, 1, 'COMMA', 2, 'POINT')} kr.|">
              Foreslået pris
          </p>
-        <p th:text="|Prisforslag med moms: ${#numbers.formatDecimal(session.inquiry.getSuggestedWithVat(), 1, 'COMMA', 2, 'POINT')} kr.|">
+        <p th:text="|Prisforslag med moms: ${#numbers.formatDecimal(inquiry.getSuggestedWithVat(), 1, 'COMMA', 2, 'POINT')} kr.|">
             Foreslået pris med moms
         </p>
         <form action="/update-price" method="post">
             <label for="price-input">Pris ved salg (inkl. moms): </label>
-            <input type="number" name="price-input" id="price-input" step="0.01" th:value="${session.inquiry.getPriceWithVat()}">
+            <input type="number" name="price-input" id="price-input" step="0.01" th:value="${inquiry.getPriceWithVat()}">
             <span> kr.</span>
             <button class="form-button" type="submit">Opdater</button>
         </form>
     </div>
 
     <div id="contribution-ratio-box">
-        <p class="price" th:text="|Pris uden moms: ${#numbers.formatDecimal(session.inquiry.price, 1, 'COMMA', 2, 'POINT')}|">
+        <p class="price" th:text="|Pris uden moms: ${#numbers.formatDecimal(inquiry.price, 1, 'COMMA', 2, 'POINT')}|">
             Pris uden moms
         </p>
-        <p class="total-cost" th:text="|Samlet kostpris: ${#numbers.formatDecimal(session.inquiry.carport.getTotalCost(), 1, 'COMMA', 2, 'POINT')}|">
+        <p class="total-cost" th:text="|Samlet kostpris: ${#numbers.formatDecimal(inquiry.carport.getTotalCost(), 1, 'COMMA', 2, 'POINT')}|">
             Samlet kostpris
         </p>
-        <p class="contribution-ratio" th:text="|Dækningsgrad: ${#numbers.formatDecimal(session.inquiry.getContributionRatio(), 1, 'COMMA', 2, 'POINT')} %|">
+        <p class="contribution-ratio" th:text="|Dækningsgrad: ${#numbers.formatDecimal(inquiry.getContributionRatio(), 1, 'COMMA', 2, 'POINT')} %|">
             Dækningsgrad
         </p>
     </div>
 </div>
+
 </body>
 </html>

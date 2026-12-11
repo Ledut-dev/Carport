@@ -10,12 +10,12 @@
 <h2 th:text="|Din betaling på ordre ${inquiry.id} er modtaget|">Infotext</h2>
 
 <h3>Nedenfor finder du styklisten for carporten</h3>
-<p th:insert="parts-list :: parts-list-content"></p>
+<p th:replace="~{parts-list :: parts-list-table(inquiry=${inquiry})}"></p>
 
 <p>Illustration:</p>
 <!--<p th:text="${inquiry.illustration}"></p>-->
 
-<p th:insert="~{fragments :: contact-info}">Kontaktinformation</p>
+<p th:replace="~{fragments :: contact-info}">Kontaktinformation</p>
 
 
 </body>

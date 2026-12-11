@@ -128,6 +128,8 @@ public class OrderController {
         System.out.println(order);
 
         if (order != null) {
+            updateOrderStatus(ctx, OrderStatus.PAID);
+
             EmailSenderHtml sender = new EmailSenderHtml();
             String to = order.getCustomer().getEmail();
 
@@ -140,11 +142,9 @@ public class OrderController {
             String html = sender.renderTemplate("order-confirmation-email", variables);
 
             try {
-                updateOrderStatus(ctx, OrderStatus.PAID);
                 sender.sendHtmlEmail(to, subject, html);
             } catch (MessagingException e) {
                 ctx.result(e.getMessage());
-
             }
         }
         else{
