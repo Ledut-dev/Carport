@@ -144,9 +144,7 @@ public class OrderController {
             } catch (MessagingException e) {
                 ctx.result(e.getMessage());
             }
-        }
-        else{
-            System.out.println("wtf? You said you were an actual order and not null");
+            ctx.render("payment-success");
         }
     }
 }
