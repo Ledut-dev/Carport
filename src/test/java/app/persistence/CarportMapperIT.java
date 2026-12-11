@@ -1,5 +1,7 @@
 package app.persistence;
 
+import app.entities.Material;
+import app.exceptions.DatabaseException;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -8,6 +10,8 @@ import org.junit.jupiter.api.Test;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -18,6 +22,7 @@ class CarportMapperIT {
             "postgres",
             "jdbc:postgresql://localhost:5432/%s?currentSchema=test",
             "carport");
+    private CarportMapper mapper = new CarportMapper(connectionPool);
 
     @BeforeAll
     static void setupClass() {
@@ -44,13 +49,13 @@ class CarportMapperIT {
                 stmt.execute("CREATE TABLE test.variants AS (SELECT * from public.variants) WITH NO DATA");
                 stmt.execute("ALTER TABLE test.variants ADD CONSTRAINT variants_id_key UNIQUE (id)");
                 // Create sequences for auto generating id's for materials and orders
-                stmt.execute("CREATE SEQUENCE test.materials_id_seq");
+                stmt.execute("CREATE SEQUENCE test.materials_id_seq OWNED BY materials.id");
                 stmt.execute("ALTER TABLE test.materials ALTER COLUMN id SET DEFAULT nextval('test.materials_id_seq')");
-                stmt.execute("CREATE SEQUENCE test.types_variants_id_seq");
+                stmt.execute("CREATE SEQUENCE test.types_variants_id_seq OWNED BY types_variants.id");
                 stmt.execute("ALTER TABLE test.types_variants ALTER COLUMN id SET DEFAULT nextval('test.types_variants_id_seq')");
-                stmt.execute("CREATE SEQUENCE test.types_id_seq");
+                stmt.execute("CREATE SEQUENCE test.types_id_seq OWNED BY types.id");
                 stmt.execute("ALTER TABLE test.types ALTER COLUMN id SET DEFAULT nextval('test.types_id_seq')");
-                stmt.execute("CREATE SEQUENCE test.variants_id_seq");
+                stmt.execute("CREATE SEQUENCE test.variants_id_seq OWNED BY variants.id");
                 stmt.execute("ALTER TABLE test.variants ALTER COLUMN id SET DEFAULT nextval('test.variants_id_seq')");
                 // Foreign keys
                 stmt.execute("""
@@ -133,6 +138,88 @@ class CarportMapperIT {
     }
 
     @Test
-    void getMaterialsByTypeVariantId() {
+    void findExistingMaterialByTypeVariantId1() throws DatabaseException {
+        List<Material> materials = mapper.getMaterialsByTypeVariantId(1);
+        assertNotNull(materials);
+        // Size, length and cost
+        assertEquals(2, materials.size());
+        assertEquals(300, materials.get(0).getLength());
+        assertEquals(360, materials.get(1).getLength());
+        assertEquals(389.00, materials.get(0).getCost());
+        assertEquals(459.00, materials.get(1).getCost());
+
+        // Type and variant
+        assertEquals("Trykimprægneret brædt", materials.get(0).getType());
+        assertEquals("Trykimprægneret brædt", materials.get(1).getType());
+        assertEquals("97x97", materials.get(0).getVariant());
+        assertEquals("97x97", materials.get(1).getVariant());
+    }
+
+    @Test
+    void findExistingMaterialByTypeVariantId2() throws DatabaseException {
+        List<Material> materials = mapper.getMaterialsByTypeVariantId(2);
+        // materials is ordered by length
+
+        assertNotNull(materials);
+
+        // Size, length and cost
+        assertEquals(3, materials.size());
+        assertEquals(480, materials.get(0).getLength());
+        assertEquals(480, materials.get(1).getLength());
+        assertEquals(600, materials.get(2).getLength());
+        assertEquals(629.00, materials.get(0).getCost());
+        assertEquals(649.00, materials.get(1).getCost());
+        assertEquals(789.00, materials.get(2).getCost());
+
+        // Type and variant
+        assertEquals("Ubehandlet spærtræ", materials.get(0).getType());
+        assertEquals("Ubehandlet spærtræ", materials.get(1).getType());
+        assertEquals("Ubehandlet spærtræ", materials.get(2).getType());
+        assertEquals("45x195", materials.get(0).getVariant());
+        assertEquals("45x195", materials.get(1).getVariant());
+        assertEquals("45x195", materials.get(2).getVariant());
+    }
+
+    @Test
+    void findExistingMaterialByTypeVariantId3() throws DatabaseException {
+        List<Material> materials = mapper.getMaterialsByTypeVariantId(3);
+        // materials is ordered by length
+
+        assertNotNull(materials);
+
+        // Size, length and cost
+        assertEquals(1, materials.size());
+        assertEquals(360, materials.getFirst().getLength());
+        assertEquals(249.00, materials.getFirst().getCost());
+
+        // Type and variant
+        assertEquals("Trykimprægneret brædt", materials.getFirst().getType());
+        assertEquals("25x200", materials.getFirst().getVariant());
+    }
+
+    @Test
+    void findExistingMaterialByTypeVariantId4() throws DatabaseException {
+        List<Material> materials = mapper.getMaterialsByTypeVariantId(4);
+        // materials is ordered by length
+
+        assertNotNull(materials);
+
+        // Size, length and cost
+        assertEquals(1, materials.size());
+        assertEquals(600, materials.getFirst().getLength());
+        assertEquals(329.00, materials.getFirst().getCost());
+
+        // Type and variant
+        assertEquals("Tagplade", materials.getFirst().getType());
+        assertEquals("109x19", materials.getFirst().getVariant());
+    }
+
+
+    @Test
+    void invalidTypeVariantId() throws DatabaseException {
+        // Returns an empty arraylist
+        // Do we want it to return null instead?
+        List<Material> materials = mapper.getMaterialsByTypeVariantId(-1);
+        assertEquals(new ArrayList<Material>(), materials);
     }
 }
