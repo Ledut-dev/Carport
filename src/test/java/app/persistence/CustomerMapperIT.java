@@ -87,6 +87,12 @@ class CustomerMapperIT {
     }
 
     @Test
+    void missingCustomer() throws DatabaseException {
+        Customer customer = mapper.getCustomerByEmail("invalid@invalid.com");
+        assertNull(customer);
+    }
+
+    @Test
     void saveCustomer() {
     }
 }
