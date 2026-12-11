@@ -5,9 +5,12 @@ import app.enums.OrderStatus;
 import app.exceptions.DatabaseException;
 import app.persistence.ConnectionPool;
 import app.services.OrderService;
+import app.util.EmailSenderHtml;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
+import jakarta.mail.MessagingException;
 
+import java.util.Map;
 import java.util.Objects;
 
 public class OrderController {
@@ -23,9 +26,12 @@ public class OrderController {
         config.routes.get("/", ctx -> renderOrderForm(ctx));
         config.routes.get("/order-form", ctx -> renderOrderForm(ctx));
         config.routes.get("/order-success", ctx -> renderOrderSuccess(ctx));
+        config.routes.get("/order/{id}/payment", ctx -> renderPayment(ctx));
+        config.routes.get("/order/{id}/pay", ctx -> payOffer(ctx));
 
         config.routes.post("/create-order", ctx -> createOrder(ctx));
-        config.routes.post("/order/{id}/status", ctx -> updateOrderStatus(ctx));
+        config.routes.post("/order/{id}/send-offer", ctx -> sendOffer(ctx));
+
     }
 
     //Grabs user inputs in the form, then calls createOrder with the specified data.
@@ -66,10 +72,9 @@ public class OrderController {
         ctx.render("/order-success");
     }
 
-    private void updateOrderStatus(Context ctx) {
+    private void updateOrderStatus(Context ctx, OrderStatus orderStatus) {
         int id = Integer.parseInt(ctx.pathParam("id"));
-        OrderStatus orderStatus = OrderStatus.valueOf(ctx.formParam("status"));
-        Order order = ctx.attribute("order");
+        Order order = ctx.sessionAttribute("inquiry");
         if (order != null) {
             order.setStatus(orderStatus); // Sets the new status in the Order object in the context
         }
@@ -79,5 +84,45 @@ public class OrderController {
         } catch (DatabaseException | NullPointerException e) {
             ctx.attribute("error", e.getMessage());
         }
+    }
+
+    private void sendOffer(Context ctx) {
+
+        Order order = ctx.sessionAttribute("inquiry");
+        String to = order.getCustomer().getEmail();
+
+        String subject = "Tilbud på skræddersyet carport";
+
+        Map<String, Object> variables = Map.of(
+                "inquiry", order
+        );
+
+        try {
+            updateOrderStatus(ctx, OrderStatus.OFFERED);
+            orderService.sendMail(to, subject, variables, "offer-email");
+
+        } catch (MessagingException e) {
+            ctx.result(e.getMessage());
+
+        }
+    }
+
+    private void renderPayment(Context ctx){
+        int orderId = Integer.parseInt(ctx.pathParam("id"));
+
+        try {
+            Order order = orderService.getOrderById(orderId);
+            if (order != null){
+                ctx.sessionAttribute("inquiry", order);
+                ctx.render("payment");
+            }
+        } catch (DatabaseException e){
+            ctx.result(e.getMessage());
+        }
+    }
+
+    private void payOffer(Context ctx){
+        updateOrderStatus(ctx, OrderStatus.PAID);
+
     }
 }

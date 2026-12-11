@@ -173,11 +173,11 @@ public class OrderMapper {
         String query = """
                 UPDATE orders
                 SET status = ?
-                WHERE order_id = ?;""";
+                WHERE id = ?;""";
 
         try (Connection connection = connectionPool.getConnection();
              PreparedStatement stm = connection.prepareStatement(query)) {
-            stm.setString(1, String.valueOf(orderStatus));
+            stm.setString(1, String.valueOf(orderStatus).toLowerCase());
             stm.setInt(2, id);
             stm.executeQuery();
         } catch (SQLException e) {
