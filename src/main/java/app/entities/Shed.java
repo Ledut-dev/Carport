@@ -4,6 +4,7 @@ public class Shed {
     private int depth;
     private int width;
     private int height;
+    private double widthFactor;
     private int numberOfShedPosts;
     private int numberOfCladding;
 
@@ -37,6 +38,14 @@ public class Shed {
 
     public void setHeight(int height) {
         this.height = height;
+    }
+
+    public double getWidthFactor() {
+        return widthFactor;
+    }
+
+    public void setWidthFactor(double widthFactor) {
+        this.widthFactor = widthFactor;
     }
 
     public int getNumberOfShedPosts() {
