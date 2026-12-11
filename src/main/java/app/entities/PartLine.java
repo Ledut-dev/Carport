@@ -5,9 +5,9 @@ public class PartLine {
     private Material material;
     private int quantity;
     private String helpText;
-    private int intendedLength;
+    private double intendedLength;
 
-    public PartLine(String purpose, Material material, int quantity, String helpText, int intendedLength) {
+    public PartLine(String purpose, Material material, int quantity, String helpText, double intendedLength) {
         this.purpose = purpose;
         this.material = material;
         this.quantity = quantity;
@@ -40,7 +40,7 @@ public class PartLine {
         return this.quantity;
     }
 
-    public int getIntendedLength(){
+    public double getIntendedLength(){
         return  this.intendedLength;
     }
 
