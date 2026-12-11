@@ -6,7 +6,9 @@
 </head>
 <body>
 
-<div th:replace="~{carportSvg :: carportSvg}"></div>
+<div th:replace="~{carportSvg :: carportSvg}"></div>  //inserts fragment
+
+<div class="svg" th:utext="${session.carport.svgString}"></div> //svg injection
 
 </body>
 </html>

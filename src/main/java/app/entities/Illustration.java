@@ -20,7 +20,9 @@ public class Illustration {
     private double depth;
 
     //sskur mål
+    private boolean hasShed;
     private double shedDepth;
+    private double shedWidth;
 
     // Antal stolper
     private int numberOfPostsWidth;
@@ -67,7 +69,6 @@ public class Illustration {
         this.ratio = calculateRatio();
         this.width = calculateWidth();
         this.viewboxWidth = width;
-        this.shedDepth=calculateShedDepth();
 
         // Udhæng
         this.overhangFront = calculateOverhangFront();
@@ -130,7 +131,7 @@ public class Illustration {
     }
 
     private double calculateOverhangSides() {
-        return carport.getOverhangSides() * ratio;
+        return ((double)carport.getOverhangSides()/2) * ratio;
     }
 
     private double calculatePostDimensions() {
@@ -213,6 +214,8 @@ public class Illustration {
 
     private double calculateShedDepth() {return carport.getShedDepth()*ratio;}
 
+    private double calculateShedWidth() {return carport.getShedWidth()*ratio;}
+
 
     // PUBLIC GETTERS
 
@@ -260,9 +263,7 @@ public class Illustration {
         return postDimensions;
     }
 
-    public double getLeftPostsX() {
-        return leftPostsX;
-    }
+    public double getLeftPostsX() {return leftPostsX;}
 
     public double getFrontPostsY() {
         return frontPostsY;
@@ -272,9 +273,7 @@ public class Illustration {
         return rightPostsX;
     }
 
-    public double getBackPostsY() {
-        return backPostsY;
-    }
+    public double getBackPostsY() {return backPostsY;}
 
     public double getSpaceBetweenCornerPostsDepth() {
         return spaceBetweenCornerPostsDepth;
@@ -336,4 +335,9 @@ public class Illustration {
         return backSternPlacement;
     }
 
+    public double getShedDepth(){return calculateShedDepth();}
+
+    public double getShedWidth(){return calculateShedWidth();}
+
+    public boolean isHasShed() {return carport.getShed() != null;}
 }

@@ -13,7 +13,6 @@ public class Carport {
 
 	private String svgString;
 
-	// Illustration in future
 	private final int maxPostDistanceWidth = 550;
 	private final int maxPostDistanceDepth = 310;
 	private final int maxRafterDistance = 60;

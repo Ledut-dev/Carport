@@ -181,14 +181,24 @@
     <!--  shed  -->
 
    <rect
-            th:if="${illustration.carport.shed != null}"
+            th:if="${illustration.hasShed}"
             class="shed"
-            x="0"
-            th:y="${illustration.depth - illustration.shedDepth}"
-            th:width="${illustration.carport.getShedWidth()}"
+            th:x="${illustration.leftPostsX}"
+            th:y="${illustration.depth - illustration.shedDepth - illustration.overhangBack}"
+            th:width="${illustration.shedWidth}"
             th:height="${illustration.shedDepth}">
+    </rect>
 
+    <!-- shed left posts -->
 
+    <rect
+            th:if="${illustration.hasShed}" class="post" th:x="${illustration.leftPostsX}" th:y="${illustration.depth - illustration.shedDepth - illustration.overhangBack - illustration.postDimensions}" th:width="${illustration.postDimensions}" th:height="${illustration.postDimensions}">
+    </rect>
+
+    <!-- shed right posts -->
+
+    <rect
+            th:if="${illustration.hasShed}" class="post" th:x="${illustration.rightPostsX}" th:y="${illustration.depth - illustration.shedDepth - illustration.overhangBack - illustration.postDimensions}" th:width="${illustration.postDimensions}" th:height="${illustration.postDimensions}">
     </rect>
 
 

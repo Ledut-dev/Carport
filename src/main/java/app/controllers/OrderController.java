@@ -32,7 +32,7 @@ public class OrderController {
         config.routes.post("/create-order", ctx -> createOrder(ctx));
         config.routes.post("/order/{id}/status", ctx -> updateOrderStatus(ctx));
 
-        config.routes.get("/illustration", ctx -> renderIllustration(ctx));
+        config.routes.get("/illustration", ctx -> renderIllustration(ctx)); //for viewing purposes only
     }
 
     //Grabs user inputs in the form, then calls createOrder with the specified data.
@@ -88,14 +88,11 @@ public class OrderController {
         }
     }
 
-    private void renderIllustration(Context ctx) throws DatabaseException {
+    private void renderIllustration(Context ctx) throws DatabaseException { //renders illustartion.html as a test, which shows both the
 
-        Carport carport = carportService.createCarport(1000, 800, 300); //dummy data
-
+        Carport carport = carportService.createCarport(1000, 800, 200, 200, 1); //dummy data
         ctx.sessionAttribute("carport", carport);
-
         resolveIllustration(ctx, 1000, 500);
-
         ctx.render("illustration"); //whatever html where you want to use the fragment
     }
 
@@ -104,7 +101,6 @@ public class OrderController {
         Carport carport = ctx.sessionAttribute("carport");
         Illustration illustration =new Illustration(carport, svgWidth, svgHeight);
         ctx.attribute("illustration", illustration);
-
     }
 
 }
