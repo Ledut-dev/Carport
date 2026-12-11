@@ -9,9 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import java.sql.Connection;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -36,7 +34,7 @@ class CustomerMapperIT {
                 // Create tables as copy of original public schema structure
                 stmt.execute("CREATE TABLE test.customers AS (SELECT * from public.customers) WITH NO DATA");
                 // Create sequences for auto generating id's for customers and orders
-                stmt.execute("CREATE SEQUENCE test.customers_id_seq");
+                stmt.execute("CREATE SEQUENCE test.customers_id_seq OWNED BY test.customers.id");
                 stmt.execute("ALTER TABLE test.customers ALTER COLUMN id SET DEFAULT nextval('test.customers_id_seq')");
             }
         }
@@ -53,10 +51,10 @@ class CustomerMapperIT {
             try (Statement stmt = connection.createStatement()) {
                 stmt.executeUpdate("TRUNCATE TABLE test.customers RESTART IDENTITY");
                 stmt.executeUpdate(""" 
-                    INSERT INTO test.customers (id, name, email, address, zip, phone)
+                    INSERT INTO test.customers (name, email, address, zip, phone)
                     VALUES
-                    (1, 'Magnus', 'magnus@mail.com', 'Vejnavn 1', '1234', '12345678'),
-                    (2, 'Benny', 'benny@mail.com', 'Vejnavn 2', '2345', '23456789');
+                    ('Magnus', 'magnus@mail.com', 'Vejnavn 1', '1234', '12345678'),
+                    ('Benny', 'benny@mail.com', 'Vejnavn 2', '2345', '23456789');
                     """);
             }
         }
@@ -93,6 +91,25 @@ class CustomerMapperIT {
     }
 
     @Test
-    void saveCustomer() {
+    void saveCustomer() throws DatabaseException, SQLException {
+        Customer saved = mapper.saveCustomer("Anders", "anders@mail.com", "Vejnavn 3", "3456", "34567890");
+        assertTrue(saved.getId() > 2);
+        String sql = """
+                SELECT name, email, address, zip, phone
+                FROM test.customers
+                WHERE id = ?
+                """;
+        try (Connection c = connectionPool.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+			ps.setInt(1, saved.getId());
+            try (ResultSet rs = ps.executeQuery()) {
+                assertTrue(rs.next());
+                assertEquals("Anders", rs.getString("name"));
+                assertEquals("anders@mail.com", rs.getString("email"));
+                assertEquals("Vejnavn 3", rs.getString("address"));
+                assertEquals("3456", rs.getString("zip"));
+                assertEquals("34567890", rs.getString("phone"));
+            }
+		}
     }
 }
