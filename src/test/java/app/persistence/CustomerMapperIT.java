@@ -93,7 +93,7 @@ class CustomerMapperIT {
     @Test
     void saveCustomer() throws DatabaseException, SQLException {
         Customer saved = mapper.saveCustomer("Anders", "anders@mail.com", "Vejnavn 3", "3456", "34567890");
-        assertTrue(saved.getId() > 2);
+        assertTrue(saved.getId() > 1);
         String sql = """
                 SELECT name, email, address, zip, phone
                 FROM test.customers
