@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ordre betalt</title>
+
+    <link rel="stylesheet" href="/css/color.css">
+    <link rel="stylesheet" href="/css/tab-box-style.css">
+    <link rel="stylesheet" href="/css/table-style.css">
+</head>
+<body>
+
+<h1 th:text="|Din betaling på ordre ${session.inquiry.id} er modtaget|">Infotext</h1>
+
+<h3>Nedenfor finder du styklisten for carporten</h3>
+<p th:replace="~{parts-list :: parts-list-table(inquiry=${session.inquiry})}"></p>
+
+<h1></h1>
+</body>
+</html>
