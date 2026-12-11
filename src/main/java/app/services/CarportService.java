@@ -1,11 +1,14 @@
 package app.services;
 
+import app.configuration.ThymeleafConfig;
 import app.entities.Carport;
+import app.entities.Illustration;
 import app.entities.Material;
 import app.entities.PartLine;
 import app.exceptions.DatabaseException;
 import app.persistence.CarportMapper;
 import app.persistence.ConnectionPool;
+import org.thymeleaf.context.Context;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,6 +30,9 @@ public class CarportService {
 	public Carport createCarport(int depth, int width, int height) throws DatabaseException {
 		CarportBuilder cb = new CarportBuilder();
 		Carport carport = cb.buildCarport(depth, width, height);
+		carport.setSvgString(generateSvg(new Illustration(carport, 500, 500))); //here a string is generated via thymeleaf by using the illustration class to handle calculations and the thyemleaf context to process the template and create a string
+
+
 		//This method should call addPartsToPartsList, as far as I remember us talking about, meaning that when OrderService calls CarportService.createCarport,
 		//it creates the carport from the dimensions passed as arguments, does the calculations for length and quantity, then adds the needed PartLines to the Carports partsList array.
 		try {
@@ -41,6 +47,7 @@ public class CarportService {
 
 		CarportBuilder cb = new CarportBuilder();
 		Carport carport = cb.buildCarportWithShed(depth, width, height, shedDepth, shedWidthFactor);
+		carport.setSvgString(generateSvg(new Illustration(carport, 500, 500)));
 
 		//This method should call addPartsToPartsList, as far as I remember us talking about, meaning that when OrderService calls CarportService.createCarport,
 		//it creates the carport from the dimensions passed as arguments, does the calculations for length and quantity, then adds the needed PartLines to the Carports partsList array.
@@ -54,16 +61,16 @@ public class CarportService {
 
     public void addPartsToPartsList(Carport carport) throws DatabaseException {
         //Numbers are placeholders for the type_variant_id used for the specific part
-        carport.getPartsList().add(newPartLine("Stolpe", (int) Math.ceil(carport.getPostLength()), 101, carport.getNumberOfPosts()));
-        carport.getPartsList().add(newPartLine("Forstern", carport.getFrontSternLength(), 102, carport.getNumberOfFrontSterns()));
-        carport.getPartsList().add(newPartLine("Bagstern", carport.getBackSternLength(), 102, carport.getNumberOfBackSterns()));
-        carport.getPartsList().add(newPartLine("Sidestern", (int) Math.ceil(carport.getSideSternLength()), 102, carport.getNumberOfSideSterns()));
-        carport.getPartsList().add(newPartLine("Spær", carport.getRafterLength(), 201, carport.getNumberOfRafters()));
-        carport.getPartsList().add(newPartLine("Rem", carport.getPurlinLength(), 201, carport.getNumberOfPurlins()));
+        carport.getPartsList().add(newPartLine("Stolpe", (int) Math.ceil(carport.getPostLength()), 1, carport.getNumberOfPosts()));
+        carport.getPartsList().add(newPartLine("Forstern", carport.getFrontSternLength(), 3, carport.getNumberOfFrontSterns()));
+        carport.getPartsList().add(newPartLine("Bagstern", carport.getBackSternLength(), 3, carport.getNumberOfBackSterns()));
+        carport.getPartsList().add(newPartLine("Sidestern", (int) Math.ceil(carport.getSideSternLength()), 3, carport.getNumberOfSideSterns()));
+        carport.getPartsList().add(newPartLine("Spær", carport.getRafterLength(), 2, carport.getNumberOfRafters()));
+        carport.getPartsList().add(newPartLine("Rem", carport.getPurlinLength(), 2, carport.getNumberOfPurlins()));
 		if (carport.getShed() != null) {
-			carport.getPartsList().add(newPartLine("Belægning til skur", carport.getShedHeight(), 301, carport.getNumberOfCladding()));
-			carport.getPartsList().add(newPartLine("Stolpe til skur", (int) Math.ceil(carport.getPostLength()), 101, carport.getNumberOfShedPosts()));
-			carport.getPartsList().add(newPartLine("Stolpe til dør", 300, 101, 1));
+			carport.getPartsList().add(newPartLine("Beklædning til skur", carport.getShedHeight(), 5, carport.getNumberOfCladding()));
+			carport.getPartsList().add(newPartLine("Stolpe til skur", (int) Math.ceil(carport.getPostLength()), 1, carport.getNumberOfShedPosts()));
+			carport.getPartsList().add(newPartLine("Stolpe til dør", 300, 1, 1));
 			// Z til dør
 		}
     }
@@ -77,13 +84,13 @@ public class CarportService {
         List<Material> longEnoughMaterials = new ArrayList<>();
 
         while (longEnoughMaterials.isEmpty()) {                 // If no materials were long enough, try again with higher multiples
-            multiples++;
+				multiples++;
             int newintendedLength = (intendedLength)/ multiples;  // Divide original intended length with new multiples
             longEnoughMaterials = getLongEnoughMaterials(materials, newintendedLength); // Try again with new intended length
         }
 
         // Get shortest of remaining materials
-        Material optimal = null;
+        Material optimal = longEnoughMaterials.getFirst();
         for (Material material : longEnoughMaterials) {
             if (material.getLength() < optimal.getLength()) {
                 optimal = material;
@@ -92,7 +99,7 @@ public class CarportService {
         return new PartLine(purpose, optimal, multiples*quantity);
     }
 
-	private List<Material> getLongEnoughMaterials(List<Material> materials, int intendedLength) {
+	private List<Material> getLongEnoughMaterials(List<Material> materials, int intendedLength) { //if the list is empty the shile loop in newPartLine() is never ending
 		List<Material> longEnoughMaterials = new ArrayList<>();
 		for (Material material : materials) {
 			if (material.getLength() >= intendedLength) {
@@ -100,5 +107,14 @@ public class CarportService {
 			}
 		}
 		return longEnoughMaterials;
+	}
+
+	private String generateSvg(Illustration illustration) { //for thymeleaf to process the template and return a string the illustration needs to be available in the thyemeleaf Context, different from javalins context.
+
+		Context context = new Context();
+		context.setVariable("illustration", illustration);
+
+		return ThymeleafConfig.templateEngine()
+				.process("carportSvg", context);
 	}
 }

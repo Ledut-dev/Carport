@@ -1,0 +1,205 @@
+<svg th:fragment="carportSvg" class="svg-area" th:width="${illustration.svgWidth}" th:height="${illustration.svgHeight}" th:attr="viewBox=|0 0 ${illustration.viewboxWidth} ${illustration.viewboxDepth}|">
+
+    <style>
+        :root {
+            --brand-blue: #013d7a;
+            --white: #ffffff;
+        }
+
+        .svg-area{
+            border: 1px dashed black;
+            fill: none;
+        }
+
+        .outline{
+            fill: var(--brand-blue);
+            stroke: var(--white);
+        }
+
+        .cross{
+            stroke: red;
+            stroke-dasharray:10,5;
+        }
+
+        .post{
+            stroke: var(--white);
+            stroke-width: 2;
+            fill: color-mix(in srgb, var(--white) 30%, transparent)
+        }
+
+        .posts{
+            stroke: var(--white);
+            stroke-width: 2;
+            fill: color-mix(in srgb, var(--white) 30%, transparent)
+        }
+
+        .overhang{
+            stroke: var(--white);
+            stroke-width: 0.5;
+        }
+
+        .purlin{
+            stroke: var(--white);
+            stroke-width: 2;
+        }
+
+        .rafter{
+            fill: color-mix(in srgb, var(--white) 20%, transparent);
+            stroke: var(--white);
+            stroke-width: 1;
+        }
+        .stern{
+            fill: color-mix(in srgb, var(--white) 70%, transparent);
+            stroke: var(--white);
+            stroke-width: 1;
+        }
+
+        .shed{
+            stroke: var(--white);
+            stroke-width: 1;
+            fill: color-mix(in srgb, var(--white) 10%, transparent)
+        }
+
+    </style>
+
+    <rect class="outline" x="0" y="0" th:width="${illustration.width}" th:height="${illustration.depth}"></rect> <!--border of carport-->
+
+    <!-- overhang -->
+
+    <rect class="overhang" x="0" y="0" th:width="${illustration.width}" th:height="${illustration.overhangFront}"></rect> <!--overhang front-->
+
+    <rect class="overhang" x="0" y="0" th:width="${illustration.overhangSides}" th:height="${illustration.depth}"></rect> <!--overhang left-->
+
+    <rect class="overhang" th:x="${illustration.width - illustration.overhangSides}" y="0" th:width="${illustration.overhangSides}" th:height="${illustration.depth}"></rect> <!--overhang right-->
+
+    <rect class="overhang" x="0" th:y="${illustration.depth - illustration.overhangBack}" th:width="${illustration.width}" th:height="${illustration.overhangBack}"> </rect> <!--overhang back-->
+
+
+    <!-- purlin  -->
+
+    <rect class="purlin" x="0" th:y="${illustration.frontPostsY}" th:width="${illustration.width}" th:height="${illustration.purlinDimensions}"></rect> <!--front purlin-->
+
+    <rect class="purlin" x="0" th:y="${illustration.backPurlinY}" th:width="${illustration.width}" th:height="${illustration.purlinDimensions}"></rect> <!--back purlin-->
+
+    <rect class="purlin" th:x="${illustration.leftPostsX}" y="0" th:width="${illustration.purlinDimensions}" th:height="${illustration.depth}"></rect> <!--left purlin-->
+
+    <rect class="purlin" th:x="${illustration.rightPurlinX}" y="0" th:width="${illustration.purlinDimensions}" th:height="${illustration.depth}"></rect> <!--right purlin-->
+
+    <!--rafters -->
+
+    <rect
+            class="rafter"
+            th:each="i : ${#numbers.sequence(0, illustration.numberOfRafters - 1)}"
+            th:x="${illustration.sternDimensions}"
+            th:y="${illustration.sternDimensions + (i * illustration.spaceBetweenRafters)}"
+            th:width="${illustration.rafterLength}"
+            th:height="${illustration.RafterDimensions}">
+    </rect>
+
+    <!--stern -->
+
+    <rect class="stern" x="0" y="0" th:width="${illustration.width}" th:height="${illustration.sternDimensions}"></rect> <!--front stern-->
+
+    <rect class="stern" x="0" y="0" th:width="${illustration.sternDimensions}" th:height="${illustration.depth}"></rect> <!--left stern-->
+
+    <rect class="stern" th:x="${illustration.width - illustration.sternDimensions}" y="0" th:width="${illustration.sternDimensions}" th:height="${illustration.depth}"></rect> <!--right stern-->
+
+    <rect class="stern" x="0" th:y="${illustration.depth - illustration.backSternPlacement}" th:width="${illustration.width}" th:height="${illustration.sternDimensions}"></rect> <!--back stern placed by default 15 cm from backend-->
+
+    <!-- corner posts -->
+
+    <rect class="post" th:x="${illustration.leftPostsX}" th:y="${illustration.frontPostsY}" th:width="${illustration.postDimensions}" th:height="${illustration.postDimensions}"></rect> <!--front left post-->
+
+    <rect class="post" th:x="${illustration.rightPostsX}" th:y="${illustration.frontPostsY}" th:width="${illustration.postDimensions}" th:height="${illustration.postDimensions}"></rect> <!--front right post-->
+
+    <rect class="post" th:x="${illustration.leftPostsX}" th:y="${illustration.backPostsY}" th:width="${illustration.postDimensions}" th:height="${illustration.postDimensions}"></rect> <!--back left post-->
+
+    <rect class="post" th:x="${illustration.rightPostsX}" th:y="${illustration.backPostsY}" th:width="${illustration.postDimensions}" th:height="${illustration.postDimensions}"></rect> <!--back right post-->
+
+    <!-- left posts -->
+
+    <rect
+            th:if="${(illustration.numberOfPostsDepth - 2) > 0}"
+            class="posts"
+            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsDepth - 3)}"
+            th:x="${illustration.leftPostsX}"
+            th:y="${(illustration.frontPostsY + illustration.spaceBetweenPostsDepth)+(i*illustration.spaceBetweenPostsDepth)}"
+            th:width="${illustration.postDimensions}"
+            th:height="${illustration.postDimensions}">
+    </rect>
+
+    <!-- middle posts -->
+
+    <rect
+            th:if="${illustration.numberOfPostsWidth == 3}"
+            class="posts"
+            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsDepth - 3)}"
+            th:x="${(illustration.leftPostsX + illustration.spaceBetweenPostsWidth)}"
+            th:y="${(illustration.frontPostsY + illustration.spaceBetweenPostsDepth)+(i*illustration.spaceBetweenPostsDepth)}"
+            th:width="${illustration.postDimensions}"
+            th:height="${illustration.postDimensions}">
+    </rect>
+
+
+
+    <!-- right posts -->
+
+    <rect
+            th:if="${(illustration.numberOfPostsDepth - 2) > 0}"
+            class="posts"
+            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsDepth - 3)}"
+            th:x="${illustration.rightPostsX}"
+            th:y="${(illustration.frontPostsY + illustration.spaceBetweenPostsDepth)+(i*illustration.spaceBetweenPostsDepth)}"
+            th:width="${illustration.postDimensions}"
+            th:height="${illustration.postDimensions}">
+    </rect>
+
+    <!-- front posts -->
+
+    <rect
+            th:if="${(illustration.numberOfPostsWidth - 2) > 0}"
+            class="posts"
+            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsWidth - 3)}"
+            th:x="${(illustration.leftPostsX + illustration.spaceBetweenPostsWidth)+(i*illustration.spaceBetweenPostsWidth)}"
+            th:y="${illustration.frontPostsY}"
+            th:width="${illustration.postDimensions}"
+            th:height="${illustration.postDimensions}">
+    </rect>
+
+    <!-- back posts -->
+
+    <rect
+            th:if="${(illustration.numberOfPostsWidth - 2) > 0}"
+            class="posts"
+            th:each="i : ${#numbers.sequence(0, illustration.numberOfPostsWidth - 3)}"
+            th:x="${(illustration.leftPostsX + illustration.spaceBetweenPostsWidth)+(i*illustration.spaceBetweenPostsWidth)}"
+            th:y="${illustration.backPostsY}"
+            th:width="${illustration.postDimensions}"
+            th:height="${illustration.postDimensions}">
+    </rect>
+
+    <!--  shed  -->
+
+   <rect
+            th:if="${illustration.hasShed}"
+            class="shed"
+            th:x="${illustration.leftPostsX}"
+            th:y="${illustration.depth - illustration.shedDepth - illustration.overhangBack}"
+            th:width="${illustration.shedWidth}"
+            th:height="${illustration.shedDepth}">
+    </rect>
+
+    <!-- shed left posts -->
+
+    <rect
+            th:if="${illustration.hasShed}" class="post" th:x="${illustration.leftPostsX}" th:y="${illustration.depth - illustration.shedDepth - illustration.overhangBack - illustration.postDimensions}" th:width="${illustration.postDimensions}" th:height="${illustration.postDimensions}">
+    </rect>
+
+    <!-- shed right posts -->
+
+    <rect
+            th:if="${illustration.hasShed}" class="post" th:x="${illustration.rightPostsX}" th:y="${illustration.depth - illustration.shedDepth - illustration.overhangBack - illustration.postDimensions}" th:width="${illustration.postDimensions}" th:height="${illustration.postDimensions}">
+    </rect>
+
+
+</svg>
