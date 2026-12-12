@@ -11,6 +11,7 @@ DROP TABLE IF EXISTS public.types CASCADE;
 DROP TABLE IF EXISTS public.variants CASCADE;
 DROP TABLE IF EXISTS public.customers CASCADE;
 DROP TABLE IF EXISTS public.admins CASCADE;
+DROP TABLE IF EXISTS public.sheds CASCADE;
 
 -- admins
 CREATE TABLE public.admins (
@@ -79,6 +80,7 @@ CREATE TABLE public.orders (
                                order_date date NOT NULL DEFAULT CURRENT_DATE,
                                price double precision,
                                suggested_price double precision,
+                               shed_id integer,
                                CONSTRAINT orders_pkey PRIMARY KEY (id)
 );
 
@@ -92,6 +94,14 @@ CREATE TABLE public.order_lines (
                                     quantity integer NOT NULL,
                                     help_text character varying NOT NULL,
                                     CONSTRAINT order_lines_pkey PRIMARY KEY (id)
+);
+
+-- sheds
+CREATE TABLE public.sheds (
+                                    id serial NOT NULL,
+                                    depth integer NOT NULL,
+                                    width_factor double precision NOT NULL,
+                                    CONSTRAINT sheds_pkey PRIMARY KEY (id)
 );
 
 -- Foreign keys
@@ -118,5 +128,9 @@ ALTER TABLE public.order_lines
 ALTER TABLE public.orders
     ADD CONSTRAINT orders_customer_id_fkey
         FOREIGN KEY (customer_id) REFERENCES public.customers (id);
+
+ALTER TABLE public.orders
+    ADD CONSTRAINT orders_shed_id_fkey
+        FOREIGN KEY (shed_id) REFERENCES public.sheds (id);
 
 END;

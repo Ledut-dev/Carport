@@ -14,6 +14,7 @@
         <th scope="col">Bestillingsdato</th>
         <th scope="col">Ordre-ID</th>
         <th scope="col">Areal</th>
+        <th scope="col">Skur</th>
         <th scope="col">Kunde e-mail</th>
         <th scope="col">Prisforslag</th>
         <th scope="col">Pris</th>
@@ -26,6 +27,7 @@
         </td>
         <td><span th:if="${order.orderId != null}" th:text="${order.orderId}">Ordre-ID</span></td>
         <td><span th:if="${order.getArea() != null}" th:utext="${order.getArea()} + ' m<sup>2</sup>'">Areal</span></td>
+        <td><span th:text="${order.hasShed} ? 'Ja' : 'Nej'">Skur</span></td>
         <td><span th:if="${order.email != null}" th:text="${order.email}">Email</span></td>
         <td><span th:if="${order.suggestedPrice != null}"
                   th:text="${order.suggestedPrice} + ' kr.'">Prisforslag</span></td>

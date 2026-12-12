@@ -4,13 +4,21 @@ public class Shed {
     private int depth;
     private int width;
     private int height;
+    private double widthFactor;
     private int numberOfShedPosts;
     private int numberOfCladding;
 
-    public Shed(int width, int depth, int height) {
+    // builder constructor
+    public Shed(int depth, int width, int height) {
         this.depth = depth;
         this.width = width;
         this.height = height;
+    }
+
+    // mapper constructor
+    public Shed(int depth, double widthFactor) {
+        this.depth = depth;
+        this.widthFactor = widthFactor;
     }
 
     // === Getters/Setters ===

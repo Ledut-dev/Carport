@@ -96,6 +96,10 @@ public class OrderService {
 		CarportMapper carportMapper = new CarportMapper(connectionPool);
 		//This could be changed to calling carportService, which then calls the carportMappers getPartLinesByOrderId()
 		Carport carport = new Carport(orderWithDimensions.getDepth(), orderWithDimensions.getWidth(), orderWithDimensions.getHeight());
+		if (orderWithDimensions.getShedDepth() > 0) { // OrderMapper sets shedDepth to 0, if there is no shed.
+			ShedBuilder shedBuilder = new ShedBuilder();
+			carport.setShed(shedBuilder.buildShed(carport, orderWithDimensions.getShedDepth(), orderWithDimensions.getShedWidthFactor()));
+		}
 		carport.setPartsList(carportMapper.getPartLinesByOrderId(id));
 		order.setCarport(carport);
 

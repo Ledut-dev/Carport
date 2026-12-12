@@ -4,9 +4,9 @@ import app.entities.Carport;
 
 public class CarportBuilder {
 
-    public Carport buildCarportWithShed(int depth, int width, int heigth, int shedDepth, double shedWidthFactor) {
+    public Carport buildCarportWithShed(int depth, int width, int height, int shedDepth, double shedWidthFactor) {
         // Make carport without shed
-        Carport carport = buildCarport(depth, width, heigth);
+        Carport carport = buildCarport(depth, width, height);
 
         // Add shed
         ShedBuilder sb = new ShedBuilder();
