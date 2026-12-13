@@ -44,11 +44,12 @@ public class CarportMapper {
                 while (rs.next()) {
                     int id = rs.getInt("id");
                     String type = rs.getString("description");
-                    String variant = rs.getInt("width") + "x" + rs.getInt("height"); // May need to be saved as two integers later. Would also require new constructor.
+                    int width = rs.getInt("width");
+                    int height = rs.getInt("height");
                     int length = rs.getInt("length");
                     double cost = rs.getDouble("cost");
 
-                    materials.add(new Material(id, type, variant, length, cost));
+                    materials.add(new Material(id, type, width, height, length, cost));
                 }
             }
         } catch (SQLException e) {
@@ -84,11 +85,12 @@ public class CarportMapper {
                 while (rs.next()) {
                     int materialId = rs.getInt("material_id");
                     String materialType = rs.getString("description");
-                    String materialVariant = rs.getInt("variant_width") + "x" + rs.getInt("variant_height");
+                    int width = rs.getInt("width");
+                    int height = rs.getInt("height");
                     int length = rs.getInt("length");
                     double cost = rs.getDouble("cost");
 
-                    Material material = new Material(materialId, materialType, materialVariant, length, cost);
+                    Material material = new Material(materialId, materialType, width, height, length, cost);
 
                     String purpose = rs.getString("purpose");
                     int quantity = rs.getInt("quantity");
