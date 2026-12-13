@@ -41,7 +41,6 @@
                 <label class="search-label" for="search-input">Søg på produkter eller kategorier</label>
                 <input class="search-input" id="search-input" type="text" placeholder="Søgning">
                 <button class="search-button" type="submit" title="Søg">
-                    <span class="icon"></span>
                 </button>
             </form>
 
@@ -138,6 +137,17 @@
 
         </div>
     </header>
+</div>
+
+<div id="admin-header-fragment" th:fragment="admin-header">
+
+    <div class="header-main" id="admin-header">
+
+        <a class="logo" href="/public" aria-label="Forside">fog</a>
+        <a class="nav-link">Admin navn her</a>
+        <!-- th:text="${'Du er nu logget ind som: '+session.currentAdmin.name}" -->
+    </div>
+
 </div>
 
 </body>

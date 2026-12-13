@@ -77,8 +77,8 @@ button {
     grid-template-areas: "logo nav search actions";
     align-items: center;
     column-gap: 24px;
-    max-width: 1400px;
-    margin: 0 auto;
+   /* max-width: 1400px;*/
+    /*margin: 0 auto;*/
     padding: 0 24px;
 }
 
@@ -99,7 +99,7 @@ button {
 /* ---------- SÃ¸gning ---------- */
 .search {
     grid-area: search;
-    position: relative;
+    /*position: relative;*/
     display: flex;
     max-width: 640px;
     width: 100%;
@@ -287,4 +287,9 @@ button {
     .main-nav {
         display: none;
     }
+
 }
+
+    #admin-header{
+        border-bottom: 3px solid var(--brand-blue);
+    }
