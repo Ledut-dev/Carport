@@ -1,7 +1,5 @@
 package app.entities;
 
-import app.services.CarportService;
-
 public class Illustration {
 
     private final double viewboxDepth = 1000;
@@ -19,7 +17,7 @@ public class Illustration {
     private double width;
     private double depth;
 
-    //sskur mål
+    //skur mål
     private boolean hasShed;
     private double shedDepth;
     private double shedWidth;
@@ -150,9 +148,7 @@ public class Illustration {
         return viewboxDepth-overhangFront-overhangBack;
     }
 
-    private double calculateSpaceBetweenCornerPostsWidth() {
-        return width -(2*overhangSides);
-    }
+    private double calculateSpaceBetweenCornerPostsWidth() {return width -(2*overhangSides);}
 
     private double calculateSpaceBetweenPostsDepth() {
         return spaceBetweenCornerPostsDepth/(numberOfPostsDepth -1);
@@ -223,9 +219,7 @@ public class Illustration {
         return viewboxDepth;
     }
 
-    public double getViewboxWidth() {
-        return viewboxWidth;
-    }
+    public double getViewboxWidth() {return viewboxWidth;}
 
     public double getSvgWidth() {
         return svgWidth;

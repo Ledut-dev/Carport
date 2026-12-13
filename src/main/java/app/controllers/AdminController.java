@@ -1,6 +1,8 @@
 package app.controllers;
 
 import app.entities.Admin;
+import app.entities.Carport;
+import app.entities.Illustration;
 import app.entities.Order;
 import app.exceptions.AdminLoginException;
 import app.DTO.OrderCustomerDimensionsDTO;
@@ -53,6 +55,7 @@ public class AdminController {
         int id = Integer.parseInt(ctx.pathParam("id"));
         try {
             ctx.sessionAttribute("inquiry", orderService.getOrderById(id));
+            resolveIllustration(ctx, 500, 500);
             ctx.render("order-details");
         } catch (DatabaseException e) {
             ctx.result(e.getMessage());
@@ -111,6 +114,15 @@ public class AdminController {
         } else {
             return ctx.sessionAttribute("inquiry");
         }
+    }
+
+    private void resolveIllustration(Context ctx, int svgWidth, int svgHeight){
+
+        Order order = ctx.sessionAttribute("inquiry");
+        Carport carport = order.getCarport();
+
+        Illustration illustration = new Illustration(carport, svgWidth, svgHeight);
+        ctx.attribute("illustration", illustration);
     }
 
 }

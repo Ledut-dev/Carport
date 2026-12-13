@@ -99,7 +99,7 @@ public class CarportService {
         return new PartLine(purpose, optimal, multiples*quantity);
     }
 
-	private List<Material> getLongEnoughMaterials(List<Material> materials, int intendedLength) { //if the list is empty the shile loop in newPartLine() is never ending
+	private List<Material> getLongEnoughMaterials(List<Material> materials, int intendedLength) { //if the list is empty the while loop in newPartLine() is never ending
 		List<Material> longEnoughMaterials = new ArrayList<>();
 		for (Material material : materials) {
 			if (material.getLength() >= intendedLength) {
