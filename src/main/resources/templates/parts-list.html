@@ -13,6 +13,7 @@
         <th scope="col">Varebeskrivelse</th>
         <th scope="col">Hjælpetekst</th>
         <th scope="col">Længde</th>
+        <th scope="col">Saves til</th>
         <!--In the video, Martin also has a width and height for each line in the partslist.
         Can't really see why, as those dimensions are listed under "Vare Beskrivelse", potentially to look them up faster instead of in the "description"-->
         </thead>
@@ -30,7 +31,8 @@
             <!--We might want to talk about how the partslist is presented, although currently it should *technically* be sorted already,
             since our CarportService adds the individual PartLines sequentially, i.e. postMaterial, then sideSternMaterial, then ...-->
 
-            <td><span th:text="${partline.material.length}">Længde</span></td>
+            <td><span th:text="${partline.material.length}">Længde</span><span> cm</span></td>
+            <td><span th:text="${partline.intendedLength}">Tilsigtet længde</span><span> cm</span></td>
 
         </tr>
 
