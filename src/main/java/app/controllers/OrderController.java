@@ -35,6 +35,7 @@ public class OrderController {
     }
 
     //Grabs user inputs in the form, then calls createOrder with the specified data.
+
     private void createOrder(Context ctx) {
         int height = Integer.parseInt(ctx.formParam("height"));
         int width = Integer.parseInt(ctx.formParam("width"));
@@ -133,7 +134,6 @@ public class OrderController {
 
     private void payOffer(Context ctx){
         Order order = ctx.sessionAttribute("inquiry");
-        System.out.println(order);
 
         if (order != null) {
             updateOrderStatus(ctx, OrderStatus.PAID);
