@@ -83,8 +83,8 @@ public class CarportMapper {
                 while (rs.next()) {
                     int materialId = rs.getInt("material_id");
                     String materialType = rs.getString("description");
-                    int width = rs.getInt("width");
-                    int height = rs.getInt("height");
+                    int width = rs.getInt("variant_width");
+                    int height = rs.getInt("variant_height");
                     int length = rs.getInt("length");
                     double cost = rs.getDouble("cost");
 
