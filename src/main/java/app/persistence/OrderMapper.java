@@ -27,8 +27,9 @@ public class OrderMapper {
 
 		OrderWithDimensionsDTO orderWithDimensions = null;
 		String query = """
-				SELECT o.depth, o.width, o.height, o.status, o.order_date, o.price, o.suggested_price
+				SELECT o.depth, o.width, o.height, o.status, o.order_date, o.price, o.suggested_price, s.depth, s.width_factor
 				FROM orders o
+				LEFT JOIN sheds s ON o.shed_id = s.id
 				WHERE o.id = ?
 				""";
 
@@ -42,9 +43,11 @@ public class OrderMapper {
 					OrderStatus status = OrderStatus.valueOf(rs.getString("status").toUpperCase());
 					double price = rs.getDouble("price");
 					double suggestedPrice = rs.getDouble("suggested_price");
-					int depth = rs.getInt("depth");
+					int depth = rs.getInt("o.depth");
 					int width = rs.getInt("width");
 					int height = rs.getInt("height");
+					int shedDepth = rs.getInt("s.depth"); // sets to 0 if s.depth is null
+					double shedWidthFactor = rs.getDouble("width_factor"); // sets to 0 if width_factor is null
 
 					Order order = new Order(id, date, status, price, suggestedPrice);
 
@@ -52,7 +55,7 @@ public class OrderMapper {
 					//1. we create our "base" carport as we're creating our order, directly in the OrderMapper
 					//2. We can have getOrderById() return the ResultSet/row itself, then construct both carport and order in our orderService.
 					//3. Current implementation - We have an OrderAndCarportDimensionsDTO, that returns our order as well as the needed width, height, and depth.
-					orderWithDimensions = new OrderWithDimensionsDTO(order, depth, width, height);
+					orderWithDimensions = new OrderWithDimensionsDTO(order, depth, width, height, shedDepth, shedWidthFactor);
 				}
 			}
 		} catch (SQLException e) {
@@ -135,7 +138,7 @@ public class OrderMapper {
     public List<OrderCustomerDimensionsDTO> getOrderSummariesByStatus (OrderStatus orderStatus) throws DatabaseException{
         List <OrderCustomerDimensionsDTO> allOrdersByStatus = new ArrayList<>();
         String query= """                                                           
-                SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price, o.price, c.email
+                SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price, o.price, c.email, o.shed_id
                 FROM orders o
                 JOIN customers c ON o.customer_id = c.id 
                 WHERE o.status = ?
@@ -156,8 +159,9 @@ public class OrderMapper {
 					double price = rs.getDouble("price");
 					int customerId = rs.getInt("customer_id");
 					String email = rs.getString("email");
+					boolean hasShed = rs.getInt("shed_id") > 0;
 
-					OrderCustomerDimensionsDTO orderCustomerDimensionsDTO = new OrderCustomerDimensionsDTO(orderId, orderDate, suggestedPrice, price, width, depth, customerId, email);
+					OrderCustomerDimensionsDTO orderCustomerDimensionsDTO = new OrderCustomerDimensionsDTO(orderId, orderDate, suggestedPrice, price, width, depth, customerId, email, hasShed);
 
                     allOrdersByStatus.add(orderCustomerDimensionsDTO);
                 }
