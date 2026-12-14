@@ -29,10 +29,10 @@ INSERT INTO public.types (description) VALUES
 
 -- variants (ids 1-4), width x height in mm
 INSERT INTO public.variants (width, height) VALUES
-    (97, 97),
-    (45, 195),
-    (25, 200),
-    (109, 19),
+    (97, 97),  -- 1: Stolpe 97x97
+    (195, 45),  -- 2: Rem og spær 45x195
+    (200, 25),  -- 3: Stern 25x200
+    (1090, 19),  -- 4: Tagplade 19x1090
     (120, 21);
 
 -- types_variants (ids 1-5): which variants exist for which type
@@ -40,8 +40,8 @@ INSERT INTO public.types_variants (type_id, variant_id) VALUES
     (1, 1),  -- 1: Stolpe 97x97
     (2, 2),  -- 2: Rem og spær 45x195
     (1, 3),  -- 3: Stern 25x200
-    (3, 4),  -- 4: Tagplade 109x19
-    (4, 5);  -- 4: beklædning 1020x21
+    (3, 4),  -- 4: Tagplade 19x1090
+    (4, 5);  -- 5: beklædning 1020x21
 
 -- materials (ids 1-7), length in cm
 INSERT INTO public.materials (type_variant_id, length, cost) VALUES
