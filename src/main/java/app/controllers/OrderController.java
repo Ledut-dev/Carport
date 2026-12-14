@@ -123,7 +123,6 @@ public class OrderController {
 
     private void payOffer(Context ctx){
         Order order = ctx.sessionAttribute("inquiry");
-        System.out.println(order);
 
         if (order != null) {
             updateOrderStatus(ctx, OrderStatus.PAID);

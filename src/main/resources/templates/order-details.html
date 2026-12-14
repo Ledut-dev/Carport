@@ -70,7 +70,7 @@
         <div class="dimension" id="height" th:text="|Højde: ${session.inquiry.carport.height} cm|"></div>
         <br>
 
-        <div id="price" th:text="|Salgspris: ${session.inquiry.price} kr.|"></div>
+        <div id="price" th:text="|Salgspris: ${#numbers.formatDecimal(session.inquiry.priceWithVat, 1, 'POINT', 2, 'COMMA')} kr.|"></div>
         <div id="contribution-ratio" th:text="|Dækningsgrad: ${session.inquiry.contributionRatio}%|"></div>
         <br>
 

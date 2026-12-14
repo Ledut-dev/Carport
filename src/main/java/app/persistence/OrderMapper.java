@@ -179,7 +179,7 @@ public class OrderMapper {
              PreparedStatement stm = connection.prepareStatement(query)) {
             stm.setString(1, String.valueOf(orderStatus).toLowerCase());
             stm.setInt(2, id);
-            stm.executeQuery();
+            stm.executeUpdate();
         } catch (SQLException e) {
             logger.error(e.getMessage());
             throw new DatabaseException("Fejl ved opdatering af ordre.");
