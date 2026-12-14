@@ -9,7 +9,11 @@ import app.persistence.CarportMapper;
 import app.persistence.ConnectionPool;
 import app.persistence.CustomerMapper;
 import app.persistence.OrderMapper;
+import app.util.EmailSenderHtml;
+import jakarta.mail.MessagingException;
+
 import java.util.List;
+import java.util.Map;
 
 public class OrderService {
 	private ConnectionPool connectionPool;
@@ -94,8 +98,9 @@ public class OrderService {
 
 		//Then calls our carportMapper to fetch the order_lines/partLines associated with said order id, creating
 		CarportMapper carportMapper = new CarportMapper(connectionPool);
+		CarportBuilder cb = new CarportBuilder();
 		//This could be changed to calling carportService, which then calls the carportMappers getPartLinesByOrderId()
-		Carport carport = new Carport(orderWithDimensions.getDepth(), orderWithDimensions.getWidth(), orderWithDimensions.getHeight());
+		Carport carport = cb.buildCarport(orderWithDimensions.getDepth(), orderWithDimensions.getWidth(), orderWithDimensions.getHeight());
 		if (orderWithDimensions.getShedDepth() > 0) { // OrderMapper sets shedDepth to 0, if there is no shed.
 			ShedBuilder shedBuilder = new ShedBuilder();
 			carport.setShed(shedBuilder.buildShed(carport, orderWithDimensions.getShedDepth(), orderWithDimensions.getShedWidthFactor()));
@@ -110,6 +115,14 @@ public class OrderService {
 		// Since input price includes VAT, we set the price to 80 % of that
 		inquiry.setPrice(inputPrice * 0.8);
 		return inquiry;
+	}
+
+	public void sendMail(String recipientEmail, String subject, Map<String, Object> variables, String emailHtmlTemplate) throws MessagingException{
+		EmailSenderHtml sender = new EmailSenderHtml();
+
+		String html = sender.renderTemplate(emailHtmlTemplate, variables);
+
+		sender.sendHtmlEmail(recipientEmail, subject, html);
 	}
 
 }
