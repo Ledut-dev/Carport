@@ -120,7 +120,7 @@ public class OrderMapper {
 				stm.setInt(1, orderId);
 				stm.setString(2, pl.getPurpose());
 				stm.setInt(3, pl.getMaterial().getId());
-				stm.setInt(4, pl.getIntendedLength());
+				stm.setDouble(4, pl.getIntendedLength());
 				stm.setInt(5, pl.getQuantity());
 				stm.setString(6, pl.getHelpText());
 
@@ -197,7 +197,7 @@ public class OrderMapper {
 
         try (Connection connection = connectionPool.getConnection();
              PreparedStatement stm = connection.prepareStatement(query)) {
-            stm.setString(1, String.valueOf(orderStatus));
+            stm.setString(1, String.valueOf(orderStatus).toLowerCase());
             stm.setInt(2, id);
             stm.executeUpdate();
         } catch (SQLException e) {
