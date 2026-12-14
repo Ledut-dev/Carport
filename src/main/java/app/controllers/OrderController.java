@@ -4,7 +4,6 @@ import app.entities.Order;
 import app.enums.OrderStatus;
 import app.exceptions.DatabaseException;
 import app.persistence.ConnectionPool;
-import app.services.CarportService;
 import app.services.OrderService;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
@@ -14,12 +13,10 @@ import java.util.Objects;
 public class OrderController {
     private ConnectionPool connectionPool;
     private OrderService orderService;
-    private CarportService carportService;
 
     public OrderController(ConnectionPool connectionPool) {
         this.connectionPool = connectionPool;
         this.orderService = new OrderService(connectionPool);
-        this.carportService= new CarportService(connectionPool);
     }
 
     public void setRoutes(JavalinConfig config) {
