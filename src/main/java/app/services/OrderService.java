@@ -83,6 +83,7 @@ public class OrderService {
     public void updateOrderStatus(int id, OrderStatus orderStatus) throws DatabaseException {
         orderMapper.updateOrderStatus(id, orderStatus);
     }
+
 	public Order getOrderById(int id) throws DatabaseException {
 		OrderWithDimensionsDTO orderWithDimensions = orderMapper.getOrderById(id);
 		//Creates a "bare-bones" order from an order id, with just depth, width, height, date, status, salePrice and suggestPrice.
@@ -111,9 +112,20 @@ public class OrderService {
 		return order;
 	}
 
-	public Order updateInquiryPrice(Order inquiry, double inputPrice) {
+	public Order updateInquiryDimensions(Order inquiry, int inputDepth, int inputWidth, int inputHeight) throws DatabaseException {
+		// Create a new carport with new dimensions and replaces the old one in the order.
+		CarportService carportService = new CarportService(connectionPool);
+		Carport carport = carportService.createCarport(inputDepth, inputWidth, inputHeight);
+		inquiry.setCarport(carport);
+		orderMapper.updateOrderDimensions(inquiry.getId(), inputDepth, inputWidth, inputHeight);
+		orderMapper.updateOrderlines(inquiry);
+		return inquiry;
+	}
+
+	public Order updateInquiryPrice(Order inquiry, double inputPrice) throws DatabaseException {
 		// Since input price includes VAT, we set the price to 80 % of that
 		inquiry.setPrice(inputPrice * 0.8);
+		orderMapper.updateOrderPrice(inquiry.getId(), inputPrice);
 		return inquiry;
 	}
 
