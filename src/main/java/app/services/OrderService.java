@@ -94,8 +94,9 @@ public class OrderService {
 
 		//Then calls our carportMapper to fetch the order_lines/partLines associated with said order id, creating
 		CarportMapper carportMapper = new CarportMapper(connectionPool);
+		CarportBuilder cb = new CarportBuilder();
 		//This could be changed to calling carportService, which then calls the carportMappers getPartLinesByOrderId()
-		Carport carport = new Carport(orderWithDimensions.getDepth(), orderWithDimensions.getWidth(), orderWithDimensions.getHeight());
+		Carport carport = cb.buildCarport(orderWithDimensions.getDepth(), orderWithDimensions.getWidth(), orderWithDimensions.getHeight());
 		carport.setPartsList(carportMapper.getPartLinesByOrderId(id));
 		order.setCarport(carport);
 
