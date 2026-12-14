@@ -2,6 +2,21 @@ body {
     font-family: 'Barlow Condensed', sans-serif;
 }
 
+p {}
+h1 {}
+h2 {}
+h3 {}
+span {}
+a {}
+
+button {}
+input {}
+label {}
+table {}
+th {}
+td {}
+
+
 .wrapper{
     margin-top: 10vh;
     display: grid;
