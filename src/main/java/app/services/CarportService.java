@@ -90,7 +90,7 @@ public class CarportService {
 			} else {
 				multiples = multiples*-1;
 			}
-            int newintendedLength = (intendedLength)/ multiples;  // Divide original intended length with new multiples
+            double newintendedLength = (intendedLength)/ multiples;  // Divide original intended length with new multiples
             longEnoughMaterials = getLongEnoughMaterials(materials, newintendedLength); // Try again with new intended length
         }
 
@@ -123,7 +123,7 @@ public class CarportService {
 		}
 
 		// Get shortest of long enough materials
-		Material optimal = null;
+		Material optimal = longEnoughMaterials.getFirst();
 		for (Material material : longEnoughMaterials) {
 			if (material.getLength() < optimal.getLength()) {
 				optimal = material;
@@ -135,7 +135,7 @@ public class CarportService {
 		return new PartLine("Tagplade", optimal, quantity);
 	}
 
-	private List<Material> getLongEnoughMaterials(List<Material> materials, int intendedLength) {
+	private List<Material> getLongEnoughMaterials(List<Material> materials, double intendedLength) {
 		List<Material> longEnoughMaterials = new ArrayList<>();
 		for (Material material : materials) {
 			if (material.getLength() >= intendedLength) {
