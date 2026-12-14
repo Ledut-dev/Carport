@@ -75,7 +75,7 @@ public class CarportService {
 		}
     }
 
-    private PartLine newPartLine(String purpose, int intendedLength, int typeVariantId, int quantity) throws DatabaseException {
+    private PartLine newPartLine(String purpose, double intendedLength, int typeVariantId, int quantity) throws DatabaseException {
         List<Material> materials = carportMapper.getMaterialsByTypeVariantId(typeVariantId);
 
         int multiples = 0; // Multiples are repeatedly increased in order to try with more materials if none are long enough, so it needs to start at 0
@@ -84,8 +84,8 @@ public class CarportService {
         List<Material> longEnoughMaterials = new ArrayList<>();
 
         while (longEnoughMaterials.isEmpty()) {                 // If no materials were long enough, try again with higher multiples
-				multiples++;
-            int newintendedLength = (intendedLength)/ multiples;  // Divide original intended length with new multiples
+            multiples++;
+            double newintendedLength = (intendedLength)/ multiples;  // Divide original intended length with new multiples
             longEnoughMaterials = getLongEnoughMaterials(materials, newintendedLength); // Try again with new intended length
         }
 
@@ -99,7 +99,7 @@ public class CarportService {
         return new PartLine(purpose, optimal, multiples*quantity);
     }
 
-	private List<Material> getLongEnoughMaterials(List<Material> materials, int intendedLength) { //if the list is empty the while loop in newPartLine() is never ending
+	private List<Material> getLongEnoughMaterials(List<Material> materials, double intendedLength) {
 		List<Material> longEnoughMaterials = new ArrayList<>();
 		for (Material material : materials) {
 			if (material.getLength() >= intendedLength) {

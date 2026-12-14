@@ -40,11 +40,11 @@ public class Carport {
 
 	// === Material intended lengths ===
 	private double postLength;
-	private int purlinLength; // Depth - 2 * sternDimensions[0]
-	private int rafterLength; // Width - 2 * sternDimensions[0]
+	private double purlinLength; // Depth - 2 * sternDimensions[0]
+	private double rafterLength; // Width - 2 * sternDimensions[0]
 	private double sideSternLength; // Depth - 1 * sternDimensions[0]
-	private int frontSternLength; // Same as width
-	private int backSternLength; // Width - 2 * sternDimensions[0]
+	private double frontSternLength; // Same as width
+	private double backSternLength; // Width - 2 * sternDimensions[0]
 
 	// === Constructors ===
 	public Carport(int depth, int width, int height) {
@@ -242,11 +242,11 @@ public class Carport {
 		this.numberOfFrontSterns = numberOfFrontSterns;
 	}
 
-	public int getFrontSternLength() {
+	public double getFrontSternLength() {
 		return frontSternLength;
 	}
 
-	public void setFrontSternLength(int frontSternLength) {
+	public void setFrontSternLength(double frontSternLength) {
 		this.frontSternLength = frontSternLength;
 	}
 
@@ -258,11 +258,11 @@ public class Carport {
 		this.numberOfBackSterns = numberOfBackSterns;
 	}
 
-	public int getBackSternLength() {
+	public double getBackSternLength() {
 		return backSternLength;
 	}
 
-	public void setBackSternLength(int backSternLength) {
+	public void setBackSternLength(double backSternLength) {
 		this.backSternLength = backSternLength;
 	}
 
@@ -274,11 +274,11 @@ public class Carport {
 		this.numberOfRafters = numberOfRafters;
 	}
 
-	public int getRafterLength() {
+	public double getRafterLength() {
 		return rafterLength;
 	}
 
-	public void setRafterLength(int rafterLength) {
+	public void setRafterLength(double rafterLength) {
 		this.rafterLength = rafterLength;
 	}
 
@@ -290,11 +290,11 @@ public class Carport {
 		this.numberOfPurlins = numberOfPurlins;
 	}
 
-	public int getPurlinLength() {
+	public double getPurlinLength() {
 		return purlinLength;
 	}
 
-	public void setPurlinLength(int purlinLength) {
+	public void setPurlinLength(double purlinLength) {
 		this.purlinLength = purlinLength;
 	}
 
