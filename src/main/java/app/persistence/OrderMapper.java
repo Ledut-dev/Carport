@@ -27,7 +27,8 @@ public class OrderMapper {
 
 		OrderWithDimensionsDTO orderWithDimensions = null;
 		String query = """
-				SELECT o.depth, o.width, o.height, o.status, o.order_date, o.price, o.suggested_price, s.depth, s.width_factor
+				SELECT o.depth, o.width, o.height, o.status, o.order_date, o.price, o.suggested_price, 
+				       s.depth AS shed_depth, s.width_factor
 				FROM orders o
 				LEFT JOIN sheds s ON o.shed_id = s.id
 				WHERE o.id = ?
@@ -43,10 +44,10 @@ public class OrderMapper {
 					OrderStatus status = OrderStatus.valueOf(rs.getString("status").toUpperCase());
 					double price = rs.getDouble("price");
 					double suggestedPrice = rs.getDouble("suggested_price");
-					int depth = rs.getInt("o.depth");
+					int depth = rs.getInt("depth");
 					int width = rs.getInt("width");
 					int height = rs.getInt("height");
-					int shedDepth = rs.getInt("s.depth"); // sets to 0 if s.depth is null
+					int shedDepth = rs.getInt("shed_depth"); // sets to 0 if s.depth is null
 					double shedWidthFactor = rs.getDouble("width_factor"); // sets to 0 if width_factor is null
 
 					Order order = new Order(id, date, status, price, suggestedPrice);

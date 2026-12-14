@@ -31,9 +31,6 @@ public class OrderController {
         config.routes.post("/create-order", ctx -> createOrder(ctx));
         config.routes.post("/order/{id}/send-offer", ctx -> sendOffer(ctx));
         config.routes.post("/order/{id}/pay", ctx -> payOffer(ctx));
-
-        config.routes.post("/order/{id}/status", ctx -> updateOrderStatus(ctx));
-
     }
 
     //Grabs user inputs in the form, then calls createOrder with the specified data.

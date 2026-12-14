@@ -56,7 +56,7 @@ INSERT INTO public.materials (type_variant_id, length, cost) VALUES
 
 
 -- sheds
-INSERT INTO public.sheds () VALUES
+INSERT INTO public.sheds (depth, width_factor) VALUES
     (200, 1),
     (250, 0.5);
 
