@@ -67,6 +67,7 @@ public class CarportService {
         carport.getPartsList().add(newPartLine("Sidestern", (int) Math.ceil(carport.getSideSternLength()), 3, carport.getNumberOfSideSterns()));
         carport.getPartsList().add(newPartLine("Spær", carport.getRafterLength(), 2, carport.getNumberOfRafters()));
         carport.getPartsList().add(newPartLine("Rem", carport.getPurlinLength(), 2, carport.getNumberOfPurlins()));
+        carport.getPartsList().add(newPartLineRoofing(carport.getDepth(), 4, carport.getWidth()));
 		if (carport.getShed() != null) {
 			carport.getPartsList().add(newPartLine("Beklædning til skur", carport.getShedHeight(), 5, carport.getNumberOfCladding()));
 			carport.getPartsList().add(newPartLine("Stolpe til skur", (int) Math.ceil(carport.getPostLength()), 1, carport.getNumberOfShedPosts()));
@@ -78,18 +79,22 @@ public class CarportService {
     private PartLine newPartLine(String purpose, double intendedLength, int typeVariantId, int quantity) throws DatabaseException {
         List<Material> materials = carportMapper.getMaterialsByTypeVariantId(typeVariantId);
 
-        int multiples = 0; // Multiples are repeatedly increased in order to try with more materials if none are long enough, so it needs to start at 0
+        int multiples = -1; // Multiples are repeatedly increased in order to try with more materials if none are long enough, so it cannot start at 1. It also cannot be zero, as the illustration methods gets confused.
 
         // Get materials that are long enough
         List<Material> longEnoughMaterials = new ArrayList<>();
 
         while (longEnoughMaterials.isEmpty()) {                 // If no materials were long enough, try again with higher multiples
-            multiples++;
-            double newintendedLength = (intendedLength)/ multiples;  // Divide original intended length with new multiples
+            if (multiples > 0) {
+				multiples++;
+			} else {
+				multiples = multiples*-1;
+			}
+            int newintendedLength = (intendedLength)/ multiples;  // Divide original intended length with new multiples
             longEnoughMaterials = getLongEnoughMaterials(materials, newintendedLength); // Try again with new intended length
         }
 
-        // Get shortest of remaining materials
+        // Get shortest of long enough materials
         Material optimal = longEnoughMaterials.getFirst();
         for (Material material : longEnoughMaterials) {
             if (material.getLength() < optimal.getLength()) {
@@ -99,7 +104,38 @@ public class CarportService {
         return new PartLine(purpose, optimal, multiples*quantity);
     }
 
-	private List<Material> getLongEnoughMaterials(List<Material> materials, double intendedLength) {
+	private PartLine newPartLineRoofing(int depth, int typeVariantId, int width) throws DatabaseException {
+		List<Material> materials = carportMapper.getMaterialsByTypeVariantId(typeVariantId);
+
+		int multiples = -1; // Multiples are repeatedly increased in order to try with more materials if none are long enough, so it cannot start at 1. It also cannot be zero, as the illustration methods gets confused.
+
+		// Get materials that are long enough
+		List<Material> longEnoughMaterials = new ArrayList<>();
+
+		while (longEnoughMaterials.isEmpty()) {                 // If no materials were long enough, try again with higher multiples
+			if (multiples > 0) {
+				multiples++;
+			} else {
+				multiples = multiples*-1;
+			}
+			int length = (depth)/ multiples;  // Divide depth with new multiples
+			longEnoughMaterials = getLongEnoughMaterials(materials, length); // Try again with new length
+		}
+
+		// Get shortest of long enough materials
+		Material optimal = null;
+		for (Material material : longEnoughMaterials) {
+			if (material.getLength() < optimal.getLength()) {
+				optimal = material;
+			}
+		}
+
+		int quantity = width/optimal.getWidth();
+
+		return new PartLine("Tagplade", optimal, quantity);
+	}
+
+	private List<Material> getLongEnoughMaterials(List<Material> materials, int intendedLength) {
 		List<Material> longEnoughMaterials = new ArrayList<>();
 		for (Material material : materials) {
 			if (material.getLength() >= intendedLength) {

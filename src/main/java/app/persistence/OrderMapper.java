@@ -27,8 +27,10 @@ public class OrderMapper {
 
 		OrderWithDimensionsDTO orderWithDimensions = null;
 		String query = """
-				SELECT o.depth, o.width, o.height, o.status, o.order_date, o.price, o.suggested_price
+				SELECT o.depth, o.width, o.height, o.status, o.order_date, o.price, o.suggested_price, 
+				       s.depth AS shed_depth, s.width_factor
 				FROM orders o
+				LEFT JOIN sheds s ON o.shed_id = s.id
 				WHERE o.id = ?
 				""";
 
@@ -45,6 +47,8 @@ public class OrderMapper {
 					int depth = rs.getInt("depth");
 					int width = rs.getInt("width");
 					int height = rs.getInt("height");
+					int shedDepth = rs.getInt("shed_depth"); // sets to 0 if s.depth is null
+					double shedWidthFactor = rs.getDouble("width_factor"); // sets to 0 if width_factor is null
 
 					Order order = new Order(id, date, status, price, suggestedPrice);
 
@@ -52,7 +56,7 @@ public class OrderMapper {
 					//1. we create our "base" carport as we're creating our order, directly in the OrderMapper
 					//2. We can have getOrderById() return the ResultSet/row itself, then construct both carport and order in our orderService.
 					//3. Current implementation - We have an OrderAndCarportDimensionsDTO, that returns our order as well as the needed width, height, and depth.
-					orderWithDimensions = new OrderWithDimensionsDTO(order, depth, width, height);
+					orderWithDimensions = new OrderWithDimensionsDTO(order, depth, width, height, shedDepth, shedWidthFactor);
 				}
 			}
 		} catch (SQLException e) {
@@ -65,7 +69,11 @@ public class OrderMapper {
 
 	//saveOrder called when creating a brand new order. Returns the orderId assigned to the newly generated order.
 	public int saveOrder(Order order) throws DatabaseException {
-		int orderId = insertOrder(order);
+		int shedId = 0;
+		if (order.getCarport().getShed() != null) {
+			shedId = saveShed(order.getCarport().getShed());
+		}
+		int orderId = insertOrder(order, shedId);
 
 		saveOrderLines(orderId, order.getCarport());
 
@@ -73,12 +81,12 @@ public class OrderMapper {
 	}
 
 	//Private method called from saveOrder which inserts our Order into our order table.
-	private int insertOrder(Order order) throws DatabaseException {
+	private int insertOrder(Order order, int shedId) throws DatabaseException {
 		int orderId = 0;
 
 		String query = """
-				INSERT INTO orders (customer_id, width, height, depth, price, suggested_price, status, order_date)
-				VALUES(?, ?, ?, ?, ?, ?, ?, ?)
+				INSERT INTO orders (customer_id, width, height, depth, price, suggested_price, status, order_date, shed_id)
+				VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)
 				""";
 
 		try (Connection connection = connectionPool.getConnection();
@@ -91,6 +99,7 @@ public class OrderMapper {
 			stm.setDouble(6, order.getSuggestedPrice());
 			stm.setString(7, order.getStatus());
 			stm.setDate(8, Date.valueOf(order.getDate()));
+			stm.setInt(9, shedId);
 
 			stm.executeUpdate();
 			try (ResultSet rs = stm.getGeneratedKeys()) {
@@ -132,10 +141,30 @@ public class OrderMapper {
 		}
 	}
 
+	private void deleteOrderlines(int orderId) throws DatabaseException {
+		String query = """
+				DELETE FROM order_lines
+				WHERE order_id = ?
+				""";
+		try (Connection connection = connectionPool.getConnection();
+			 PreparedStatement stm = connection.prepareStatement(query)) {
+			stm.setInt(1, orderId);
+			stm.executeUpdate();
+
+		} catch (SQLException e) {
+			throw new DatabaseException("Fejl: kunne ikke gemme ordrelinje");
+		}
+	}
+
+	public void updateOrderlines(Order order) throws DatabaseException {
+		deleteOrderlines(order.getId());
+		saveOrderLines(order.getId(), order.getCarport());
+	}
+
     public List<OrderCustomerDimensionsDTO> getOrderSummariesByStatus (OrderStatus orderStatus) throws DatabaseException{
         List <OrderCustomerDimensionsDTO> allOrdersByStatus = new ArrayList<>();
         String query= """                                                           
-                SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price, o.price, c.email
+                SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price, o.price, c.email, o.shed_id
                 FROM orders o
                 JOIN customers c ON o.customer_id = c.id 
                 WHERE o.status = ?
@@ -156,8 +185,9 @@ public class OrderMapper {
 					double price = rs.getDouble("price");
 					int customerId = rs.getInt("customer_id");
 					String email = rs.getString("email");
+					boolean hasShed = rs.getInt("shed_id") > 0;
 
-					OrderCustomerDimensionsDTO orderCustomerDimensionsDTO = new OrderCustomerDimensionsDTO(orderId, orderDate, suggestedPrice, price, width, depth, customerId, email);
+					OrderCustomerDimensionsDTO orderCustomerDimensionsDTO = new OrderCustomerDimensionsDTO(orderId, orderDate, suggestedPrice, price, width, depth, customerId, email, hasShed);
 
                     allOrdersByStatus.add(orderCustomerDimensionsDTO);
                 }
@@ -185,5 +215,69 @@ public class OrderMapper {
             throw new DatabaseException("Fejl ved opdatering af ordre.");
         }
     }
+
+	public int saveShed(Shed shed) throws DatabaseException {
+		int shedId = 0;
+
+		String query = """
+				INSERT INTO sheds (depth, width_factor)
+				VALUES(?, ?)
+				""";
+
+		try (Connection connection = connectionPool.getConnection();
+			 PreparedStatement stm = connection.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
+			stm.setInt(1, shed.getDepth());
+			stm.setDouble(2, shed.getWidthFactor());
+
+			stm.executeUpdate();
+			try (ResultSet rs = stm.getGeneratedKeys()) {
+				if (rs.next()) {
+					//Set getInt to 1 instead of directly looking for the column "id", so it always looks at the first returned column (which should only be id).
+					//Avoids any problems with naming mismatch for returned keys.
+					shedId = rs.getInt(1);
+				} else throw new DatabaseException("Fejl: kunne ikke gemme skur, ingen genereret id på skur");
+			}
+		} catch (SQLException e) {
+			throw new DatabaseException("Fejl: kunne ikke gemme skur");
+		}
+		return shedId;
+	}
+
+	public void updateOrderDimensions(int id, int depth, int width, int height) throws DatabaseException {
+		String query = """
+                UPDATE orders
+                SET depth = ?, width = ?, height = ?
+                WHERE id = ?;""";
+
+		try (Connection connection = connectionPool.getConnection();
+			 PreparedStatement stm = connection.prepareStatement(query)) {
+			stm.setInt(1, depth);
+			stm.setInt(2, width);
+			stm.setInt(3, height);
+			stm.setInt(4, id);
+			stm.executeUpdate();
+		} catch (SQLException e) {
+			logger.error(e.getMessage());
+			throw new DatabaseException("Fejl ved opdatering af ordre.");
+		}
+	}
+
+	public void updateOrderPrice(int id, double price) throws DatabaseException {
+		String query = """
+                UPDATE orders
+                SET price = ?
+                WHERE id = ?;""";
+
+		try (Connection connection = connectionPool.getConnection();
+			 PreparedStatement stm = connection.prepareStatement(query)) {
+			stm.setDouble(1, price);
+			stm.setInt(2, id);
+			stm.executeUpdate();
+		} catch (SQLException e) {
+			logger.error(e.getMessage());
+			throw new DatabaseException("Fejl ved opdatering af ordre.");
+		}
+	}
+
 
 }

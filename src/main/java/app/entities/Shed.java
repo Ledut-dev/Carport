@@ -4,6 +4,7 @@ public class Shed {
     private int depth;
     private int width;
     private int height;
+    private double widthFactor;
     private int numberOfShedPosts;
     private int numberOfCladding;
 
@@ -11,6 +12,12 @@ public class Shed {
         this.depth = depth;
         this.width = width;
         this.height = height;
+    }
+
+    // mapper constructor
+    public Shed(int depth, double widthFactor) {
+        this.depth = depth;
+        this.widthFactor = widthFactor;
     }
 
     // === Getters/Setters ===
@@ -37,6 +44,14 @@ public class Shed {
 
     public void setHeight(int height) {
         this.height = height;
+    }
+
+    public double getWidthFactor() {
+        return widthFactor;
+    }
+
+    public void setWidthFactor(double widthFactor) {
+        this.widthFactor = widthFactor;
     }
 
     public int getNumberOfShedPosts() {
