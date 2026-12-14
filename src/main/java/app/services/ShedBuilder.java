@@ -7,15 +7,14 @@ public class ShedBuilder {
 
     public Shed buildShed(Carport carport, int shedDepth, double shedWidthFactor) {
         Shed shed = new Shed(shedDepth, (int) Math.ceil(calcShedWidth(carport)*shedWidthFactor), (int) Math.ceil(calcShedHeight(carport)));
-
         carport.setShed(shed);
         shed.setNumberOfShedPosts(calcNumberOfShedPosts(carport));
         shed.setNumberOfCladding(calcNumberOfCladding(carport));
         return shed;
     }
 
-    private double calcShedWidth(Carport carport) {
-        return carport.getWidth() - carport.getOverhangSides();
+    private double calcShedWidth(Carport carport, double shedWidthFactor) {
+        return (carport.getWidth() - carport.getOverhangSides()) * shedWidthFactor;
     }
 
     private double calcShedHeight(Carport carport) {

@@ -53,6 +53,9 @@
             <span> cm</span>
             <button class="form-button" type="submit">Opdater</button>
         </form>
+
+        <div th:unless="${session.inquiry.carport.shed} == null" th:text="|Skur længde: ${session.inquiry.carport.shedDepth} cm|"></div>
+        <div th:unless="${session.inquiry.carport.shed} == null" th:text="|Skur bredde: ${session.inquiry.carport.shedWidth} cm|"></div>
         <br>
 
         <!-- Don't know why the compiler is unhappy with line 48. It seems to work fine-->
