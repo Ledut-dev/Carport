@@ -37,15 +37,33 @@ public class AdminController {
         config.routes.get("/all-inquiries", ctx -> renderInquiries(ctx));
         config.routes.get("/order-details/{id}", ctx -> renderOrderDetails(ctx));
 
+        config.routes.post("/update-dimensions", ctx -> updateDimensions(ctx));
         config.routes.post("/update-price", ctx -> updatePrice(ctx));
     }
 
     private void updatePrice(Context ctx) {
         double inputPrice = Double.parseDouble(ctx.formParam("price-input"));
         Order inquiry = getCurrentInquiry(ctx);
-        inquiry = orderService.updateInquiryPrice(inquiry, inputPrice);
+        try {
+            inquiry = orderService.updateInquiryPrice(inquiry, inputPrice);
+        } catch (DatabaseException e) {
+            ctx.attribute("errorMessage", e.getMessage());
+        }
         ctx.sessionAttribute("inquiry", inquiry);
-        // Should we save it to the database here?
+        ctx.render("order-details");
+    }
+
+    private void updateDimensions(Context ctx) {
+        int inputDepth = Integer.parseInt(ctx.formParam("depth-input"));
+        int inputWidth = Integer.parseInt(ctx.formParam("width-input"));
+        int inputHeight = Integer.parseInt(ctx.formParam("height-input"));
+        Order inquiry = getCurrentInquiry(ctx);
+        try {
+            inquiry = orderService.updateInquiryDimensions(inquiry, inputDepth, inputWidth, inputHeight);
+        } catch (DatabaseException e) {
+            ctx.attribute("errorMessage", e.getMessage());
+        }
+        ctx.sessionAttribute("inquiry", inquiry);
         ctx.render("order-details");
     }
 

@@ -132,6 +132,26 @@ public class OrderMapper {
 		}
 	}
 
+	private void deleteOrderlines(int orderId) throws DatabaseException {
+		String query = """
+				DELETE FROM order_lines
+				WHERE order_id = ?
+				""";
+		try (Connection connection = connectionPool.getConnection();
+			 PreparedStatement stm = connection.prepareStatement(query)) {
+			stm.setInt(1, orderId);
+			stm.executeUpdate();
+
+		} catch (SQLException e) {
+			throw new DatabaseException("Fejl: kunne ikke gemme ordrelinje");
+		}
+	}
+
+	public void updateOrderlines(Order order) throws DatabaseException {
+		deleteOrderlines(order.getId());
+		saveOrderLines(order.getId(), order.getCarport());
+	}
+
     public List<OrderCustomerDimensionsDTO> getOrderSummariesByStatus (OrderStatus orderStatus) throws DatabaseException{
         List <OrderCustomerDimensionsDTO> allOrdersByStatus = new ArrayList<>();
         String query= """                                                           
@@ -173,17 +193,54 @@ public class OrderMapper {
         String query = """
                 UPDATE orders
                 SET status = ?
-                WHERE order_id = ?;""";
+                WHERE id = ?;""";
 
         try (Connection connection = connectionPool.getConnection();
              PreparedStatement stm = connection.prepareStatement(query)) {
             stm.setString(1, String.valueOf(orderStatus));
             stm.setInt(2, id);
-            stm.executeQuery();
+            stm.executeUpdate();
         } catch (SQLException e) {
             logger.error(e.getMessage());
             throw new DatabaseException("Fejl ved opdatering af ordre.");
         }
     }
+
+	public void updateOrderDimensions(int id, int depth, int width, int height) throws DatabaseException {
+		String query = """
+                UPDATE orders
+                SET depth = ?, width = ?, height = ?
+                WHERE id = ?;""";
+
+		try (Connection connection = connectionPool.getConnection();
+			 PreparedStatement stm = connection.prepareStatement(query)) {
+			stm.setInt(1, depth);
+			stm.setInt(2, width);
+			stm.setInt(3, height);
+			stm.setInt(4, id);
+			stm.executeUpdate();
+		} catch (SQLException e) {
+			logger.error(e.getMessage());
+			throw new DatabaseException("Fejl ved opdatering af ordre.");
+		}
+	}
+
+	public void updateOrderPrice(int id, double price) throws DatabaseException {
+		String query = """
+                UPDATE orders
+                SET price = ?
+                WHERE id = ?;""";
+
+		try (Connection connection = connectionPool.getConnection();
+			 PreparedStatement stm = connection.prepareStatement(query)) {
+			stm.setDouble(1, price);
+			stm.setInt(2, id);
+			stm.executeUpdate();
+		} catch (SQLException e) {
+			logger.error(e.getMessage());
+			throw new DatabaseException("Fejl ved opdatering af ordre.");
+		}
+	}
+
 
 }
