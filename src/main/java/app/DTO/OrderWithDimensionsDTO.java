@@ -17,8 +17,8 @@ public class OrderWithDimensionsDTO {
         this.depth = depth;
         this.width = width;
         this.height = height;
-        this.shedDepth = 0;
-        this.shedWidthFactor = 0;
+        this.shedDepth = shedDepth;
+        this.shedWidthFactor = shedWidthFactor;
     }
 
     public Order getOrder() {

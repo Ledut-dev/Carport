@@ -65,7 +65,7 @@ public class OrderCustomerDimensionsDTO {
         return email;
     }
 
-    public boolean getHasShed() {
+    public boolean hasShed() {
         return hasShed;
     }
 }
