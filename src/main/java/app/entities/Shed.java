@@ -14,6 +14,12 @@ public class Shed {
         this.height = height;
     }
 
+    // mapper constructor
+    public Shed(int depth, double widthFactor) {
+        this.depth = depth;
+        this.widthFactor = widthFactor;
+    }
+
     // === Getters/Setters ===
 
     public int getDepth() {

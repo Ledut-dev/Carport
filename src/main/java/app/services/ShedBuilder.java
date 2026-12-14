@@ -14,8 +14,8 @@ public class ShedBuilder {
         return shed;
     }
 
-    private double calcShedWidth(Carport carport) {
-        return carport.getWidth() - carport.getOverhangSides();
+    private double calcShedWidth(Carport carport, double shedWidthFactor) {
+        return (carport.getWidth() - carport.getOverhangSides()) * shedWidthFactor;
     }
 
     private double calcShedHeight(Carport carport) {
