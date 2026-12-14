@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<h1 th:text="|Hej ${inquiry.customer.name}!|">Kundenavn</h1>
+<h2 th:text="|Du har modtaget nedenstående tilbud på ordre ${inquiry.id}|">Infotext</h2>
+
+<h3>Carport:</h3>
+<p th:text="|Længde: ${inquiry.carport.depth}|">Carport længde</p>
+<p th:text="|Bredde: ${inquiry.carport.width}|">Carport bredde</p>
+<p th:text="|Højde: ${inquiry.carport.height}|">Carport højde</p>
+
+<p>Illustration:</p>
+<!--<p th:text="${inquiry.illustration}"></p>-->
+
+<p th:text="|Pris uden moms: ${inquiry.price}|">Pris uden moms</p>
+<p th:text="|Pris med moms: ${inquiry.priceWithVat}|">Pris med moms</p>
+
+<a th:href="${'http://localhost:7070/order/' + inquiry.id + '/payment'}">Link til betaling</a>
+
+<p th:insert="~{fragments :: contact-info}">Kontaktinformation</p>
+
+</body>
+</html>
