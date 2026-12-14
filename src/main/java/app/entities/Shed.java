@@ -7,7 +7,7 @@ public class Shed {
     private int numberOfShedPosts;
     private int numberOfCladding;
 
-    public Shed(int width, int depth, int height) {
+    public Shed(int depth, int width, int height) {
         this.depth = depth;
         this.width = width;
         this.height = height;
