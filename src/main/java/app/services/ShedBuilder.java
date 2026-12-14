@@ -7,8 +7,10 @@ public class ShedBuilder {
 
     public Shed buildShed(Carport carport, int shedDepth, double shedWidthFactor) {
         Shed shed = new Shed(shedDepth, (int) Math.ceil(calcShedWidth(carport)*shedWidthFactor), (int) Math.ceil(calcShedHeight(carport)));
-        shed.setNumberOfShedPosts(calcNumberOfShedPosts(carport, shed));
-        shed.setNumberOfCladding(calcNumberOfCladding(carport, shed));
+
+        carport.setShed(shed);
+        shed.setNumberOfShedPosts(calcNumberOfShedPosts(carport));
+        shed.setNumberOfCladding(calcNumberOfCladding(carport));
         return shed;
     }
 
@@ -20,23 +22,23 @@ public class ShedBuilder {
         return carport.getHeight()-carport.getRafterDimensions()[0];
     }
 
-    private int calcNumberOfShedPosts(Carport carport, Shed shed) {
+    private int calcNumberOfShedPosts(Carport carport) {
         int depthMinusOverhang = carport.getDepth() -
                 (carport.getOverhangFront() + carport.getOverhangBack());
         double distanceBetweenPosts = (double) depthMinusOverhang / ( carport.getNumberOfPostsDepth() - 1);
 
-        if (distanceBetweenPosts - shed.getDepth() <= carport.getPostSideLength() / 2 + carport.getCladdingDimensions()[0]) {
+        if (distanceBetweenPosts - carport.getShed().getDepth() <= carport.getPostSideLength() / 2 + carport.getCladdingDimensions()[0]) {
             return 0;
         } else {
             return 2;
         }
     }
 
-    private int calcNumberOfCladding(Carport carport, Shed shed) {
+    private int calcNumberOfCladding(Carport carport) {
         double boardWidth = carport.getCladdingDimensions()[1];
         double overlay = carport.getCladdingOverlay();
-        int numberOfBoardsWidth = (int) Math.ceil((shed.getWidth() - overlay) / (boardWidth - overlay));
-        int numberOfBoardsDepth = (int) Math.ceil((shed.getDepth() - overlay) / (boardWidth - overlay));
+        int numberOfBoardsWidth = (int) Math.ceil((carport.getShed().getWidth() - overlay) / (boardWidth - overlay));
+        int numberOfBoardsDepth = (int) Math.ceil((carport.getShed().getDepth() - overlay) / (boardWidth - overlay));
         return numberOfBoardsWidth * 2 + numberOfBoardsDepth *2;
     }
 }
