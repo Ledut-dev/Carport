@@ -6,10 +6,11 @@ import app.entities.Shed;
 public class ShedBuilder {
 
     public Shed buildShed(Carport carport, int shedDepth, double shedWidthFactor) {
-        Shed shed = new Shed(shedDepth, (int) Math.ceil(calcShedWidth(carport)*shedWidthFactor), (int) Math.ceil(calcShedHeight(carport)));
+        Shed shed = new Shed(shedDepth, (int) Math.ceil(calcShedWidth(carport, shedWidthFactor)), (int) Math.ceil(calcShedHeight(carport)));
         carport.setShed(shed);
-        shed.setNumberOfShedPosts(calcNumberOfShedPosts(carport));
-        shed.setNumberOfCladding(calcNumberOfCladding(carport));
+        carport.getShed().setWidthFactor(shedWidthFactor);
+        carport.getShed().setNumberOfShedPosts(calcNumberOfShedPosts(carport));
+        carport.getShed().setNumberOfCladding(calcNumberOfCladding(carport));
         return shed;
     }
 

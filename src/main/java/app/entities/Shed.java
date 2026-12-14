@@ -46,6 +46,14 @@ public class Shed {
         this.height = height;
     }
 
+    public double getWidthFactor() {
+        return widthFactor;
+    }
+
+    public void setWidthFactor(double widthFactor) {
+        this.widthFactor = widthFactor;
+    }
+
     public int getNumberOfShedPosts() {
         return numberOfShedPosts;
     }
