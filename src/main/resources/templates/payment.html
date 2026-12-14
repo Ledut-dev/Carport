@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Betaling af tilbud</title>
+
+    <link rel="stylesheet" href="/css/color.css">
+    <link rel="stylesheet" href="/css/tab-box-style.css">
+    <link rel="stylesheet" href="/css/table-style.css">
 </head>
 <body>
 
@@ -12,6 +16,8 @@
 <p th:text="|Pris uden moms: ${session.inquiry.price}|">Pris uden moms</p>
 <p th:text="|Pris med moms: ${session.inquiry.priceWithVat}|">Pris med moms</p>
 
-<a th:href="@{/order/{id}/pay(id=${session.inquiry.id})}">Betal</a>
+<form th:action="@{/order/{id}/pay(id=${session.inquiry.id})}" method="post">
+    <button type="submit">Betal</button>
+</form>
 </body>
 </html>

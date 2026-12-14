@@ -46,6 +46,7 @@ public class AdminController {
         inquiry = orderService.updateInquiryPrice(inquiry, inputPrice);
         ctx.sessionAttribute("inquiry", inquiry);
         // Should we save it to the database here?
+
         ctx.render("order-details");
     }
 
