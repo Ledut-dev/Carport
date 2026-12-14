@@ -35,3 +35,16 @@ At the moment, EVERY field is required, so potentially not relevant*/
     font-size: 0.82rem;
     margin-top: 4px;
 }
+
+#inquiry-button{
+    display: flex;
+    justify-content: center;
+}
+
+.shed-option{
+    display:flex;
+    flex-direction: row;
+    align-items: flex-start;
+
+
+}

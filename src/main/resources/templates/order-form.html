@@ -63,7 +63,7 @@
                 <label for="depth">Længde</label>
                 <div class="input-with-unit">
                     <input type="number" id="depth" name="depth" placeholder="Længde i cm" min="300" max="900" required>
-                    <span>cm</span>
+                    <p>cm</p>
                 </div>
                 <!--range-error is the error message shown when the input is out of range of min/max.
                  At the moment, the message-details are hard-coded in the HTML doc, but possible it can be done via Thymeleaf fetching specific min/max values from an object-->
@@ -74,7 +74,7 @@
                 <label for="width">Bredde</label>
                 <div class="input-with-unit">
                     <input type="number" id="width" name="width" placeholder="Bredde i cm" min="250" max="700" required>
-                    <span>cm</span>
+                    <p>cm</p>
                 </div>
                 <span class="range-error">Skal være et helt tal mellem 250 og 700 cm</span>
             </div>
@@ -83,17 +83,20 @@
                 <label for="height">Højde</label>
                 <div class="input-with-unit">
                     <input type="number" id="height" name="height" placeholder="Højde i cm" min="200" max="400" required>
-                    <span>cm</span>
+                    <p>cm</p>
                 </div>
                 <span class="range-error">Skal være et helt tal mellem 200 og 400 cm</span>
             </div>
 
-            <div class="form-option checkbox">
+            <div class="form-option">
+            <div class="shed-option">
                 <label for="has-shed">Skur</label>
                 <input type="checkbox" id="has-shed" name="has-shed">
             </div>
+            <span>Skal der være skur som del af carporten?</span>
+            </div>
 
-            <div class="form-option radio shed-option" hidden>
+            <div class="form-option radio" hidden>
                 <label>Bredde på skur</label>
                 <label for="full-width">Fuld bredde</label>
                 <input type="radio" id="full-width" name="shed-width" value="1">
@@ -101,7 +104,7 @@
                 <input type="radio" id="half-width" name="shed-width" value="0.5">
             </div>
 
-            <div class="form-option shed-option" hidden>
+            <div class="form-option" hidden>
                 <label for="shed-depth">Bredde på skur</label>
                 <div class="input-with-unit">
                     <input type="number" id="shed-depth" name="shed-depth" placeholder="Længde i cm" min="100" max="700">
@@ -110,7 +113,7 @@
                 <span class="range-error">Skal være et helt tal mellem 100 og 700 cm</span>
             </div>
 
-            <div id="form-button">
+            <div id="inquiry-button">
                 <button class=button type="submit">Send forespørgsel</button>
             </div>
         </div>
