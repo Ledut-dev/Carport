@@ -32,7 +32,7 @@ public class OrderController {
         config.routes.post("/order/{id}/send-offer", ctx -> sendOffer(ctx));
         config.routes.post("/order/{id}/pay", ctx -> payOffer(ctx));
 
-        config.routes.post("/order/{id}/status", ctx -> updateOrderStatus(ctx));
+        config.routes.post("/order/{id}/status", ctx -> updateOrderStatus(ctx,));
 
     }
 

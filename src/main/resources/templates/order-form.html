@@ -7,6 +7,9 @@
     <script src="/js/order-form.js" defer></script>
 </head>
 <body>
+
+<div th:replace="~{header-fragments :: full-header}"></div>
+
 <div id="form-container">
     <form class="formula" method="POST" action="/create-order" id="order-form">
 

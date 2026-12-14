@@ -9,6 +9,8 @@
 </head>
 <body>
 
+<div th:replace="~{header-fragments :: admin-header}"></div>
+
 <div class="wrapper" th:if="${session.currentAdmin == null}">Du er ikke logget ind</div> <!-- if session.admin== null  HTML is not viewed-->
 
 <div class="wrapper" th:if="${session.currentAdmin != null}"> <!-- only shows HTML if admin!=null, not a safety check but adjacent-->
