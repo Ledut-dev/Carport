@@ -123,7 +123,7 @@ public class CarportService {
 		}
 
 		// Get shortest of long enough materials
-		Material optimal = null;
+		Material optimal = longEnoughMaterials.getFirst();
 		for (Material material : longEnoughMaterials) {
 			if (material.getLength() < optimal.getLength()) {
 				optimal = material;
