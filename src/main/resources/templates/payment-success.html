@@ -14,7 +14,7 @@
 <h1 th:text="|Din betaling på ordre ${session.inquiry.id} er modtaget|">Infotext</h1>
 
 <h3>Nedenfor finder du styklisten for carporten</h3>
-<p th:replace="~{parts-list :: parts-list-table(inquiry=${session.inquiry})}"></p>
+<div th:replace="~{parts-list-fragments :: parts-list-table(inquiry=${session.inquiry})}"></div>
 
 <h1></h1>
 </body>

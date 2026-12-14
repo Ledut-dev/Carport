@@ -7,10 +7,10 @@
 <body>
 <div id="parts-list-content" th:fragment="parts-list-content(inquiry)">
 
-        <div th:replace="~{parts-list :: parts-list-table(inquiry=${inquiry})}">
+        <div th:replace="~{parts-list-fragments :: parts-list-table(inquiry=${inquiry})}">
         </div>
 
-        <div th:replace="~{parts-list :: parts-list-pricing(inquiry=${inquiry})}">
+        <div th:replace="~{parts-list-fragments :: parts-list-pricing(inquiry=${inquiry})}">
         </div>
 </div>
 <!--Separated table as fragment, taking an inquiry as parameter-->

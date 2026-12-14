@@ -4,15 +4,21 @@
     <meta charset="UTF-8">
     <title>Opret forespørgsel</title>
     <link rel="stylesheet" href="/css/color.css">
+    <link rel="stylesheet" href="/css/header-style.css">
     <link rel="stylesheet" href="/css/general-style.css">
+
+
     <link rel="stylesheet" href="/css/order-form-style.css">
+
     <script src="/js/order-form.js" defer></script>
 </head>
 <body>
 
 <div th:replace="~{header-fragments :: full-header}"></div>
 
-<div id="form-container">
+<div class="wrapper">
+
+<div id="form-container" style="grid-area: content">
     <form class="formula" method="POST" action="/create-order" id="order-form">
 
         <div class="form-fields">
@@ -105,10 +111,12 @@
             </div>
 
             <div id="form-button">
-                <button type="submit">Send forespørgsel</button>
+                <button class=button type="submit">Send forespørgsel</button>
             </div>
         </div>
     </form>
+
+</div>
 
 </div>
 
