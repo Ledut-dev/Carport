@@ -93,7 +93,7 @@ public class OrderMapper {
 			stm.setInt(4, order.getCarport().getDepth());
 			stm.setDouble(5, order.getPrice());
 			stm.setDouble(6, order.getSuggestedPrice());
-			stm.setString(7, order.getStatus());
+			stm.setString(7, order.getStatus().toLowerCase());
 			stm.setDate(8, Date.valueOf(order.getDate()));
 
 			stm.executeUpdate();
