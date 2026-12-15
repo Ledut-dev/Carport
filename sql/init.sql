@@ -121,11 +121,10 @@ ALTER TABLE IF EXISTS public.orders
 
 
 ALTER TABLE IF EXISTS public.sheds
-    ADD FOREIGN KEY (order_id)
+    ADD CONSTRAINT sheds_order_id_fkey FOREIGN KEY (order_id)
         REFERENCES public.orders (id) MATCH SIMPLE
         ON UPDATE NO ACTION
-        ON DELETE NO ACTION
-        NOT VALID;
+        ON DELETE NO ACTION;
 
 
 ALTER TABLE IF EXISTS public.types_variants
