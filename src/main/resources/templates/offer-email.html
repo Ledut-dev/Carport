@@ -7,7 +7,7 @@
 <body>
 
 <h1 th:text="|Hej ${inquiry.customer.name}!|">Kundenavn</h1>
-<h2 th:text="|Du har modtaget nedenstående tilbud på ordre ${inquiry.id}|">Infotext</h2>
+<h2 th:text="|Du har modtaget nedenstående tilbud på ordre #${inquiry.id}|">Infotext</h2>
 
 <h3>Carport:</h3>
 <p th:text="|Længde: ${inquiry.carport.depth}|">Carport længde</p>
