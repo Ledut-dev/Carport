@@ -42,7 +42,7 @@ public class OrderService {
 		//After carport has been created, and calcs have been run during creation, the carport is then set on our order.
 		order.setCarport(carport);
 
-		order.setSuggestedPrice(order.getCarport().getTotalCost()*1.35);
+		order.setSuggestedPrice(order.getCarport().getTotalCost() / (1 - 0.35));
 		order.setPrice(order.getSuggestedPrice());
 
 		//Full order is then saved to our DB via saveOrder.
@@ -71,7 +71,7 @@ public class OrderService {
 		//After carport has been created, and calcs have been run during creation, the carport is then set on our order.
 		order.setCarport(carport);
 
-		order.setSuggestedPrice(order.getCarport().getTotalCost()*1.35);
+		order.setSuggestedPrice(order.getCarport().getTotalCost() / (1 - 0.35));
 		order.setPrice(order.getSuggestedPrice());
 
 		//Full order is then saved to our DB via saveOrder.
