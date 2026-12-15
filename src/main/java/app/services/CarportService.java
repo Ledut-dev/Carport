@@ -62,9 +62,9 @@ public class CarportService {
     public void addPartsToPartsList(Carport carport) throws DatabaseException {
         //Numbers are placeholders for the type_variant_id used for the specific part
         carport.getPartsList().add(newPartLine("Stolpe", (int) Math.ceil(carport.getPostLength()), 1, carport.getNumberOfPosts(),"Stolper nedgraves 90 cm i jord"));
-        carport.getPartsList().add(newPartLine("Forstern", carport.getFrontSternLength(), 3, carport.getNumberOfFrontSterns(), "Sternbredder til forenden"));
-        carport.getPartsList().add(newPartLine("Bagstern", carport.getBackSternLength(), 3, carport.getNumberOfBackSterns(), "Sternbredder bagenden"));
-        carport.getPartsList().add(newPartLine("Sidestern", (int) Math.ceil(carport.getSideSternLength()), 3, carport.getNumberOfSideSterns(), "Sternbredder til siderne"));
+        carport.getPartsList().add(newPartLine("Forstern", carport.getFrontSternLength(), 3, carport.getNumberOfFrontSterns(), "Sternbrædder til forenden"));
+        carport.getPartsList().add(newPartLine("Bagstern", carport.getBackSternLength(), 3, carport.getNumberOfBackSterns(), "Sternbrædder til bagenden"));
+        carport.getPartsList().add(newPartLine("Sidestern", (int) Math.ceil(carport.getSideSternLength()), 3, carport.getNumberOfSideSterns(), "Sternbrædder til siderne"));
         carport.getPartsList().add(newPartLine("Spær", carport.getRafterLength(), 2, carport.getNumberOfRafters(), "Spær monteres på rem"));
         carport.getPartsList().add(newPartLine("Rem", carport.getPurlinLength(), 2, carport.getNumberOfPurlins(), "Remme monteres i toppen af stolper"));
         carport.getPartsList().add(newPartLineRoofing(carport.getDepth(), 4, carport.getWidth(), "Tagplader monteres på spær"));
