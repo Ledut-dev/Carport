@@ -46,12 +46,18 @@
             <label for="depth-input">Længde: </label>
             <input type="number" name="depth-input" id="depth-input" min="300" max="900" th:value="${session.inquiry.carport.depth}">
             <span> cm</span>
+            <br><br>
+
             <label for="width-input">Bredde: </label>
             <input type="number" name="width-input" id="width-input" min="250" max="700" th:value="${session.inquiry.carport.width}">
             <span> cm</span>
+            <br><br>
+
             <label for="height-input">Højde: </label>
             <input type="number" name="height-input" id="height-input" min="200" max="400" th:value="${session.inquiry.carport.height}">
             <span> cm</span>
+            <br><br>
+
             <button class="form-button" type="submit">Opdater</button>
         </form>
 
@@ -87,7 +93,7 @@
         <br>
 
         <div id="price" th:text="|Salgspris: ${#numbers.formatDecimal(session.inquiry.priceWithVat, 1, 'POINT', 2, 'COMMA')} kr.|"></div>
-        <div id="contribution-ratio" th:text="|Dækningsgrad: ${session.inquiry.contributionRatio}%|"></div>
+        <div id="contribution-ratio" th:text="|Dækningsgrad: ${#numbers.formatDecimal(session.inquiry.contributionRatio, 1, 'POINT', 2, 'COMMA')}%|"></div>
         <br>
 
         <form th:action="@{/order/{id}/send-offer(id=${session.inquiry.id})}" method="post"
