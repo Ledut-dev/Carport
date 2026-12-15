@@ -27,10 +27,10 @@ public class OrderMapper {
 
 		OrderWithDimensionsDTO orderWithDimensions = null;
 		String query = """
-				SELECT o.depth, o.width, o.height, o.status, o.order_date, o.price, o.suggested_price, 
+				SELECT o.depth, o.width, o.height, o.status, o.order_date, o.price, o.suggested_price,
 				       s.depth AS shed_depth, s.width_factor
 				FROM orders o
-				LEFT JOIN sheds s ON o.shed_id = s.id
+				LEFT JOIN sheds s ON s.order_id = o.id
 				WHERE o.id = ?
 				""";
 
@@ -69,11 +69,10 @@ public class OrderMapper {
 
 	//saveOrder called when creating a brand new order. Returns the orderId assigned to the newly generated order.
 	public int saveOrder(Order order) throws DatabaseException {
-		int shedId = 0;
 		if (order.getCarport().getShed() != null) {
-			shedId = saveShed(order.getCarport().getShed());
+			saveShed(order.getCarport().getShed(), order.getId());
 		}
-		int orderId = insertOrder(order, shedId);
+		int orderId = insertOrder(order);
 
 		saveOrderLines(orderId, order.getCarport());
 
@@ -81,12 +80,12 @@ public class OrderMapper {
 	}
 
 	//Private method called from saveOrder which inserts our Order into our order table.
-	private int insertOrder(Order order, int shedId) throws DatabaseException {
+	private int insertOrder(Order order) throws DatabaseException {
 		int orderId = 0;
 
 		String query = """
-				INSERT INTO orders (customer_id, width, height, depth, price, suggested_price, status, order_date, shed_id)
-				VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)
+				INSERT INTO orders (customer_id, width, height, depth, price, suggested_price, status, order_date)
+				VALUES(?, ?, ?, ?, ?, ?, ?, ?)
 				""";
 
 		try (Connection connection = connectionPool.getConnection();
@@ -99,7 +98,6 @@ public class OrderMapper {
 			stm.setDouble(6, order.getSuggestedPrice());
 			stm.setString(7, order.getStatus());
 			stm.setDate(8, Date.valueOf(order.getDate()));
-			stm.setInt(9, shedId);
 
 			stm.executeUpdate();
 			try (ResultSet rs = stm.getGeneratedKeys()) {
@@ -216,18 +214,19 @@ public class OrderMapper {
         }
     }
 
-	public int saveShed(Shed shed) throws DatabaseException {
+	public int saveShed(Shed shed, int orderId) throws DatabaseException {
 		int shedId = 0;
 
 		String query = """
-				INSERT INTO sheds (depth, width_factor)
-				VALUES(?, ?)
+				INSERT INTO sheds (depth, width_factor, order_id)
+				VALUES(?, ?, ?)
 				""";
 
 		try (Connection connection = connectionPool.getConnection();
 			 PreparedStatement stm = connection.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
 			stm.setInt(1, shed.getDepth());
 			stm.setDouble(2, shed.getWidthFactor());
+			stm.setDouble(3, orderId);
 
 			stm.executeUpdate();
 			try (ResultSet rs = stm.getGeneratedKeys()) {
