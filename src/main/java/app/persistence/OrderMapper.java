@@ -52,10 +52,6 @@ public class OrderMapper {
 
 					Order order = new Order(id, date, status, price, suggestedPrice);
 
-					//Couple of options on how to handle our carport width, height, and depth being in our orders table.
-					//1. we create our "base" carport as we're creating our order, directly in the OrderMapper
-					//2. We can have getOrderById() return the ResultSet/row itself, then construct both carport and order in our orderService.
-					//3. Current implementation - We have an OrderAndCarportDimensionsDTO, that returns our order as well as the needed width, height, and depth.
 					orderWithDimensions = new OrderWithDimensionsDTO(order, depth, width, height, shedDepth, shedWidthFactor);
 				}
 			}
