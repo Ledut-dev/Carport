@@ -83,17 +83,31 @@
     <div class="tab-content" id="tab-5" role="tabpanel">
         <h2 th:text="|Ordre ${session.inquiry.id}|"></h2>
 
-        <div class="customer-email" th:text="|E-mail: ${session.inquiry.customer.email}|"></div>
-        <div class="address" th:text="|Adresse: ${session.inquiry.customer.address}, ${session.inquiry.customer.zip}|"></div>
+        <div class="customer-email">
+            <strong>E-mail:</strong> <span th:text="${session.inquiry.customer.email}"></span>
+        </div>
+        <div class="address">
+            <strong>Adresse:</strong> <span th:text="|${session.inquiry.customer.address}, ${session.inquiry.customer.zip}|"></span>
+        </div>
         <br>
 
-        <div class="dimension" id="depth" th:text="|Længde: ${session.inquiry.carport.depth} cm|"></div>
-        <div class="dimension" id="width" th:text="|Bredde: ${session.inquiry.carport.width} cm|"></div>
-        <div class="dimension" id="height" th:text="|Højde: ${session.inquiry.carport.height} cm|"></div>
+        <div class="dimension" id="depth">
+            <strong>Længde:</strong> <span th:text="|${session.inquiry.carport.depth} cm|"></span>
+        </div>
+        <div class="dimension" id="width">
+            <strong>Bredde:</strong> <span th:text="|${session.inquiry.carport.width} cm|"></span>
+        </div>
+        <div class="dimension" id="height">
+            <strong>Højde:</strong> <span th:text="|${session.inquiry.carport.height} cm|"></span>
+        </div>
         <br>
 
-        <div id="price" th:text="|Salgspris: ${#numbers.formatDecimal(session.inquiry.priceWithVat, 1, 'POINT', 2, 'COMMA')} kr.|"></div>
-        <div id="contribution-ratio" th:text="|Dækningsgrad: ${#numbers.formatDecimal(session.inquiry.contributionRatio, 1, 'POINT', 2, 'COMMA')}%|"></div>
+        <div id="price">
+            <strong>Salgspris:</strong> <span th:text="|${#numbers.formatDecimal(session.inquiry.priceWithVat, 1, 'POINT', 2, 'COMMA')} kr.|"></span>
+        </div>
+        <div id="contribution-ratio">
+            <strong>Dækningsgrad:</strong> <span th:text="|${#numbers.formatDecimal(session.inquiry.contributionRatio, 1, 'POINT', 2, 'COMMA')} %|"></span>
+        </div>
         <br>
 
         <form th:action="@{/order/{id}/send-offer(id=${session.inquiry.id})}" method="post"
