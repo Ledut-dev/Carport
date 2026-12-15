@@ -1,6 +1,9 @@
 package app.services;
 
+import app.configuration.ThymeleafConfig;
 import app.entities.Carport;
+import app.entities.Illustration;
+import org.thymeleaf.context.Context;
 
 public class CarportBuilder {
 
@@ -11,6 +14,7 @@ public class CarportBuilder {
         // Add shed
         ShedBuilder sb = new ShedBuilder();
         carport.setShed(sb.buildShed(carport, shedDepth, shedWidthFactor));
+        carport.setSvgString(generateSvg(new Illustration(carport,500,500 )));
 
         return carport;
     }
@@ -28,7 +32,7 @@ public class CarportBuilder {
         carport.setFrontSternLength(width); // Front stern spans entire width of carport
         carport.setBackSternLength(carport.getRafterLength()); // Back stern is the same length as a rafter board
         carport.setSideSternLength(calcSideSternLength(carport));
-
+        carport.setSvgString(generateSvg(new Illustration(carport,500,500 )));
         return carport;
     }
 
@@ -83,5 +87,14 @@ public class CarportBuilder {
         double distance = carport.getDepth() - carport.getRafterDimensions()[0];
         int maxRafterDistance = carport.getMaxRafterDistance();
         return calcMaterialsInLine(distance, maxRafterDistance);
+    }
+
+    private String generateSvg(Illustration illustration) { //for thymeleaf to process the template and return a string the illustration needs to be available in the thyemeleaf Context, different from javalins context.
+
+        Context context = new Context();
+        context.setVariable("illustration", illustration);
+
+        return ThymeleafConfig.templateEngine()
+                .process("carportSvg", context);
     }
 }
