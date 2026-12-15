@@ -162,7 +162,7 @@ public class OrderMapper {
                 SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price, o.price, c.email, s.order_id
                 FROM orders o
                 JOIN customers c ON o.customer_id = c.id 
-                JOIN sheds s ON o.id = s.order_id
+                LEFT JOIN sheds s ON o.id = s.order_id
                 WHERE o.status = ?
                 ORDER BY o.order_date
                 """;
