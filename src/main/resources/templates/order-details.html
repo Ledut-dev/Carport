@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="/css/general-style.css">
     <link rel="stylesheet" href="/css/header-style.css">
 
-    <link rel="stylesheet" href="/css/nav-style.css">
     <link rel="stylesheet" href="/css/tab-box-style.css">
     <link rel="stylesheet" href="/css/table-style.css">
 
@@ -37,10 +36,19 @@
     <div class="tab-content active" id="tab-1" role="tabpanel">
         <h2>Kundeinfo</h2>
         <br>
-        <div class="customer-name" th:text="|Navn: ${session.inquiry.customer.name}|"></div>
-        <div class="address" th:text="|Adresse: ${session.inquiry.customer.address}, ${session.inquiry.customer.zip}|"></div>
-        <div class="customer-phone" th:text="|Tlf.: ${session.inquiry.customer.phone}|"></div>
-        <div class="customer-email" th:text="|E-mail: ${session.inquiry.customer.email}|"></div>
+        <div class="customer-info">
+            <strong>Navn</strong>
+            <p th:text="${session.inquiry.customer.name}"></p>
+        </div>
+        <div class="customer-info">
+            <strong>Adresse</strong><p th:text="|${session.inquiry.customer.address}, ${session.inquiry.customer.zip}|"></p>
+        </div>
+        <div class="customer-info">
+            <strong>Tlf.:</strong> <p th:text="${session.inquiry.customer.phone}"></p>
+        </div>
+        <div class="customer-info">
+            <strong>Email:</strong> <p th:text="${session.inquiry.customer.email}"></p>
+        </div>
     </div>
     <div th:if="${session.inquiry.customer} == null" th:text="|${error} Kundeinfo er ikke tilgængeligt|"></div>
 
@@ -89,30 +97,30 @@
     <div class="tab-content" id="tab-5" role="tabpanel">
         <h2 th:text="|Ordre ${session.inquiry.id}|"></h2>
 
-        <div class="customer-email">
-            <strong>E-mail:</strong> <span th:text="${session.inquiry.customer.email}"></span>
+        <div class="customer-info">
+            <strong>E-mail:</strong> <p th:text="${session.inquiry.customer.email}"></p>
         </div>
-        <div class="address">
-            <strong>Adresse:</strong> <span th:text="|${session.inquiry.customer.address}, ${session.inquiry.customer.zip}|"></span>
-        </div>
-        <br>
-
-        <div class="dimension" id="depth">
-            <strong>Længde:</strong> <span th:text="|${session.inquiry.carport.depth} cm|"></span>
-        </div>
-        <div class="dimension" id="width">
-            <strong>Bredde:</strong> <span th:text="|${session.inquiry.carport.width} cm|"></span>
-        </div>
-        <div class="dimension" id="height">
-            <strong>Højde:</strong> <span th:text="|${session.inquiry.carport.height} cm|"></span>
+        <div class="customer-info">
+            <strong>Adresse:</strong> <p th:text="|${session.inquiry.customer.address}, ${session.inquiry.customer.zip}|"></p>
         </div>
         <br>
 
-        <div id="price">
-            <strong>Salgspris:</strong> <span th:text="|${#numbers.formatDecimal(session.inquiry.priceWithVat, 1, 'POINT', 2, 'COMMA')} kr.|"></span>
+        <div class="customer-info" id="depth">
+            <strong>Længde:</strong> <p th:text="|${session.inquiry.carport.depth} cm|"></p>
         </div>
-        <div id="contribution-ratio">
-            <strong>Dækningsgrad:</strong> <span th:text="|${#numbers.formatDecimal(session.inquiry.contributionRatio, 1, 'POINT', 2, 'COMMA')} %|"></span>
+        <div class="customer-info" id="width">
+            <strong>Bredde:</strong> <p th:text="|${session.inquiry.carport.width} cm|"></p>
+        </div>
+        <div class="customer-info" id="height">
+            <strong>Højde:</strong> <p th:text="|${session.inquiry.carport.height} cm|"></p>
+        </div>
+        <br>
+
+        <div class="customer-info" id="price">
+            <strong>Salgspris:</strong> <p th:text="|${#numbers.formatDecimal(session.inquiry.priceWithVat, 1, 'POINT', 2, 'COMMA')} kr.|"></p>
+        </div>
+        <div class="customer-info" id="contribution-ratio">
+            <strong>Dækningsgrad:</strong> <p th:text="|${#numbers.formatDecimal(session.inquiry.contributionRatio, 1, 'POINT', 2, 'COMMA')} %|"></p>
         </div>
         <br>
 

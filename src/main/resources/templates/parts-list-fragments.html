@@ -37,8 +37,8 @@
                         th:text="${partline.material.width} + 'x' + ${partline.material.height} + ' ' + ${partline.material.type}">Vare Beskrivelse</p>
                 </td>
                 <td><p th:text="${partline.quantity}">Antal</p></td>
-                <td><p th:text="${partline.material.length}">Længde</p><span> cm</span></td>
-                <td><p th:text="${partline.intendedLength}">Tilsigtet længde</p><span> cm</span></td>
+                <td><p th:text="${partline.material.length}">Længde</p><p> cm</p></td>
+                <td><p th:text="${partline.intendedLength}">Tilsigtet længde</p><p> cm</p></td>
                 <td><p th:text="${partline.helpText}">Hjælpetekst</p></td>
                 <!--We might want to talk about how the partslist is presented, although currently it should *technically* be sorted already,
                 since our CarportService adds the individual PartLines sequentially, i.e. postMaterial, then sideSternMaterial, then ...-->

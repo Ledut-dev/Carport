@@ -9,7 +9,6 @@ body {
     grid-template-columns: minmax(0, 20%) minmax(0, 1fr) minmax(0, 20%);
 
     grid-template-areas: "left content right";
-
 }
 
 /* --------------- GENERAL TAGS---------- */
@@ -18,13 +17,16 @@ p {
     font-size: 1rem
 }
 h1 {
-    font-size: 2rem
+    font-size: 2rem;
+    margin-bottom: 1rem;
 }
 h2 {
-    font-size: 1.5rem
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
 }
 h3 {
-    font-size: 1.17rem
+    font-size: 1.17rem;
+    margin-bottom: 0.75rem;
 }
 a {
     color: inherit;
@@ -46,7 +48,28 @@ span {
         cursor: pointer;
         border: 2px solid var(--brand-blue);
 
-    background: var(--steel-blue);
+    background: color-mix(in srgb, var(--steel-blue) 50%, transparent);
+}
+.button-var-1 {
+    /*margin: 1em 1.5em 0 1.5em;*/
+
+    padding: 0.5em 1em;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 2px solid var(--moss-dark-brown);
+
+    background: color-mix(in srgb, var(--moss-dark-brown) 50%, transparent);
+}
+
+.button-var-3 {
+
+    background: color-mix(in srgb, var(--steel-blue) 20%, transparent);
+    color: var(--grey-70);
+}
+
+button:hover {
+    background-color: var(--off-white);
+    border-bottom: 3px solid var(--steel-blue);
 }
 
 /* --------------- INPUT ---------- */
@@ -97,4 +120,10 @@ td {}
     flex-direction: column;
     padding: 1em 1.5em 0 1.5em;
     align-items: flex-start;
+}
+
+.customer-info {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5em;
 }

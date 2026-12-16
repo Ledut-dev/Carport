@@ -5,22 +5,28 @@
     <title>Title</title>
     <link rel="stylesheet" href="/css/color.css">
     <link rel="stylesheet" href="/css/general-style.css">
-    <link rel="stylesheet" href="/css/order-form-style.css">
+    <link rel="stylesheet" href="/css/header-style.css">
 </head>
 <body>
 
 <div th:replace="~{header-fragments :: admin-header}"></div>
 
-<div class="login-box">
+<div class="wrapper">
 
-    <form class="login-form" action="/login" method="post">
+<div class="login-box" style="grid-area: content">
 
+    <form class="formula" action="/login" method="post">
+
+        <div class="form-option">
         <label for="medarbejderid">Username</label>
         <input type="text" name="medarbejderid" id="medarbejderid" placeholder="Medarbejder id" required>
+        </div>
+        <div class="form-option">
         <label for="password">Password</label>
         <input type="password" name="password" id="password" placeholder="Password" required>
+        </div>
 
-        <button type="submit">Login</button>
+        <button class="button" type="submit">Login</button>
 
     </form>
 
@@ -33,6 +39,7 @@
 
 
 
+</div>
 </div>
 
 </body>

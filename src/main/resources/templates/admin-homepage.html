@@ -5,35 +5,33 @@
     <title>Title</title>
     <link rel="stylesheet" href="/css/color.css">
     <link rel="stylesheet" href="/css/general-style.css">
-    <link rel="stylesheet" href="/css/nav-style.css">
+    <link rel="stylesheet" href="/css/header-style.css">
     <link rel="stylesheet" href="/css/admin-homepage-style.css">
 </head>
 <body>
 
 <div th:replace="~{header-fragments :: admin-header}"></div>
 
-<div class="wrapper" th:if="${session.currentAdmin == null}">Du er ikke logget ind</div> <!-- if session.admin== null  HTML is not viewed-->
+<div class="wrapper" th:if="${session.currentAdmin == null}">Du er ikke logget ind</div><!-- if session.admin== null  HTML is not viewed-->
 
-<div class="wrapper" th:if="${session.currentAdmin != null}"> <!-- only shows HTML if admin!=null, not a safety check but adjacent-->
+<div class="wrapper" th:if="${session.currentAdmin != null}"><!-- only shows HTML if admin!=null, not a safety check but adjacent-->
 
-<span th:text="${'Du er nu logget ind som: '+session.currentAdmin.name}"></span>
 
-<form method="GET" action="/change-user">
-    <button type="submit" title="Du bliver logget ud!">Skift bruger</button> <!-- debating whether to make this as a custom tooltip to get rid of browser delay, but for now I think it is out of scope -->
-</form>
-
-<div class="admin-options-container">
+    <div class="admin-options-container formula" style="grid-area: content">
 
         <form method="GET" action="/all-inquiries">
-            <button class="nav-option admin" id="option1" type="submit"> Oversigt over <strong>forespørgsler</strong>
+            <button class="button" id="option1" type="submit"> Oversigt over <strong>forespørgsler</strong>
             </button>
         </form>
-        <button class="nav-option admin" id="option2"> option2</button>
-        <button class="nav-option admin" id="option3"> option3</button>
-        <button class="nav-option admin" id="option4"> option4</button>
+        <button class="button button-var-3">Oversigt over tilbud</button>
+        <button class="button button-var-3">Oversigt over betalte ordrer</button>
+        <button class="button button-var-3">Oversigt over afsendte ordrer</button>
+        <button class="button button-var-3">Oversigt over afviste forespørgsler</button>
+        <button class="button button-var-3">Søg på kunde</button>
+        <button class="button button-var-3">Opret admin bruger</button>
 
 
-</div>
+    </div>
 
 
 </div>

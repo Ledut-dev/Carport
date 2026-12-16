@@ -70,6 +70,16 @@ button {
     /*margin: 0 auto;*/
     padding: 0 24px;
 }
+.header-admin {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "logo nav action-1 action-2";
+    align-items: center;
+    column-gap: 24px;
+    /* max-width: 1400px;*/
+    /*margin: 0 auto;*/
+    padding: 0 24px;
+}
 
 .logo {
     grid-area: logo;

@@ -141,11 +141,18 @@
 
 <div id="admin-header-fragment" th:fragment="admin-header">
 
-    <div class="header-main" id="admin-header">
+    <div class="header-admin" id="admin-header">
 
         <a class="logo" href="/public" aria-label="Forside">fog</a>
-        <a class="nav-link">Admin navn her</a>
-        <!-- th:text="${'Du er nu logget ind som: '+session.currentAdmin.name}" -->
+        <h3 th:if="${session.currentAdmin!= null}" th:text="${'Du er nu logget ind som: '+session.currentAdmin.name}"></h3>
+        <h3 th:if="${session.currentAdmin== null}">Velkommen</h3>
+        <form  action="/homepage" method="get" style="grid-area: action-1">
+            <button class="button-var-1" type="submit">Gå til forsiden</button>
+        </form>
+
+        <form method="GET" action="/change-user" style="grid-area: action-2">
+            <button class="button-var-1" type="submit" title="Du bliver logget ud!">Skift bruger</button>
+        </form>
     </div>
 
 </div>

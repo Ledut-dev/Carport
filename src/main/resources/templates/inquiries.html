@@ -6,10 +6,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="/css/color.css">
     <link rel="stylesheet" href="/css/general-style.css">
+    <link rel="stylesheet" href="/css/header-style.css">
     <link rel="stylesheet" href="/css/table-style.css">
 </head>
 <body>
-<table class="clickable-table" id="inquiries-table">
+
+<div th:replace="~{header-fragments :: admin-header}"></div>
+
+<div class="wrapper">
+
+<table class="clickable-table" id="inquiries-table" style="grid-area: content">
     <thead>
     <tr>
         <th scope="col">Bestillingsdato</th>
@@ -24,15 +30,15 @@
     </thead>
     <tbody>
     <tr th:each="order : ${ordersList}">
-        <td><span th:if="${order.orderDate != null}" th:text="${#temporals.format(order.orderDate, 'dd.MM.yyyy')}">Bestillingsdato</span>
+        <td><p th:if="${order.orderDate != null}" th:text="${#temporals.format(order.orderDate, 'dd.MM.yyyy')}">Bestillingsdato</p>
         </td>
-        <td><span th:if="${order.orderId != null}" th:text="${order.orderId}">Ordre-ID</span></td>
-        <td><span th:if="${order.getArea() != null}" th:utext="${order.getArea()} + ' m<sup>2</sup>'">Areal</span></td>
-        <td><span th:text="${order.hasShed} ? 'Ja' : 'Nej'">Skur</span></td>
-        <td><span th:if="${order.email != null}" th:text="${order.email}">Email</span></td>
-        <td><span th:if="${order.suggestedPrice != null}"
-                  th:text="${#numbers.formatDecimal(order.suggestedPriceWithVat, 1, 'POINT', 2, 'COMMA')} + ' kr.'">Prisforslag</span></td>
-        <td><span th:if="${order.price != null}" th:text="${#numbers.formatDecimal(order.priceWithVat, 1, 'POINT', 2, 'COMMA')} + ' kr.'">Pris</span></td>
+        <td><p th:if="${order.orderId != null}" th:text="${order.orderId}">Ordre-ID</p></td>
+        <td><p th:if="${order.getArea() != null}" th:utext="${order.getArea()} + ' m<sup>2</sup>'">Areal</p></td>
+        <td><p th:text="${order.hasShed} ? 'Ja' : 'Nej'">Skur</p></td>
+        <td><p th:if="${order.email != null}" th:text="${order.email}">Email</p></td>
+        <td><p th:if="${order.suggestedPrice != null}"
+                  th:text="${#numbers.formatDecimal(order.suggestedPriceWithVat, 1, 'POINT', 2, 'COMMA')} + ' kr.'">Prisforslag</p></td>
+        <td><p th:if="${order.price != null}" th:text="${#numbers.formatDecimal(order.priceWithVat, 1, 'POINT', 2, 'COMMA')} + ' kr.'">Pris</p></td>
         <td>
             <a th:href="@{/order-details/{id}(id=${order.orderId})}" aria-label="Gå til forespørgsel">
                 <span class="fa fa-external-link"></span>
@@ -50,5 +56,6 @@
     <p th:text="${errorMessage}"></p>
 </div>
 
+</div>
 </body>
 </html>
