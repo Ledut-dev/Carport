@@ -95,8 +95,8 @@ CREATE TABLE IF NOT EXISTS public.types_variants
 CREATE TABLE IF NOT EXISTS public.variants
 (
     id serial NOT NULL,
-    width integer NOT NULL,
-    height integer NOT NULL,
+    width double precision NOT NULL,
+    height double precision NOT NULL,
     CONSTRAINT variants_pkey PRIMARY KEY (width, height),
     CONSTRAINT variants_id_key UNIQUE (id)
 );
@@ -130,11 +130,10 @@ ALTER TABLE IF EXISTS public.orders
 
 
 ALTER TABLE IF EXISTS public.sheds
-    ADD FOREIGN KEY (order_id)
+    ADD CONSTRAINT sheds_order_id_fkey FOREIGN KEY (order_id)
         REFERENCES public.orders (id) MATCH SIMPLE
         ON UPDATE NO ACTION
-        ON DELETE NO ACTION
-        NOT VALID;
+        ON DELETE NO ACTION;
 
 
 ALTER TABLE IF EXISTS public.types_variants
@@ -163,11 +162,11 @@ VALUES ('Trykimprægneret stolpe'),  -- 1
        ('Tagplade');                -- 4
 
 INSERT INTO variants (width, height)
-VALUES (97, 97),    -- 1: Stolpe 97x97
-       (195, 45),   -- 2: Rem og spær 45x195
-       (200, 25),   -- 3: Stern 25x200
-       (1090, 19),  -- 4: Tagplade 19x1090
-       (100, 19);   -- 5: Beklædning 19x100
+VALUES (9.7, 9.7),    -- 1: Stolpe 97x97mm (in cm)
+       (19.5, 4.5),   -- 2: Rem og spær 45x195mm (in cm)
+       (20.0, 2.5),   -- 3: Stern 25x200mm (in cm)
+       (109.0, 1.9),  -- 4: Tagplade 19x1090mm (in cm)
+       (10.0, 1.9);   -- 5: Beklædning 19x100mm (in cm)
 
 INSERT INTO types_variants (type_id, variant_id)
 VALUES (1, 1),  -- 1: Stolpe 97x97

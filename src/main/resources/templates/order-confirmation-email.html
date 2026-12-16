@@ -11,8 +11,8 @@
 <h3>Nedenfor finder du styklisten for carporten</h3>
 <p th:replace="~{parts-list :: parts-list-table(inquiry=${inquiry})}"></p>
 
-<p>Illustration:</p>
-<!--<p th:text="${inquiry.illustration}"></p>-->
+<p><strong>Illustration:</strong></p>
+<div th:utext="${inquiry.carport.svgString}"></div>
 
 <p th:replace="~{fragments :: contact-info}">Kontaktinformation</p>
 
