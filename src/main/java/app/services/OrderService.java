@@ -123,9 +123,9 @@ public class OrderService {
 		CarportService carportService = new CarportService(connectionPool);
 		Carport carport = carportService.createCarport(inputDepth, inputWidth, inputHeight);
 		inquiry.setCarport(carport);
-		double newTotalCost = inquiry.getCarport().getTotalCost() / (1 - 0.35);
-		inquiry.setSuggestedPrice(newTotalCost);
-		orderMapper.updateOrderSuggestedPrice(inquiry.getId(), newTotalCost);
+		double newSuggestedPrice = inquiry.getCarport().getTotalCost() / (1 - 0.35);
+		inquiry.setSuggestedPrice(newSuggestedPrice);
+		orderMapper.updateOrderSuggestedPrice(inquiry.getId(), newSuggestedPrice);
 		orderMapper.updateOrderDimensions(inquiry.getId(), inputDepth, inputWidth, inputHeight);
 		orderMapper.updateOrderlines(inquiry);
 		return inquiry;

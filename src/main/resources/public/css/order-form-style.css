@@ -73,8 +73,7 @@ At the moment, EVERY field is required, so potentially not relevant*/
 
 /* Maybe another stylesheet for error messages */
 /* display:none by default so that the error is hidden */
-.pattern-error,
-.range-error {
+.pattern-error, .range-error {
     display: none;
     color: #d32f2f;
     font-size: 0.82rem;

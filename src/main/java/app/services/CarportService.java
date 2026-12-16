@@ -124,10 +124,7 @@ public class CarportService {
 			}
 		}
 
-		int quantity = width/optimal.getLength();
-		if(quantity < 1){
-			quantity++;
-		}
+		int quantity = width/optimal.getWidth();
 
 		return new PartLine("Tagplade", optimal, quantity, helpText, length);
 	}
