@@ -1,0 +1,65 @@
+.tab-box {
+    max-width: 80%; /*OBS should be responsive*/
+    overflow: hidden;
+}
+
+.nav-option {
+    flex: 1;
+    padding: 12px 16px;
+    border: none;
+    background: transparent;
+    font-size: 15px;
+    color: var(--dark-blue);
+}
+
+.nav-option.active {
+    background: var(--off-white);
+    color: var(--dark-blue);
+    border-bottom: 3px solid var(--brand-blue);
+}
+
+.tab-content {
+    display: none; /*shows nothing unless class 'active'*/
+    padding: 12px 16px;
+    background: var(--off-white);
+}
+
+.tab-content.active {
+    display: block;
+}
+
+#parts-list-content {
+    display: grid;
+    grid-template-areas:
+        "a a a a"
+        "b b c c";
+    justify-content: center;
+
+
+
+    #suggested-price-box {
+        /* Remove arrows from number input field */
+        /* Chrome, Safari, Edge, Opera */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        /* Firefox */
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        input {
+            font-size: 1rem;
+        }
+    }
+}
+
+#parts-list-table{
+    grid-area: a;
+}
+
+#parts-list-pricing{
+    grid-area: c;
+}

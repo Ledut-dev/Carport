@@ -1,0 +1,14 @@
+.admin-options-container {
+    /*border: 1px solid var(--brand-blue);*/
+    /*display: grid;*/
+
+    /*grid-template-columns: 1fr 1fr 1fr;*/
+    /*grid-template-rows: 1fr 1fr 1fr;*/
+
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: fit-content;
+}
+
