@@ -27,9 +27,18 @@ public class OrderCustomerDimensionsDTO {
 	}
 
 	// === Methods ===
-	public int getArea() {
-		return width * depth;
+	public double getArea() {
+		return (width * depth) * 0.0001;
 	}
+
+    public double getPriceWithVat(){
+        return this.price * 1.25;
+    }
+
+    public double getSuggestedPriceWithVat(){
+        return this.suggestedPrice * 1.25;
+    }
+
 
 	// === Getters/setters ===
 

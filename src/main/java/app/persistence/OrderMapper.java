@@ -27,10 +27,10 @@ public class OrderMapper {
 
 		OrderWithDimensionsDTO orderWithDimensions = null;
 		String query = """
-				SELECT o.depth, o.width, o.height, o.status, o.order_date, o.price, o.suggested_price, 
+				SELECT o.depth, o.width, o.height, o.status, o.order_date, o.price, o.suggested_price,
 				       s.depth AS shed_depth, s.width_factor
 				FROM orders o
-				LEFT JOIN sheds s ON o.shed_id = s.id
+				LEFT JOIN sheds s ON s.order_id = o.id
 				WHERE o.id = ?
 				""";
 
@@ -52,10 +52,6 @@ public class OrderMapper {
 
 					Order order = new Order(id, date, status, price, suggestedPrice);
 
-					//Couple of options on how to handle our carport width, height, and depth being in our orders table.
-					//1. we create our "base" carport as we're creating our order, directly in the OrderMapper
-					//2. We can have getOrderById() return the ResultSet/row itself, then construct both carport and order in our orderService.
-					//3. Current implementation - We have an OrderAndCarportDimensionsDTO, that returns our order as well as the needed width, height, and depth.
 					orderWithDimensions = new OrderWithDimensionsDTO(order, depth, width, height, shedDepth, shedWidthFactor);
 				}
 			}
@@ -69,11 +65,10 @@ public class OrderMapper {
 
 	//saveOrder called when creating a brand new order. Returns the orderId assigned to the newly generated order.
 	public int saveOrder(Order order) throws DatabaseException {
-		int shedId = 0;
 		if (order.getCarport().getShed() != null) {
-			shedId = saveShed(order.getCarport().getShed());
+			saveShed(order);
 		}
-		int orderId = insertOrder(order, shedId);
+		int orderId = insertOrder(order);
 
 		saveOrderLines(orderId, order.getCarport());
 
@@ -81,12 +76,12 @@ public class OrderMapper {
 	}
 
 	//Private method called from saveOrder which inserts our Order into our order table.
-	private int insertOrder(Order order, int shedId) throws DatabaseException {
+	private int insertOrder(Order order) throws DatabaseException {
 		int orderId = 0;
 
 		String query = """
-				INSERT INTO orders (customer_id, width, height, depth, price, suggested_price, status, order_date, shed_id)
-				VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)
+				INSERT INTO orders (customer_id, width, height, depth, price, suggested_price, status, order_date)
+				VALUES(?, ?, ?, ?, ?, ?, ?, ?)
 				""";
 
 		try (Connection connection = connectionPool.getConnection();
@@ -97,9 +92,8 @@ public class OrderMapper {
 			stm.setInt(4, order.getCarport().getDepth());
 			stm.setDouble(5, order.getPrice());
 			stm.setDouble(6, order.getSuggestedPrice());
-			stm.setString(7, order.getStatus());
+			stm.setString(7, order.getStatus().toLowerCase());
 			stm.setDate(8, Date.valueOf(order.getDate()));
-			stm.setInt(9, shedId);
 
 			stm.executeUpdate();
 			try (ResultSet rs = stm.getGeneratedKeys()) {
@@ -164,9 +158,10 @@ public class OrderMapper {
     public List<OrderCustomerDimensionsDTO> getOrderSummariesByStatus (OrderStatus orderStatus) throws DatabaseException{
         List <OrderCustomerDimensionsDTO> allOrdersByStatus = new ArrayList<>();
         String query= """                                                           
-                SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price, o.price, c.email, o.shed_id
+                SELECT o.id, o.customer_id, o.order_date, o.width, o.depth, o.suggested_price, o.price, c.email, s.order_id
                 FROM orders o
                 JOIN customers c ON o.customer_id = c.id 
+                LEFT JOIN sheds s ON o.id = s.order_id
                 WHERE o.status = ?
                 ORDER BY o.order_date
                 """;
@@ -185,7 +180,7 @@ public class OrderMapper {
 					double price = rs.getDouble("price");
 					int customerId = rs.getInt("customer_id");
 					String email = rs.getString("email");
-					boolean hasShed = rs.getInt("shed_id") > 0;
+					boolean hasShed = rs.getInt("order_id") > 0;
 
 					OrderCustomerDimensionsDTO orderCustomerDimensionsDTO = new OrderCustomerDimensionsDTO(orderId, orderDate, suggestedPrice, price, width, depth, customerId, email, hasShed);
 
@@ -216,18 +211,19 @@ public class OrderMapper {
         }
     }
 
-	public int saveShed(Shed shed) throws DatabaseException {
+	public int saveShed(Order order) throws DatabaseException {
 		int shedId = 0;
 
 		String query = """
-				INSERT INTO sheds (depth, width_factor)
-				VALUES(?, ?)
+				INSERT INTO sheds (depth, width_factor, order_id)
+				VALUES(?, ?, ?)
 				""";
 
 		try (Connection connection = connectionPool.getConnection();
 			 PreparedStatement stm = connection.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
-			stm.setInt(1, shed.getDepth());
-			stm.setDouble(2, shed.getWidthFactor());
+			stm.setInt(1, order.getCarport().getShed().getDepth());
+			stm.setDouble(2, order.getCarport().getShed().getWidthFactor());
+			stm.setInt(3, order.getId());
 
 			stm.executeUpdate();
 			try (ResultSet rs = stm.getGeneratedKeys()) {
@@ -271,6 +267,23 @@ public class OrderMapper {
 		try (Connection connection = connectionPool.getConnection();
 			 PreparedStatement stm = connection.prepareStatement(query)) {
 			stm.setDouble(1, price);
+			stm.setInt(2, id);
+			stm.executeUpdate();
+		} catch (SQLException e) {
+			logger.error(e.getMessage());
+			throw new DatabaseException("Fejl ved opdatering af ordre.");
+		}
+	}
+
+	public void updateOrderSuggestedPrice(int id, double suggestedPrice) throws DatabaseException {
+		String query = """
+                UPDATE orders
+                SET suggested_price = ?
+                WHERE id = ?;""";
+
+		try (Connection connection = connectionPool.getConnection();
+			 PreparedStatement stm = connection.prepareStatement(query)) {
+			stm.setDouble(1, suggestedPrice);
 			stm.setInt(2, id);
 			stm.executeUpdate();
 		} catch (SQLException e) {

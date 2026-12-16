@@ -2,19 +2,17 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="/css/color.css">
-    <link rel="stylesheet" href="/css/general-style.css">
 </head>
 <body>
 
 <h1 th:text="|Hej ${inquiry.customer.name}!|">Kundenavn</h1>
-<h2 th:text="|Din betaling på ordre ${inquiry.id} er modtaget|">Infotext</h2>
+<h2 th:text="|Din betaling på ordre #${inquiry.id} er modtaget|">Infotext</h2>
 
 <h3>Nedenfor finder du styklisten for carporten</h3>
 <p th:replace="~{parts-list-fragments :: parts-list-table(inquiry=${inquiry})}"></p>
 
-<p>Illustration:</p>
-<!--<p th:text="${inquiry.illustration}"></p>-->
+<p><strong>Illustration:</strong></p>
+<div th:utext="${inquiry.carport.svgString}"></div>
 
 <p th:replace="~{fragments :: contact-info}">Kontaktinformation</p>
 

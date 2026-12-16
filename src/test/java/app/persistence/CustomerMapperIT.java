@@ -2,10 +2,7 @@ package app.persistence;
 
 import app.entities.Customer;
 import app.exceptions.DatabaseException;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -65,10 +62,6 @@ class CustomerMapperIT {
         }
     }
 
-    @AfterAll
-    static void tearDown() {
-        if (connectionPool != null) connectionPool.close();
-    }
 
     @ParameterizedTest
     @CsvSource({
