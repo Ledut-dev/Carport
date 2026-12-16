@@ -12,9 +12,11 @@
 
 <div th:replace="~{header-fragments :: admin-header}"></div>
 
-<div class="wrapper" th:if="${session.currentAdmin == null}">Du er ikke logget ind</div><!-- if session.admin== null  HTML is not viewed-->
+<div class="wrapper" th:if="${session.currentAdmin == null}">Du er ikke logget ind</div>
+<!-- if session.admin== null  HTML is not viewed-->
 
-<div class="wrapper" th:if="${session.currentAdmin != null}"><!-- only shows HTML if admin!=null, not a safety check but adjacent-->
+<div class="wrapper" th:if="${session.currentAdmin != null}">
+    <!-- only shows HTML if admin!=null, not a safety check but adjacent-->
 
 
     <div class="admin-options-container formula" style="grid-area: content">
@@ -30,9 +32,7 @@
         <button class="button button-var-3">Søg på kunde</button>
         <button class="button button-var-3">Opret admin bruger</button>
 
-
     </div>
-
 
 </div>
 </body>

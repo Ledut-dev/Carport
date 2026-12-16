@@ -13,33 +13,29 @@
 
 <div class="wrapper">
 
-<div class="login-box" style="grid-area: content">
+    <div class="login-box" style="grid-area: content">
 
-    <form class="formula" action="/login" method="post">
+        <form class="formula" action="/login" method="post">
 
-        <div class="form-option">
-        <label for="medarbejderid">Username</label>
-        <input type="text" name="medarbejderid" id="medarbejderid" placeholder="Medarbejder id" required>
+            <div class="form-option">
+                <label for="medarbejderid">Username</label>
+                <input type="text" name="medarbejderid" id="medarbejderid" placeholder="Medarbejder id" required>
+            </div>
+            <div class="form-option">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" placeholder="Password" required>
+            </div>
+
+            <button class="button" type="submit">Login</button>
+
+        </form>
+
+
+        <div class="login-error" th:if="${errorMessage != null}">
+            <span th:text="${errorMessage}">ErrorMessage</span>
         </div>
-        <div class="form-option">
-        <label for="password">Password</label>
-        <input type="password" name="password" id="password" placeholder="Password" required>
-        </div>
 
-        <button class="button" type="submit">Login</button>
-
-    </form>
-
-
-    <div class="login-error" th:if="${errorMessage != null}">
-        <span th:text="${errorMessage}">ErrorMessage</span>
     </div>
-
-
-
-
-
-</div>
 </div>
 
 </body>

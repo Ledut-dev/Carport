@@ -15,46 +15,50 @@
 
 <div class="wrapper">
 
-<table class="clickable-table" id="inquiries-table" style="grid-area: content">
-    <thead>
-    <tr>
-        <th scope="col">Bestillingsdato</th>
-        <th scope="col">Ordre-ID</th>
-        <th scope="col">Areal</th>
-        <th scope="col">Skur</th>
-        <th scope="col">Kunde e-mail</th>
-        <th scope="col">Prisforslag</th>
-        <th scope="col">Pris</th>
-        <th scope="col">Gå til forespørgsel</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="order : ${ordersList}">
-        <td><p th:if="${order.orderDate != null}" th:text="${#temporals.format(order.orderDate, 'dd.MM.yyyy')}">Bestillingsdato</p>
-        </td>
-        <td><p th:if="${order.orderId != null}" th:text="${order.orderId}">Ordre-ID</p></td>
-        <td><p th:if="${order.getArea() != null}" th:utext="${order.getArea()} + ' m<sup>2</sup>'">Areal</p></td>
-        <td><p th:text="${order.hasShed} ? 'Ja' : 'Nej'">Skur</p></td>
-        <td><p th:if="${order.email != null}" th:text="${order.email}">Email</p></td>
-        <td><p th:if="${order.suggestedPrice != null}"
-                  th:text="${#numbers.formatDecimal(order.suggestedPriceWithVat, 1, 'POINT', 2, 'COMMA')} + ' kr.'">Prisforslag</p></td>
-        <td><p th:if="${order.price != null}" th:text="${#numbers.formatDecimal(order.priceWithVat, 1, 'POINT', 2, 'COMMA')} + ' kr.'">Pris</p></td>
-        <td>
-            <a th:href="@{/order-details/{id}(id=${order.orderId})}" aria-label="Gå til forespørgsel">
-                <span class="fa fa-external-link"></span>
-            </a>
-        </td>
-    </tr>
-    </tbody>
-</table>
+    <table class="clickable-table" id="inquiries-table" style="grid-area: content">
+        <thead>
+        <tr>
+            <th scope="col">Bestillingsdato</th>
+            <th scope="col">Ordre-ID</th>
+            <th scope="col">Areal</th>
+            <th scope="col">Skur</th>
+            <th scope="col">Kunde e-mail</th>
+            <th scope="col">Prisforslag</th>
+            <th scope="col">Pris</th>
+            <th scope="col">Gå til forespørgsel</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order : ${ordersList}">
+            <td><p th:if="${order.orderDate != null}" th:text="${#temporals.format(order.orderDate, 'dd.MM.yyyy')}">
+                Bestillingsdato</p>
+            </td>
+            <td><p th:if="${order.orderId != null}" th:text="${order.orderId}">Ordre-ID</p></td>
+            <td><p th:if="${order.getArea() != null}" th:utext="${order.getArea()} + ' m<sup>2</sup>'">Areal</p></td>
+            <td><p th:text="${order.hasShed} ? 'Ja' : 'Nej'">Skur</p></td>
+            <td><p th:if="${order.email != null}" th:text="${order.email}">Email</p></td>
+            <td><p th:if="${order.suggestedPrice != null}"
+                   th:text="${#numbers.formatDecimal(order.suggestedPriceWithVat, 1, 'POINT', 2, 'COMMA')} + ' kr.'">
+                Prisforslag</p></td>
+            <td><p th:if="${order.price != null}"
+                   th:text="${#numbers.formatDecimal(order.priceWithVat, 1, 'POINT', 2, 'COMMA')} + ' kr.'">Pris</p>
+            </td>
+            <td>
+                <a th:href="@{/order-details/{id}(id=${order.orderId})}" aria-label="Gå til forespørgsel">
+                    <span class="fa fa-external-link"></span>
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
 
-<div class="empty-list-information" th:if="${ordersList.isEmpty()}">
-    <p>Alle ordrer er behandlet</p>
-</div>
+    <div class="empty-list-information" th:if="${ordersList.isEmpty()}">
+        <p>Alle ordrer er behandlet</p>
+    </div>
 
-<div class="empty-list-information" th:if="${errorMessage != null and !errorMessage.isEmpty()}">
-    <p th:text="${errorMessage}"></p>
-</div>
+    <div class="empty-list-information" th:if="${errorMessage != null and !errorMessage.isEmpty()}">
+        <p th:text="${errorMessage}"></p>
+    </div>
 
 </div>
 </body>
