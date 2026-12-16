@@ -1,0 +1,13 @@
+.customer-info {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5em;
+}
+
+.tab-2-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+            "a a"
+"b c";
+}

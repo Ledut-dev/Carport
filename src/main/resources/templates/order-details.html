@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="/css/color.css">
     <link rel="stylesheet" href="/css/general-style.css">
     <link rel="stylesheet" href="/css/header-style.css">
+    <link rel="stylesheet" href="/css/order-details-style.css">
 
     <link rel="stylesheet" href="/css/tab-box-style.css">
     <link rel="stylesheet" href="/css/table-style.css">
@@ -18,124 +19,146 @@
 
 <div class="wrapper">
 
-<div class="tab-box" style="grid-area: content">
+    <div class="tab-box" style="grid-area: content">
 
-    <!-- role = screenreader info
-    aria : accecible rich internet aplications
-    aria-selected = sscreenreader info, screenreader cannot read classnames
-    data-tab : custom attribute, JavaScript(fx.) gets it via .tab -->
+        <!-- role = screenreader info
+        aria : accecible rich internet aplications
+        aria-selected = sscreenreader info, screenreader cannot read classnames
+        data-tab : custom attribute, JavaScript(fx.) gets it via .tab -->
 
-    <div class="tab-buttons" role="tablist">
-        <button class="nav-option active" role="tab" aria-selected="true" data-tab="tab-1">Kunde</button>
-        <button class="nav-option" role="tab" aria-selected="false" data-tab="tab-2">Dimensioner</button>
-        <button class="nav-option" role="tab" aria-selected="false" data-tab="tab-3">Stykliste</button>
-        <button class="nav-option" role="tab" aria-selected="false" data-tab="tab-4">Illustration</button>
-        <button class="nav-option" role="tab" aria-selected="false" data-tab="tab-5">Resumé</button>
-    </div>
-
-    <div class="tab-content active" id="tab-1" role="tabpanel">
-        <h2>Kundeinfo</h2>
-        <br>
-        <div class="customer-info">
-            <strong>Navn</strong>
-            <p th:text="${session.inquiry.customer.name}"></p>
+        <div class="tab-buttons" role="tablist">
+            <button class="nav-option active" role="tab" aria-selected="true" data-tab="tab-1">Kunde</button>
+            <button class="nav-option" role="tab" aria-selected="false" data-tab="tab-2">Dimensioner</button>
+            <button class="nav-option" role="tab" aria-selected="false" data-tab="tab-3">Stykliste</button>
+            <button class="nav-option" role="tab" aria-selected="false" data-tab="tab-4">Illustration</button>
+            <button class="nav-option" role="tab" aria-selected="false" data-tab="tab-5">Resumé</button>
         </div>
-        <div class="customer-info">
-            <strong>Adresse</strong><p th:text="|${session.inquiry.customer.address}, ${session.inquiry.customer.zip}|"></p>
-        </div>
-        <div class="customer-info">
-            <strong>Tlf.:</strong> <p th:text="${session.inquiry.customer.phone}"></p>
-        </div>
-        <div class="customer-info">
-            <strong>Email:</strong> <p th:text="${session.inquiry.customer.email}"></p>
-        </div>
-    </div>
-    <div th:if="${session.inquiry.customer} == null" th:text="|${error} Kundeinfo er ikke tilgængeligt|"></div>
 
-    <div class="tab-content" id="tab-2" role="tabpanel">
-        <h2>Dimensioner</h2>
-        <br>
-
-        <form action="/update-dimensions" method="post">
-            <div class="input-with-unit">
-            <label for="depth-input">Længde: </label>
-            <input type="number" name="depth-input" id="depth-input" min="300" max="900" th:value="${session.inquiry.carport.depth}">
-            <p> cm</p>
+        <div class="tab-content active" id="tab-1" role="tabpanel">
+            <h2>Kundeinfo</h2>
+            <br>
+            <div class="customer-info">
+                <strong>Navn</strong>
+                <p th:text="${session.inquiry.customer.name}"></p>
             </div>
-            <div class="input-with-unit">
-            <label for="width-input">Bredde: </label>
-            <input type="number" name="width-input" id="width-input" min="250" max="700" th:value="${session.inquiry.carport.width}">
-            <p> cm</p>
+            <div class="customer-info">
+                <strong>Adresse</strong>
+                <p th:text="|${session.inquiry.customer.address}, ${session.inquiry.customer.zip}|"></p>
             </div>
-                <div class="input-with-unit">
-            <label for="height-input">Højde: </label>
-            <input type="number" name="height-input" id="height-input" min="200" max="400" th:value="${session.inquiry.carport.height}">
-            <p> cm</p>
+            <div class="customer-info">
+                <strong>Tlf.:</strong>
+                <p th:text="${session.inquiry.customer.phone}"></p>
+            </div>
+            <div class="customer-info">
+                <strong>Email:</strong>
+                <p th:text="${session.inquiry.customer.email}"></p>
+            </div>
+        </div>
+        <div th:if="${session.inquiry.customer} == null" th:text="|${error} Kundeinfo er ikke tilgængeligt|"></div>
+
+        <div class="tab-content" id="tab-2" role="tabpanel">
+            <div class="tab-2-grid">
+                <h2 style="grid-area: a">Dimensioner</h2>
+
+                <form action="/update-dimensions" method="post" style="grid-area: b">
+                    <div class="input-with-unit">
+                        <label for="depth-input">Længde: </label>
+                        <input type="number" name="depth-input" id="depth-input" min="300" max="900"
+                               th:value="${session.inquiry.carport.depth}">
+                        <p> cm</p>
+                    </div>
+                    <div class="input-with-unit">
+                        <label for="width-input">Bredde: </label>
+                        <input type="number" name="width-input" id="width-input" min="250" max="700"
+                               th:value="${session.inquiry.carport.width}">
+                        <p> cm</p>
+                    </div>
+                    <div class="input-with-unit">
+                        <label for="height-input">Højde: </label>
+                        <input type="number" name="height-input" id="height-input" min="200" max="400"
+                               th:value="${session.inquiry.carport.height}">
+                        <p> cm</p>
+                    </div>
+                    <button class="button no-margin" type="submit">Opdater</button>
+                </form>
+
+                <div style="grid-area: c">
+
+                    <div th:unless="${session.inquiry.carport.shed} == null"
+                         th:text="|Skur længde: ${session.inquiry.carport.shedDepth} cm|"></div>
+                    <div th:unless="${session.inquiry.carport.shed} == null"
+                         th:text="|Skur bredde: ${session.inquiry.carport.shedWidth} cm|"></div>
+                    <br>
+
+                    <!-- Don't know why the compiler is unhappy with line 48. It seems to work fine-->
+                    <div class="dimension" th:utext="|Areal: ${session.inquiry.carport.getArea()} m<sup>2</sup>|"></div>
+
+                    <div th:if="${session.inquiry} == null" th:text="|${error} Mål er ikke tilgængelige.|"></div>
+                    <div class=error-message th:unless="${errorMessage} == null"
+                         th:text="|${errorMessage} Ændringer kunne ikke gemmes.|"></div>
+
                 </div>
-            <button class="form-button" type="submit">Opdater</button>
-        </form>
+            </div>
+        </div>
 
-        <div th:unless="${session.inquiry.carport.shed} == null" th:text="|Skur længde: ${session.inquiry.carport.shedDepth} cm|"></div>
-        <div th:unless="${session.inquiry.carport.shed} == null" th:text="|Skur bredde: ${session.inquiry.carport.shedWidth} cm|"></div>
-        <br>
+        <div class="tab-content" id="tab-3" role="tabpanel">
+            <div th:insert="~{parts-list-fragments :: parts-list-content(inquiry=${session.inquiry})}">
 
-        <!-- Don't know why the compiler is unhappy with line 48. It seems to work fine-->
-        <div class="dimension" th:utext="|Areal: ${session.inquiry.carport.getArea()} m<sup>2</sup>|"></div>
+            </div>
+        </div>
+        <div class="tab-content" id="tab-4" role="tabpanel">
+            <h2>Illustration</h2>
+            <div th:replace="~{carportSvg :: carportSvg}"></div>
+        </div>
+        <div class="tab-content" id="tab-5" role="tabpanel">
+            <h2 th:text="|Ordre ${session.inquiry.id}|"></h2>
 
-        <div th:if="${session.inquiry} == null" th:text="|${error} Mål er ikke tilgængelige.|"></div>
-        <div th:unless="${errorMessage} == null" th:text="|${errorMessage} Ændringer kunne ikke gemmes.|"></div>
-    </div>
-    <div class="tab-content" id="tab-3" role="tabpanel">
-        <div th:insert="~{parts-list-fragments :: parts-list-content(inquiry=${session.inquiry})}">
+            <div class="customer-info">
+                <strong>E-mail:</strong>
+                <p th:text="${session.inquiry.customer.email}"></p>
+            </div>
+            <div class="customer-info">
+                <strong>Adresse:</strong>
+                <p th:text="|${session.inquiry.customer.address}, ${session.inquiry.customer.zip}|"></p>
+            </div>
+            <br>
 
+            <div class="customer-info" id="depth">
+                <strong>Længde:</strong>
+                <p th:text="|${session.inquiry.carport.depth} cm|"></p>
+            </div>
+            <div class="customer-info" id="width">
+                <strong>Bredde:</strong>
+                <p th:text="|${session.inquiry.carport.width} cm|"></p>
+            </div>
+            <div class="customer-info" id="height">
+                <strong>Højde:</strong>
+                <p th:text="|${session.inquiry.carport.height} cm|"></p>
+            </div>
+            <br>
+
+            <div class="customer-info" id="price">
+                <strong>Salgspris:</strong>
+                <p th:text="|${#numbers.formatDecimal(session.inquiry.priceWithVat, 1, 'POINT', 2, 'COMMA')} kr.|"></p>
+            </div>
+            <div class="customer-info" id="contribution-ratio">
+                <strong>Dækningsgrad:</strong>
+                <p th:text="|${#numbers.formatDecimal(session.inquiry.contributionRatio, 1, 'POINT', 2, 'COMMA')} %|"></p>
+            </div>
+            <br>
+
+            <form th:action="@{/order/{id}/send-offer(id=${session.inquiry.id})}" method="post"
+                  th:if="${session.inquiry.status == 'INQUIRY'}">
+                <button class="button" type="submit">Send tilbud</button>
+            </form>
+
+            <p th:if="${session.inquiry.status == 'OFFERED'}">Tilbud er afsendt.</p>
+
+            <p th:if="${session.inquiry.status == 'PAID'}">Tilbud er accepteret of betalt.</p>
+
+            <p class=error-message th:if="${error != null}" th:text="|${error} Tilbud kunne ikke sendes.|"></p>
         </div>
     </div>
-    <div class="tab-content" id="tab-4" role="tabpanel">
-        <h2>Illustration</h2>
-       <div th:replace="~{carportSvg :: carportSvg}"></div>
-    </div>
-    <div class="tab-content" id="tab-5" role="tabpanel">
-        <h2 th:text="|Ordre ${session.inquiry.id}|"></h2>
-
-        <div class="customer-info">
-            <strong>E-mail:</strong> <p th:text="${session.inquiry.customer.email}"></p>
-        </div>
-        <div class="customer-info">
-            <strong>Adresse:</strong> <p th:text="|${session.inquiry.customer.address}, ${session.inquiry.customer.zip}|"></p>
-        </div>
-        <br>
-
-        <div class="customer-info" id="depth">
-            <strong>Længde:</strong> <p th:text="|${session.inquiry.carport.depth} cm|"></p>
-        </div>
-        <div class="customer-info" id="width">
-            <strong>Bredde:</strong> <p th:text="|${session.inquiry.carport.width} cm|"></p>
-        </div>
-        <div class="customer-info" id="height">
-            <strong>Højde:</strong> <p th:text="|${session.inquiry.carport.height} cm|"></p>
-        </div>
-        <br>
-
-        <div class="customer-info" id="price">
-            <strong>Salgspris:</strong> <p th:text="|${#numbers.formatDecimal(session.inquiry.priceWithVat, 1, 'POINT', 2, 'COMMA')} kr.|"></p>
-        </div>
-        <div class="customer-info" id="contribution-ratio">
-            <strong>Dækningsgrad:</strong> <p th:text="|${#numbers.formatDecimal(session.inquiry.contributionRatio, 1, 'POINT', 2, 'COMMA')} %|"></p>
-        </div>
-        <br>
-
-        <form th:action="@{/order/{id}/send-offer(id=${session.inquiry.id})}" method="post"
-              th:if="${session.inquiry.status == 'INQUIRY'}">
-            <button type="submit">Send tilbud</button>
-        </form>
-
-        <p th:if="${session.inquiry.status == 'OFFERED'}">Tilbud er afsendt.</p>
-
-        <p th:if="${session.inquiry.status == 'PAID'}">Tilbud er accepteret of betalt.</p>
-
-        <p th:if="${error != null}" th:text="|${error} Tilbud kunne ikke sendes.|"></p>
-    </div>
-</div>
 
 </div>
 

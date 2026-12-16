@@ -23,6 +23,12 @@
     border: 1px solid var(--brand-blue);
 }
 
+.nav-option:hover {
+    color: var(--brand-blue);
+    background-color: var(--steel-blue);
+    border-bottom: 3px solid var(--brand-blue);
+}
+
 .nav-option.active {
     background: var(--off-white);
     color: var(--dark-blue);

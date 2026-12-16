@@ -3,7 +3,8 @@ body {
     color: var(--night-black);
     background: var(--off-white);
 }
-.wrapper{
+
+.wrapper {
     margin-top: 10vh;
     display: grid;
     grid-template-columns: minmax(0, 20%) minmax(0, 1fr) minmax(0, 20%);
@@ -16,18 +17,22 @@ body {
 p {
     font-size: 1rem
 }
+
 h1 {
     font-size: 2rem;
     margin-bottom: 1rem;
 }
+
 h2 {
     font-size: 1.5rem;
     margin-bottom: 0.75rem;
 }
+
 h3 {
     font-size: 1.17rem;
     margin-bottom: 0.75rem;
 }
+
 a {
     color: inherit;
     text-decoration: none;
@@ -38,38 +43,43 @@ span {
     color: var(--grey-90);
 }
 
+
 /* --------------- BUTTONS ---------- */
 
 .button {
-        margin: 1em 1.5em 0 1.5em;
-
-        padding: 0.5em 1em;
-        font-size: 1rem;
-        cursor: pointer;
-        border: 2px solid var(--brand-blue);
-
-    background: color-mix(in srgb, var(--steel-blue) 50%, transparent);
-}
-.button-var-1 {
-    /*margin: 1em 1.5em 0 1.5em;*/
+    margin: 1em 1.5em 0 1.5em;
 
     padding: 0.5em 1em;
     font-size: 1rem;
     cursor: pointer;
-    border: 2px solid var(--moss-dark-brown);
+    border: 2px solid var(--brand-blue);
+    color: var(--off-white);
+    background: var(--brand-blue)
 
-    background: color-mix(in srgb, var(--moss-dark-brown) 50%, transparent);
+    /*background: color-mix(in srgb, var(--steel-blue) 50%, transparent);*/
+}
+
+.button-var-1 {
+    padding: 0.5em 1em;
+    font-size: 1rem;
+    cursor: pointer;
+    color: var(--off-white);
+    border: 2px solid var(--moss-dark-brown);
+    background: var(--moss-dark-brown);
+
+    /*background: color-mix(in srgb, var(--moss-dark-brown) 50%, transparent);*/
 }
 
 .button-var-3 {
 
-    background: color-mix(in srgb, var(--steel-blue) 20%, transparent);
+    background: color-mix(in srgb, var(--brand-blue) 20%, transparent);
     color: var(--grey-70);
 }
 
-button:hover {
-    background-color: var(--off-white);
-    border-bottom: 3px solid var(--steel-blue);
+.button:hover {
+    color: var(--brand-blue);
+    background-color: var(--steel-blue);
+    border-bottom: 3px solid var(--brand-blue);
 }
 
 /* --------------- INPUT ---------- */
@@ -83,15 +93,17 @@ input {
 
     margin-bottom: 0.5em;
 }
+
 .input-with-unit {
     display: flex;
     align-items: center;
     gap: 6px;
 
-    input{
+    input {
         width: 220px;
     }
 }
+
 /* --------------- LABEL ---------- */
 label {
     font-weight: 600;
@@ -100,13 +112,18 @@ label {
 
 /* --------------- TABLE ---------- */
 
-table {}
-th {}
-td {}
+table {
+}
+
+th {
+}
+
+td {
+}
 
 
 /* --------------- FORM ---------- */
-.formula{
+.formula {
     justify-self: center;
 }
 
@@ -122,8 +139,12 @@ td {}
     align-items: flex-start;
 }
 
-.customer-info {
-    display: flex;
-    flex-direction: row;
-    gap: 0.5em;
+
+/*-------- UTILITY -----------*/
+.no-margin {
+    margin: 0 0 0 0;
+}
+
+.align-items-right{
+    justify-content: flex-end;
 }
