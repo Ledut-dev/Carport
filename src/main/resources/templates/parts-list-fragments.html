@@ -32,14 +32,14 @@
 
             <tr th:each="partline : ${inquiry.carport.partsList}">
 
-                <td><span th:text="${partline.material.id}">Varenummer</span></td>
-                <td><span
-                        th:text="${partline.material.width} + 'x' + ${partline.material.height} + ' ' + ${partline.material.type}">Vare Beskrivelse</span>
+                <td><p th:text="${partline.material.id}">Varenummer</p></td>
+                <td><p
+                        th:text="${partline.material.width} + 'x' + ${partline.material.height} + ' ' + ${partline.material.type}">Vare Beskrivelse</p>
                 </td>
-                <td><span th:text="${partline.quantity}">Antal</span></td>
-                <td><span th:text="${partline.material.length}">Længde</span><span> cm</span></td>
-                <td><span th:text="${partline.intendedLength}">Tilsigtet længde</span><span> cm</span></td>
-                <td><span th:text="${partline.helpText}">Hjælpetekst</span></td>
+                <td><p th:text="${partline.quantity}">Antal</p></td>
+                <td><p th:text="${partline.material.length}">Længde</p><span> cm</span></td>
+                <td><p th:text="${partline.intendedLength}">Tilsigtet længde</p><span> cm</span></td>
+                <td><p th:text="${partline.helpText}">Hjælpetekst</p></td>
                 <!--We might want to talk about how the partslist is presented, although currently it should *technically* be sorted already,
                 since our CarportService adds the individual PartLines sequentially, i.e. postMaterial, then sideSternMaterial, then ...-->
 
@@ -59,12 +59,16 @@
         <p th:text="|Prisforslag med moms: ${#numbers.formatDecimal(inquiry.getSuggestedWithVat(), 1, 'POINT', 2, 'COMMA')} kr.|">
             Foreslået pris med moms
         </p>
+    <div id="update-price">
         <form action="/update-price" method="post">
             <label for="price-input">Pris ved salg (inkl. moms): </label>
+            <div class="input-with-unit">
             <input type="number" name="price-input" id="price-input" step="any" th:value="${#numbers.formatDecimal(inquiry.getPriceWithVat(), 0, 'NONE', 2, 'POINT')}">
-            <span> kr.</span>
-            <button class="form-button" type="submit">Opdater</button>
+            <p> kr.</p>
+            </div>
+            <button class="form-button button" type="submit">Opdater</button>
         </form>
+    </div>
     </div>
 
     <div id="contribution-ratio-box">
