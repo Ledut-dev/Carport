@@ -123,15 +123,19 @@ public class OrderService {
 		CarportService carportService = new CarportService(connectionPool);
 		Carport carport = carportService.createCarport(inputDepth, inputWidth, inputHeight);
 		inquiry.setCarport(carport);
+		double newSuggestedPrice = inquiry.getCarport().getTotalCost() / (1 - 0.35);
+		inquiry.setSuggestedPrice(newSuggestedPrice);
+		orderMapper.updateOrderSuggestedPrice(inquiry.getId(), newSuggestedPrice);
 		orderMapper.updateOrderDimensions(inquiry.getId(), inputDepth, inputWidth, inputHeight);
 		orderMapper.updateOrderlines(inquiry);
 		return inquiry;
 	}
 
 	public Order updateInquiryPrice(Order inquiry, double inputPrice) throws DatabaseException {
-		// Since input price includes VAT, we set the price to 80 % of that
-		inquiry.setPrice(inputPrice * 0.8);
-		orderMapper.updateOrderPrice(inquiry.getId(), inputPrice);
+		// Since input price includes VAT, we set the price to 80 % of that. Rounded to keep 2 decimals. 100.0 to keep IntelliJ happy regarding integer division in floating point
+		double priceWithoutVat = Math.round(inputPrice * 0.8 * 100.0) / 100.0;
+		inquiry.setPrice(priceWithoutVat);
+		orderMapper.updateOrderPrice(inquiry.getId(), priceWithoutVat);
 		return inquiry;
 	}
 
