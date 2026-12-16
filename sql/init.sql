@@ -2,7 +2,6 @@
 -- Please log an issue at https://github.com/pgadmin-org/pgadmin4/issues/new/choose if you find any bugs, including reproduction steps.
 BEGIN;
 
-
 CREATE TABLE IF NOT EXISTS public.admins
 (
     id serial NOT NULL,
@@ -122,11 +121,10 @@ ALTER TABLE IF EXISTS public.orders
 
 
 ALTER TABLE IF EXISTS public.sheds
-    ADD FOREIGN KEY (order_id)
+    ADD CONSTRAINT sheds_order_id_fkey FOREIGN KEY (order_id)
         REFERENCES public.orders (id) MATCH SIMPLE
         ON UPDATE NO ACTION
-        ON DELETE NO ACTION
-        NOT VALID;
+        ON DELETE NO ACTION;
 
 
 ALTER TABLE IF EXISTS public.types_variants
