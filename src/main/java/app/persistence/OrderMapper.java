@@ -27,7 +27,7 @@ public class OrderMapper {
 
 		OrderWithDimensionsDTO orderWithDimensions = null;
 		String query = """
-				SELECT o.depth, o.width, o.height, o.status, o.order_date, o.price, o.suggested_price, 
+				SELECT o.depth, o.width, o.height, o.status, o.order_date, o.price, o.suggested_price,
 				       s.depth AS shed_depth, s.width_factor
 				FROM orders o
 				LEFT JOIN sheds s ON s.order_id = o.id
@@ -65,9 +65,8 @@ public class OrderMapper {
 
 	//saveOrder called when creating a brand new order. Returns the orderId assigned to the newly generated order.
 	public int saveOrder(Order order) throws DatabaseException {
-		int shedId = 0;
 		if (order.getCarport().getShed() != null) {
-			shedId = saveShed(order);
+			saveShed(order);
 		}
 		int orderId = insertOrder(order);
 
