@@ -138,7 +138,6 @@ public class OrderController {
         if (order != null) {
             updateOrderStatus(ctx, OrderStatus.PAID);
 
-            EmailSenderHtml sender = new EmailSenderHtml();
             String to = order.getCustomer().getEmail();
 
             String subject = "Ordrebekræftesle på ordre - " + order.getId();
@@ -147,10 +146,8 @@ public class OrderController {
                     "inquiry", order
             );
 
-            String html = sender.renderTemplate("order-confirmation-email", variables);
-
             try {
-                sender.sendHtmlEmail(to, subject, html);
+                orderService.sendMail(to, subject, variables, "order-confirmation-email");
             } catch (MessagingException e) {
                 ctx.result(e.getMessage());
             }

@@ -31,6 +31,15 @@ public class OrderCustomerDimensionsDTO {
 		return (width * depth) * 0.0001;
 	}
 
+    public double getPriceWithVat(){
+        return this.price * 1.25;
+    }
+
+    public double getSuggestedPriceWithVat(){
+        return this.suggestedPrice * 1.25;
+    }
+
+
 	// === Getters/setters ===
 
 	public int getOrderId() {

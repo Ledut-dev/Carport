@@ -276,5 +276,22 @@ public class OrderMapper {
 		}
 	}
 
+	public void updateOrderSuggestedPrice(int id, double suggestedPrice) throws DatabaseException {
+		String query = """
+                UPDATE orders
+                SET suggested_price = ?
+                WHERE id = ?;""";
+
+		try (Connection connection = connectionPool.getConnection();
+			 PreparedStatement stm = connection.prepareStatement(query)) {
+			stm.setDouble(1, suggestedPrice);
+			stm.setInt(2, id);
+			stm.executeUpdate();
+		} catch (SQLException e) {
+			logger.error(e.getMessage());
+			throw new DatabaseException("Fejl ved opdatering af ordre.");
+		}
+	}
+
 
 }

@@ -61,7 +61,7 @@
         </p>
         <form action="/update-price" method="post">
             <label for="price-input">Pris ved salg (inkl. moms): </label>
-            <input type="number" name="price-input" id="price-input" step="0.01" th:value="${inquiry.getPriceWithVat()}">
+            <input type="number" name="price-input" id="price-input" step="any" th:value="${#numbers.formatDecimal(inquiry.getPriceWithVat(), 0, 'NONE', 2, 'POINT')}">
             <span> kr.</span>
             <button class="form-button" type="submit">Opdater</button>
         </form>
