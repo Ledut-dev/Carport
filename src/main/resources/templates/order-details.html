@@ -50,15 +50,21 @@
         <br>
 
         <form action="/update-dimensions" method="post">
+            <div class="input-with-unit">
             <label for="depth-input">Længde: </label>
             <input type="number" name="depth-input" id="depth-input" min="300" max="900" th:value="${session.inquiry.carport.depth}">
-            <span> cm</span>
+            <p> cm</p>
+            </div>
+            <div class="input-with-unit">
             <label for="width-input">Bredde: </label>
             <input type="number" name="width-input" id="width-input" min="250" max="700" th:value="${session.inquiry.carport.width}">
-            <span> cm</span>
+            <p> cm</p>
+            </div>
+                <div class="input-with-unit">
             <label for="height-input">Højde: </label>
             <input type="number" name="height-input" id="height-input" min="200" max="400" th:value="${session.inquiry.carport.height}">
-            <span> cm</span>
+            <p> cm</p>
+                </div>
             <button class="form-button" type="submit">Opdater</button>
         </form>
 
