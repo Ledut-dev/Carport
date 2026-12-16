@@ -61,22 +61,22 @@ public class CarportService {
 
     public void addPartsToPartsList(Carport carport) throws DatabaseException {
         //Numbers are placeholders for the type_variant_id used for the specific part
-        carport.getPartsList().add(newPartLine("Stolpe", (int) Math.ceil(carport.getPostLength()), 1, carport.getNumberOfPosts()));
-        carport.getPartsList().add(newPartLine("Forstern", carport.getFrontSternLength(), 3, carport.getNumberOfFrontSterns()));
-        carport.getPartsList().add(newPartLine("Bagstern", carport.getBackSternLength(), 3, carport.getNumberOfBackSterns()));
-        carport.getPartsList().add(newPartLine("Sidestern", (int) Math.ceil(carport.getSideSternLength()), 3, carport.getNumberOfSideSterns()));
-        carport.getPartsList().add(newPartLine("Spær", carport.getRafterLength(), 2, carport.getNumberOfRafters()));
-        carport.getPartsList().add(newPartLine("Rem", carport.getPurlinLength(), 2, carport.getNumberOfPurlins()));
-        carport.getPartsList().add(newPartLineRoofing(carport.getDepth(), 4, carport.getWidth()));
+        carport.getPartsList().add(newPartLine("Stolpe", (int) Math.ceil(carport.getPostLength()), 1, carport.getNumberOfPosts(),"Stolper nedgraves 90 cm i jord"));
+        carport.getPartsList().add(newPartLine("Forstern", carport.getFrontSternLength(), 3, carport.getNumberOfFrontSterns(), "Sternbrædder til forenden"));
+        carport.getPartsList().add(newPartLine("Bagstern", carport.getBackSternLength(), 3, carport.getNumberOfBackSterns(), "Sternbrædder til bagenden"));
+        carport.getPartsList().add(newPartLine("Sidestern", (int) Math.ceil(carport.getSideSternLength()), 3, carport.getNumberOfSideSterns(), "Sternbrædder til siderne"));
+        carport.getPartsList().add(newPartLine("Spær", carport.getRafterLength(), 2, carport.getNumberOfRafters(), "Spær monteres på rem"));
+        carport.getPartsList().add(newPartLine("Rem", carport.getPurlinLength(), 2, carport.getNumberOfPurlins(), "Remme monteres i toppen af stolper"));
+        carport.getPartsList().add(newPartLineRoofing(carport.getDepth(), 4, carport.getWidth(), "Tagplader monteres på spær"));
 		if (carport.getShed() != null) {
-			carport.getPartsList().add(newPartLine("Beklædning til skur", carport.getShedHeight(), 5, carport.getNumberOfCladding()));
-			carport.getPartsList().add(newPartLine("Stolpe til skur", (int) Math.ceil(carport.getPostLength()), 1, carport.getNumberOfShedPosts()));
-			carport.getPartsList().add(newPartLine("Stolpe til dør", 300, 1, 1));
+			carport.getPartsList().add(newPartLine("Beklædning til skur", carport.getShedHeight(), 5, carport.getNumberOfCladding(), "Til beklædning af skur"));
+			carport.getPartsList().add(newPartLine("Stolpe til skur", (int) Math.ceil(carport.getPostLength()), 1, carport.getNumberOfShedPosts(), "Stolper nedgraves 90 cm i jord"));
+			carport.getPartsList().add(newPartLine("Stolpe til dør", 300, 1, 1, "Stolper nedgraves 90 cm i jord"));
 			// Z til dør
 		}
     }
 
-    private PartLine newPartLine(String purpose, double intendedLength, int typeVariantId, int quantity) throws DatabaseException {
+    private PartLine newPartLine(String purpose, double intendedLength, int typeVariantId, int quantity, String helpText) throws DatabaseException {
         List<Material> materials = carportMapper.getMaterialsByTypeVariantId(typeVariantId);
 
         int multiples = -1; // Multiples are repeatedly increased in order to try with more materials if none are long enough, so it cannot start at 1. It also cannot be zero, as the illustration methods gets confused.
@@ -90,8 +90,8 @@ public class CarportService {
 			} else {
 				multiples = multiples*-1;
 			}
-            double newintendedLength = (intendedLength)/ multiples;  // Divide original intended length with new multiples
-            longEnoughMaterials = getLongEnoughMaterials(materials, newintendedLength); // Try again with new intended length
+            intendedLength = (intendedLength)/ multiples;  // Divide original intended length with new multiples
+            longEnoughMaterials = getLongEnoughMaterials(materials, intendedLength); // Try again with new intended length
         }
 
         // Get shortest of long enough materials
@@ -101,13 +101,14 @@ public class CarportService {
                 optimal = material;
             }
         }
-        return new PartLine(purpose, optimal, multiples*quantity);
+        return new PartLine(purpose, optimal, multiples*quantity, helpText, intendedLength);
     }
 
-	private PartLine newPartLineRoofing(int depth, int typeVariantId, int width) throws DatabaseException {
+	private PartLine newPartLineRoofing(int depth, int typeVariantId, int width, String helpText) throws DatabaseException {
 		List<Material> materials = carportMapper.getMaterialsByTypeVariantId(typeVariantId);
 
 		int multiples = -1; // Multiples are repeatedly increased in order to try with more materials if none are long enough, so it cannot start at 1. It also cannot be zero, as the illustration methods gets confused.
+		double length = 0;
 
 		// Get materials that are long enough
 		List<Material> longEnoughMaterials = new ArrayList<>();
@@ -118,7 +119,7 @@ public class CarportService {
 			} else {
 				multiples = multiples*-1;
 			}
-			int length = (depth)/ multiples;  // Divide depth with new multiples
+			length = (double) (depth) / multiples;  // Divide depth with new multiples
 			longEnoughMaterials = getLongEnoughMaterials(materials, length); // Try again with new length
 		}
 
@@ -132,7 +133,7 @@ public class CarportService {
 
 		int quantity = width/optimal.getWidth();
 
-		return new PartLine("Tagplade", optimal, quantity);
+		return new PartLine("Tagplade", optimal, quantity, helpText, length);
 	}
 
 	private List<Material> getLongEnoughMaterials(List<Material> materials, double intendedLength) {

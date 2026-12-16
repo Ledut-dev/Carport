@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+</head>
+<body>
+
+<h1 th:text="|Hej ${inquiry.customer.name}!|">Kundenavn</h1>
+<h2 th:text="|Vi har modtaget din forespørgsel #${inquiry.id} på en skræddersyet carport|">Infotext</h2>
+
+<h3>Nedenfor finder du information på forespørgslen, samt yderligere info om processen</h3>
+<p th:text="|Længde: ${inquiry.carport.depth} cm|">Carport længde</p>
+<p th:text="|Bredde: ${inquiry.carport.width} cm|">Carport bredde</p>
+<p th:text="|Højde: ${inquiry.carport.height} cm|">Carport højde</p>
+
+<p th:text="|Navn: ${inquiry.customer.name}|">Navn</p>
+<p th:text="|Adresse: ${inquiry.customer.address}, ${inquiry.customer.zip}|">Adresse</p>
+<p th:text="|Tlf.: ${inquiry.customer.phone}|">Telefonnummer</p>
+<p th:text="|E-mail: ${inquiry.customer.email}|">Email</p>
+
+<p>Mange tak for at vælge Fog, og lade os håndtere planlægningen af din carport. Du vil modtage et tilbud på en carport inden for 7 dage. Hvis der skulle opstå nogle problemer, vil en af vores specialister tage kontakt.</p>
+
+<p th:replace="~{fragments :: contact-info}">Kontaktinformation</p>
+
+</body>
+</html>

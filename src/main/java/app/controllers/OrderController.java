@@ -31,6 +31,7 @@ public class OrderController {
         config.routes.post("/create-order", ctx -> createOrder(ctx));
         config.routes.post("/order/{id}/send-offer", ctx -> sendOffer(ctx));
         config.routes.post("/order/{id}/pay", ctx -> payOffer(ctx));
+
     }
 
     //Grabs user inputs in the form, then calls createOrder with the specified data.
@@ -46,18 +47,29 @@ public class OrderController {
         String email = ctx.formParam("email");
         String phone = ctx.formParam("phonenumber");
 
+        Order order = null;
+
         //Reloading the page with an error message attribute in our ctx if the DB operation fails, otherwise redirecting to order-success.html.
         try {
-            //createOrder is an empty method at the moment, and is just a call here. Need to actually create the createOrder() method.
             if (hasShed) {
                 double shedWidthFactor = Double.parseDouble(ctx.formParam("shed-width"));
                 int shedDepth = Integer.parseInt(ctx.formParam("shed-depth"));
-                orderService.createOrder(height, width, depth, name, address, zip, email, phone, shedDepth, shedWidthFactor);
+                order = orderService.createOrder(height, width, depth, name, address, zip, email, phone, shedDepth, shedWidthFactor);
             } else {
-                orderService.createOrder(height, width, depth, name, address, zip, email, phone);
+                order = orderService.createOrder(height, width, depth, name, address, zip, email, phone);
             }
+
+            String to = email;
+
+            String subject = "Vi har modtaget din forespørgsel";
+
+            Map<String, Object> variables = Map.of(
+                    "inquiry", order
+            );
+
+            orderService.sendMail(to, subject, variables, "inquiry-confirmation-email");
             ctx.redirect("/order-success");
-        } catch (DatabaseException e) {
+        } catch (DatabaseException | MessagingException e) {
             ctx.attribute("error", e.getMessage());
             ctx.render("/order-form");
         }

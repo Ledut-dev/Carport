@@ -51,8 +51,7 @@ public class AdminController {
         } catch (DatabaseException e) {
             ctx.attribute("errorMessage", e.getMessage());
         }
-        ctx.sessionAttribute("inquiry", inquiry);
-        ctx.render("order-details");
+        ctx.redirect("order-details/" + inquiry.getId());
     }
 
     private void updateDimensions(Context ctx) {
@@ -65,10 +64,8 @@ public class AdminController {
         } catch (DatabaseException e) {
             ctx.attribute("errorMessage", e.getMessage());
         }
-        ctx.sessionAttribute("inquiry", inquiry);
-        // Should we save it to the database here?
 
-        ctx.render("order-details");
+        ctx.redirect("order-details/" + inquiry.getId());
     }
 
     private void renderOrderDetails(Context ctx) {
