@@ -42,6 +42,9 @@ public class OrderService {
 		//After carport has been created, and calcs have been run during creation, the carport is then set on our order.
 		order.setCarport(carport);
 
+		order.setSuggestedPrice(order.getCarport().getTotalCost() / (1 - 0.35));
+		order.setPrice(order.getSuggestedPrice());
+
 		//Full order is then saved to our DB via saveOrder.
 		//orderId is then set in the same call. orderMapper.saveOrder returns the id assigned to the created order by our DB serial.
 		//Could have this call a separate method in OrderService called saveOrder instead of directly calling the mapper.
@@ -67,6 +70,9 @@ public class OrderService {
 
 		//After carport has been created, and calcs have been run during creation, the carport is then set on our order.
 		order.setCarport(carport);
+
+		order.setSuggestedPrice(order.getCarport().getTotalCost() / (1 - 0.35));
+		order.setPrice(order.getSuggestedPrice());
 
 		//Full order is then saved to our DB via saveOrder.
 		//orderId is then set in the same call. orderMapper.saveOrder returns the id assigned to the created order by our DB serial.

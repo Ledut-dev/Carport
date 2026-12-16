@@ -27,8 +27,8 @@ public class OrderCustomerDimensionsDTO {
 	}
 
 	// === Methods ===
-	public int getArea() {
-		return width * depth;
+	public double getArea() {
+		return (width * depth) * 0.0001;
 	}
 
 	// === Getters/setters ===
