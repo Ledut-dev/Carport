@@ -106,21 +106,18 @@ public class AdminController {
 
     public void login(Context ctx) {
         int id;
-        try {
-            id = Integer.parseInt(ctx.formParam("medarbejderid"));
-        } catch (NumberFormatException e) {
-            ctx.attribute("errorMessage", "Indtast gyldigt medarbejder-id");
-            ctx.render("login");
-            return;
-        }
 
         String password = ctx.formParam("password");
 
-        try{
+        try {
+            id = Integer.parseInt(ctx.formParam("medarbejderid"));
             Admin admin = adminService.adminLogin(id, password);
             ctx.sessionAttribute("currentAdmin", admin);
             ctx.render("admin-homepage");
-        } catch (DatabaseException | AdminLoginException d){
+        } catch (NumberFormatException e) {
+            ctx.attribute("errorMessage", "Indtast gyldigt medarbejder-id");
+            ctx.render("login");
+        } catch (DatabaseException | AdminLoginException d) {
             ctx.attribute("errorMessage", d.getMessage());
             ctx.render("login");
         }
