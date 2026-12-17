@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="/css/color.css">
     <link rel="stylesheet" href="/css/general-style.css">
     <link rel="stylesheet" href="/css/header-style.css">
+    <link rel="stylesheet" href="/css/error-messages.css">
 </head>
 <body>
 
@@ -18,16 +19,16 @@
         <form class="formula" action="/login" method="post">
 
             <div class="form-option">
-                <label for="medarbejderid">Username</label>
+                <label for="medarbejderid">Medarbejder-ID</label>
                 <input type="text" name="medarbejderid" id="medarbejderid" placeholder="Medarbejder id" required>
             </div>
             <div class="form-option">
-                <label for="password">Password</label>
+                <label for="password">Adgangskode</label>
                 <input type="password" name="password" id="password" placeholder="Password" required>
             </div>
 
             <div th:if="${errorMessage != null}">
-                <span class="errorMessage" th:text="${errorMessage}">ErrorMessage</span>
+                <span class="error-message" th:text="${errorMessage}">ErrorMessage</span>
             </div>
 
             <button class="button" type="submit">Login</button>
