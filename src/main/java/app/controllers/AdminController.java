@@ -105,12 +105,10 @@ public class AdminController {
     }
 
     public void login(Context ctx) {
-        int id;
-
         String password = ctx.formParam("password");
 
         try {
-            id = Integer.parseInt(ctx.formParam("medarbejderid"));
+            int id = Integer.parseInt(ctx.formParam("medarbejderid"));
             Admin admin = adminService.adminLogin(id, password);
             ctx.sessionAttribute("currentAdmin", admin);
             ctx.render("admin-homepage");
