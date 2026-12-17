@@ -2,7 +2,7 @@ const box = document.querySelector('.tab-box');
 const buttons = box.querySelectorAll('.nav-option');
 const contents = box.querySelectorAll('.tab-content');
 
-    buttons.forEach((btn) => {
+buttons.forEach((btn) => {
     /*WHAT: when page is loaded add event listener to all buttons
       WHY: to change state and content*/
     btn.addEventListener('click', () => {
