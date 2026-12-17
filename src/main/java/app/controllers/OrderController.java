@@ -116,6 +116,7 @@ public class OrderController {
             ctx.result(e.getMessage());
 
         }
+        ctx.redirect("/all-inquiries");
     }
 
     private void renderPayment(Context ctx){
