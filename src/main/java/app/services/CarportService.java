@@ -1,14 +1,11 @@
 package app.services;
 
-import app.configuration.ThymeleafConfig;
 import app.entities.Carport;
-import app.entities.Illustration;
 import app.entities.Material;
 import app.entities.PartLine;
 import app.exceptions.DatabaseException;
 import app.persistence.CarportMapper;
 import app.persistence.ConnectionPool;
-import org.thymeleaf.context.Context;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -124,7 +121,7 @@ public class CarportService {
 			}
 		}
 
-		int quantity = width/optimal.getWidth();
+		int quantity = (int) Math.ceil(width/optimal.getWidth());
 
 		return new PartLine("Tagplade", optimal, quantity, helpText, length);
 	}
