@@ -1,0 +1,40 @@
+/* Changing the border color of the input box when an error is being shown to highlight which inputs have errors */
+.form-option:has(input:invalid:not(:placeholder-shown)) input {
+    border-color: var(--alert);
+}
+
+/* Showing error message for pattern-error as long as the input doesn't match the pattern AND the input box is not empty/contains our placeholder text
+   Show error message when input is invalid. In this case meaning either "out of range" of min/max OR containing decimals
+}*/
+.form-option:has(input:invalid:not(:placeholder-shown)) .range-error,
+.form-option:has(input:invalid:not(:placeholder-shown)) .pattern-error {
+    display: block;
+}
+
+/* Adds a "*" after each input field that's tagged "required", to show which fields are required.
+At the moment, EVERY field is required, so potentially not relevant*/
+.form-option:has(input[required]) label::after {
+    content: " *";
+    color:var(--error);
+    font-weight: bold;
+}
+
+.form-option[hidden] {
+    display: none;
+}
+
+/* Maybe another stylesheet for error messages */
+/* display:none by default so that the error is hidden */
+.pattern-error,
+.range-error {
+    display: none;
+    color: var(--alert);
+}
+
+.error-message{
+    color: var(--alert);
+}
+
+.success-message{
+    color: var(--success);
+}

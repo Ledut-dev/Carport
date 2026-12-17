@@ -1,15 +1,32 @@
 .tab-box {
-    max-width: 80%; /*OBS should be responsive*/
-    overflow: hidden;
+    /*border: 1px solid var(--brand-blue);*/
+    justify-self: center;
+    width: min(900px, 100%); /* aldrig bredere end kolonnen */
+    min-width: 0;
+    font-family: 'Barlow Condensed', sans-serif;
+}
+.tab-buttons{
+    display: flex;
+    flex-direction: row;
 }
 
 .nav-option {
     flex: 1;
-    padding: 12px 16px;
     border: none;
     background: transparent;
-    font-size: 15px;
+    padding: 0.5em 1em;
+    font-size: 1rem;
+    cursor: pointer;
     color: var(--dark-blue);
+
+    background: color-mix(in srgb, var(--steel-blue) 50%, transparent);
+    border: 1px solid var(--brand-blue);
+}
+
+.nav-option:hover {
+    color: var(--brand-blue);
+    background-color: var(--steel-blue);
+    border-bottom: 3px solid var(--brand-blue);
 }
 
 .nav-option.active {
@@ -20,8 +37,9 @@
 
 .tab-content {
     display: none; /*shows nothing unless class 'active'*/
-    padding: 12px 16px;
+    overflow-x: auto;
     background: var(--off-white);
+    margin-top: 5vh;
 }
 
 .tab-content.active {
@@ -31,35 +49,47 @@
 #parts-list-content {
     display: grid;
     grid-template-areas:
-        "a a a a"
-        "b b c c";
-    justify-content: center;
-
-
-
-    #suggested-price-box {
-        /* Remove arrows from number input field */
-        /* Chrome, Safari, Edge, Opera */
-        input::-webkit-outer-spin-button,
-        input::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-        /* Firefox */
-        input[type=number] {
-            -moz-appearance: textfield;
-        }
-
-        input {
-            font-size: 1rem;
-        }
-    }
+        "a"
+        "b";
+    justify-content: left;
 }
 
-#parts-list-table{
+#parts-list-table {
     grid-area: a;
 }
 
-#parts-list-pricing{
+#parts-list-pricing {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+    grid-template-areas:
+        "b c";
+    justify-content: left;
+    margin-top: 10vh;
+    gap: 10%;
+}
+
+
+#suggested-price-box {
+    /* Remove arrows from number input field */
+    /* Chrome, Safari, Edge, Opera */
+
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    /* Firefox */
+
+    input[type=number] {
+        -moz-appearance: textfield;
+    }
+
+    grid-area: b;
+}
+
+
+#contribution-ratio-box {
     grid-area: c;
 }
