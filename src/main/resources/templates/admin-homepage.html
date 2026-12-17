@@ -10,7 +10,7 @@
 </head>
 <body>
 
-<div th:replace="~{header-fragments :: admin-header}"></div>
+<div th:replace="~{header-footer-fragments :: admin-header}"></div>
 
 <div class="wrapper" th:if="${session.currentAdmin == null}">Du er ikke logget ind</div>
 <!-- if session.admin== null  HTML is not viewed-->
