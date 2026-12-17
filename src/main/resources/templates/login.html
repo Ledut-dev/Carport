@@ -26,16 +26,16 @@
                 <input type="password" name="password" id="password" placeholder="Password" required>
             </div>
 
+            <div th:if="${errorMessage != null}">
+                <span class="errorMessage" th:text="${errorMessage}">ErrorMessage</span>
+            </div>
+
             <button class="button" type="submit">Login</button>
 
         </form>
 
-
-        <div class="login-error" th:if="${errorMessage != null}">
-            <span th:text="${errorMessage}">ErrorMessage</span>
-        </div>
-
     </div>
+
 </div>
 
 </body>

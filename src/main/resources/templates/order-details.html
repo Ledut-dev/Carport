@@ -149,7 +149,7 @@
 
             <form th:action="@{/order/{id}/send-offer(id=${session.inquiry.id})}" method="post"
                   th:if="${session.inquiry.status == 'INQUIRY'}">
-                <button class="button" type="submit">Send tilbud</button>
+                <button class="button no-margin" type="submit">Send tilbud</button>
             </form>
 
             <p th:if="${session.inquiry.status == 'OFFERED'}">Tilbud er afsendt.</p>

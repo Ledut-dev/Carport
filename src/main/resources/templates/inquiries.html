@@ -52,11 +52,11 @@
         </tbody>
     </table>
 
-    <div class="empty-list-information" th:if="${ordersList.isEmpty()}">
+    <div class="success-message" th:if="${ordersList.isEmpty()}">
         <p>Alle ordrer er behandlet</p>
     </div>
 
-    <div class="empty-list-information" th:if="${errorMessage != null and !errorMessage.isEmpty()}">
+    <div class="success-message" th:if="${errorMessage != null and !errorMessage.isEmpty()}">
         <p th:text="${errorMessage}"></p>
     </div>
 

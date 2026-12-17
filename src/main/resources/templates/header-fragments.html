@@ -35,7 +35,9 @@
         <!-- 2. Hovedlinjen: logo, søgning, handlinger -->
         <div class="header-main">
 
-            <a class="logo" href="/public" aria-label="Forside">fog</a>
+            <a class="logo" href="/public" aria-label="Forside">
+                <img src="/svg/fog-logo.svg" alt="">
+            </a>
 
             <form class="search" role="search">
                 <label class="search-label" for="search-input">Søg på produkter eller kategorier</label>
@@ -143,7 +145,11 @@
 
     <div class="header-admin" id="admin-header">
 
-        <a class="logo" href="/public" aria-label="Forside">fog</a>
+        <a class="logo" href="/public" aria-label="Forside">
+            <a class="logo" href="/public" aria-label="Forside">
+                <img src="/svg/fog-administrator-portal.svg" alt="">
+            </a>
+        </a>
         <h3 th:if="${session.currentAdmin!= null}"
             th:text="${'Du er nu logget ind som: '+session.currentAdmin.name}"></h3>
         <h3 th:if="${session.currentAdmin== null}">Velkommen</h3>

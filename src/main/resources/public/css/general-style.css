@@ -8,7 +8,6 @@ body {
     margin-top: 10vh;
     display: grid;
     grid-template-columns: minmax(0, 20%) minmax(0, 1fr) minmax(0, 20%);
-
     grid-template-areas: "left content right";
 }
 
@@ -48,15 +47,12 @@ span {
 
 .button {
     margin: 1em 1.5em 0 1.5em;
-
     padding: 0.5em 1em;
     font-size: 1rem;
     cursor: pointer;
     border: 2px solid var(--brand-blue);
     color: var(--off-white);
     background: var(--brand-blue)
-
-    /*background: color-mix(in srgb, var(--steel-blue) 50%, transparent);*/
 }
 
 .button-var-1 {
@@ -66,12 +62,18 @@ span {
     color: var(--off-white);
     border: 2px solid var(--moss-dark-brown);
     background: var(--moss-dark-brown);
+}
 
-    /*background: color-mix(in srgb, var(--moss-dark-brown) 50%, transparent);*/
+.button-var-1:hover {
+    padding: 0.5em 1em;
+    font-size: 1rem;
+    cursor: pointer;
+    color: var(--moss-dark-brown);
+    border: 2px solid var(--moss-dark-brown);
+    background: var(--moss-light-brown);
 }
 
 .button-var-3 {
-
     background: color-mix(in srgb, var(--brand-blue) 20%, transparent);
     color: var(--grey-70);
 }
@@ -90,7 +92,6 @@ input {
     border: 1px solid var(--steel-blue);
     font-size: 1rem;
     box-sizing: border-box;
-
     margin-bottom: 0.5em;
 }
 
@@ -108,17 +109,6 @@ input {
 label {
     font-weight: 600;
     margin-bottom: 4px;
-}
-
-/* --------------- TABLE ---------- */
-
-table {
-}
-
-th {
-}
-
-td {
 }
 
 
