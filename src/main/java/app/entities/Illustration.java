@@ -120,9 +120,7 @@ public class Illustration {
         return carport.getWidth() * ratio;
     }
 
-    private double calculateOverhangFront() {
-        return carport.getOverhangFront() * ratio;
-    }
+    private double calculateOverhangFront() {return carport.getOverhangFront() * ratio;}
 
     private double calculateOverhangBack() {
         return carport.getOverhangBack() * ratio;
@@ -190,9 +188,7 @@ public class Illustration {
         return (width - overhangSides) - purlinDimensions;
     }
 
-    private int calculateNumberOfRafters() {
-        return carport.getNumberOfRafters();
-    }
+    private int calculateNumberOfRafters() {return carport.getNumberOfRafters();}
 
     private double calculateRafterDimensions() {
         return carport.getRafterDimensions()[0] * ratio;
@@ -202,7 +198,11 @@ public class Illustration {
         return width - (2 * sternDimensions);
     }
 
-    private double calculateSpaceBetweenRafters() {return ((viewboxDepth - rafterDimensions) - sternDimensions) / (numberOfRafters - 1);}
+    private double calculateSpaceBetweenRafters() {
+        double remainingSpace=(getViewboxDepth()-(2*getSternDimensions())-getRafterDimensions());
+        double numberOfSpaces=getNumberOfRafters()-1;
+        return remainingSpace/numberOfSpaces;
+        }
 
     private double calculateBackSternPlacement() {
         return 15 * ratio;
