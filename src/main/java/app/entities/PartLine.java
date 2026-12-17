@@ -6,6 +6,7 @@ public class PartLine {
     private int quantity;
     private String helpText;
     private double intendedLength;
+    private String description;
 
     public PartLine(String purpose, Material material, int quantity, String helpText, double intendedLength) {
         this.purpose = purpose;
@@ -13,17 +14,25 @@ public class PartLine {
         this.quantity = quantity;
         this.helpText = helpText;
         this.intendedLength = intendedLength;
+        // Description is what is shown in the parts-list under "Varebeskrivelse"
+        this.description = buildDescription();
     }
 
     public PartLine(String purpose, Material material, int quantity) {
         this.purpose = purpose;
         this.material = material;
         this.quantity = quantity;
+        // Description is what is shown in the parts-list under "Varebeskrivelse"
+        this.description = buildDescription();
     }
 
     // === Methods ===
     public double getTotalCost() {
         return material.getCost() * quantity;
+    }
+
+    private String buildDescription() {
+        return ((int) (material.getWidth() * 10)) + "x" + ((int) (material.getHeight() * 10)) + " " + material.getType();
     }
 
     // === Getters/setters ===
@@ -48,5 +57,7 @@ public class PartLine {
         return this.purpose;
     }
 
-
+    public String getDescription() {
+        return description;
+    }
 }
