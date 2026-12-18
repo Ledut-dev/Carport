@@ -5,32 +5,37 @@
     <title>Title</title>
     <link rel="stylesheet" href="/css/color.css">
     <link rel="stylesheet" href="/css/general-style.css">
-    <!-- Skal login have order-form-style? -->
-    <link rel="stylesheet" href="/css/order-form-style.css">
+    <link rel="stylesheet" href="/css/header-style.css">
+    <link rel="stylesheet" href="/css/error-messages.css">
 </head>
 <body>
 
-<div class="login-box">
+<div th:replace="~{header-footer-fragments :: admin-header}"></div>
 
-    <form class="login-form" action="/login" method="post">
+<div class="wrapper">
 
-        <label for="medarbejderid">Username</label>
-        <input type="text" name="medarbejderid" id="medarbejderid" placeholder="Medarbejder id" required>
-        <label for="password">Password</label>
-        <input type="password" name="password" id="password" placeholder="Password" required>
+    <div class="login-box" style="grid-area: content">
 
-        <button type="submit">Login</button>
+        <form class="formula" action="/login" method="post">
 
-    </form>
+            <div class="form-option">
+                <label for="medarbejderid">Medarbejder-ID</label>
+                <input type="text" name="medarbejderid" id="medarbejderid" placeholder="Medarbejder id" required>
+            </div>
+            <div class="form-option">
+                <label for="password">Adgangskode</label>
+                <input type="password" name="password" id="password" placeholder="Password" required>
+            </div>
 
+            <div th:if="${errorMessage != null}">
+                <span class="error-message" th:text="${errorMessage}">ErrorMessage</span>
+            </div>
 
-    <div class="login-error" th:if="${errorMessage != null}">
-        <span th:text="${errorMessage}">ErrorMessage</span>
+            <button class="button" type="submit">Login</button>
+
+        </form>
+
     </div>
-
-
-
-
 
 </div>
 

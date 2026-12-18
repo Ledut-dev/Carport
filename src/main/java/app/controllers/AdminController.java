@@ -12,6 +12,7 @@ import app.services.AdminService;
 import app.services.OrderService;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,12 +36,17 @@ public class AdminController {
         config.routes.post("/login", ctx -> login(ctx));
 
         config.routes.get("/change-user", ctx -> changeUser(ctx));
+        config.routes.get("/homepage", ctx -> renderHomepage(ctx));
 
         config.routes.get("/all-inquiries", ctx -> renderInquiries(ctx));
         config.routes.get("/order-details/{id}", ctx -> renderOrderDetails(ctx));
 
         config.routes.post("/update-dimensions", ctx -> updateDimensions(ctx));
         config.routes.post("/update-price", ctx -> updatePrice(ctx));
+    }
+
+    private void renderHomepage(Context ctx) {
+        ctx.render("admin-homepage");
     }
 
     private void updatePrice(Context ctx) {
@@ -98,19 +104,21 @@ public class AdminController {
         ctx.render("inquiries");
     }
 
-    public void login (Context ctx){
-
-        int id = Integer.parseInt(ctx.formParam("medarbejderid"));
+    public void login(Context ctx) {
         String password = ctx.formParam("password");
 
-        try{
+        try {
+            int id = Integer.parseInt(ctx.formParam("medarbejderid"));
             Admin admin = adminService.adminLogin(id, password);
             ctx.sessionAttribute("currentAdmin", admin);
-        } catch (DatabaseException | AdminLoginException d){
-            ctx.attribute("errorMessage", d.getMessage());
             ctx.render("admin-homepage");
+        } catch (NumberFormatException e) {
+            ctx.attribute("errorMessage", "Indtast gyldigt medarbejder-id");
+            ctx.render("login");
+        } catch (DatabaseException | AdminLoginException d) {
+            ctx.attribute("errorMessage", d.getMessage());
+            ctx.render("login");
         }
-        ctx.render("admin-homepage");
     }
 
     //both necessary? separation of concern? possible different features for each method in the future

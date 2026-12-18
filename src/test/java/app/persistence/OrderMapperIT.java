@@ -17,7 +17,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class OrderMapperIT {
 
-	// Uses tables orders and order_lines
 	private static final ConnectionPool connectionPool = ConnectionPool.getInstance("postgres", "postgres", "jdbc:postgresql://localhost:5432/%s?currentSchema=test", "carport");
 	private OrderMapper mapper = new OrderMapper(connectionPool);
 
