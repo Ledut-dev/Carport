@@ -32,7 +32,7 @@ public class PartLine {
     }
 
     private String buildDescription() {
-        return ((int) (material.getWidth() * 10)) + "x" + ((int) (material.getHeight() * 10)) + " " + material.getType();
+        return ((int) (material.getWidth() * 10)) + "x" + ((int) (material.getHeight() * 10)) + " mm. " + material.getType();
     }
 
     // === Getters/setters ===

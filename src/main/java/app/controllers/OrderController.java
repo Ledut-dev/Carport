@@ -58,18 +58,18 @@ public class OrderController {
             } else {
                 order = orderService.createOrder(height, width, depth, name, address, zip, email, phone);
             }
-
-            String to = email;
-
-            String subject = "Vi har modtaget din forespørgsel";
-
-            Map<String, Object> variables = Map.of(
-                    "inquiry", order
-            );
-
-            orderService.sendMail(to, subject, variables, "inquiry-confirmation-email");
+//
+//            String to = email;
+//
+//            String subject = "Vi har modtaget din forespørgsel";
+//
+//            Map<String, Object> variables = Map.of(
+//                    "inquiry", order
+//            );
+//
+//            orderService.sendMail(to, subject, variables, "inquiry-confirmation-email");
             ctx.redirect("/order-success");
-        } catch (DatabaseException | MessagingException e) {
+        } catch (DatabaseException e) {
             ctx.attribute("error", e.getMessage());
             ctx.render("/order-form");
         }
@@ -99,60 +99,61 @@ public class OrderController {
 
     private void sendOffer(Context ctx) {
 
-        Order order = ctx.sessionAttribute("inquiry");
-        String to = order.getCustomer().getEmail();
+        updateOrderStatus(ctx, OrderStatus.OFFERED);
 
-        String subject = "Tilbud på skræddersyet carport";
-
-        Map<String, Object> variables = Map.of(
-                "inquiry", order
-        );
-
-        try {
-            updateOrderStatus(ctx, OrderStatus.OFFERED);
-            orderService.sendMail(to, subject, variables, "offer-email");
-
-        } catch (MessagingException e) {
-            ctx.result(e.getMessage());
-
-        }
+//        Order order = ctx.sessionAttribute("inquiry");
+//        String to = order.getCustomer().getEmail();
+//
+//        String subject = "Tilbud på skræddersyet carport";
+//
+//        Map<String, Object> variables = Map.of(
+//                "inquiry", order
+//        );
+//
+//        try {
+//
+//            orderService.sendMail(to, subject, variables, "offer-email");
+//
+//        } catch (MessagingException e) {
+//            ctx.result(e.getMessage());
+//
+//        }
         ctx.redirect("/all-inquiries");
     }
 
-    private void renderPayment(Context ctx){
+    private void renderPayment(Context ctx) {
         int orderId = Integer.parseInt(ctx.pathParam("id"));
 
         try {
             Order order = orderService.getOrderById(orderId);
-            if (order != null){
+            if (order != null) {
                 ctx.sessionAttribute("inquiry", order);
                 ctx.render("payment");
             }
-        } catch (DatabaseException e){
+        } catch (DatabaseException e) {
             ctx.result(e.getMessage());
         }
     }
 
-    private void payOffer(Context ctx){
-        Order order = ctx.sessionAttribute("inquiry");
-
-        if (order != null) {
-            updateOrderStatus(ctx, OrderStatus.PAID);
-
-            String to = order.getCustomer().getEmail();
-
-            String subject = "Ordrebekræftesle på ordre - " + order.getId();
-
-            Map<String, Object> variables = Map.of(
-                    "inquiry", order
-            );
-
-            try {
-                orderService.sendMail(to, subject, variables, "order-confirmation-email");
-            } catch (MessagingException e) {
-                ctx.result(e.getMessage());
-            }
-            ctx.render("payment-success");
-        }
+    private void payOffer(Context ctx) {
+//        Order order = ctx.sessionAttribute("inquiry");
+//
+//        if (order != null) {
+//            updateOrderStatus(ctx, OrderStatus.PAID);
+//
+//            String to = order.getCustomer().getEmail();
+//
+//            String subject = "Ordrebekræftesle på ordre - " + order.getId();
+//
+//            Map<String, Object> variables = Map.of(
+//                    "inquiry", order
+//            );
+//
+//            try {
+//                orderService.sendMail(to, subject, variables, "order-confirmation-email");
+//            } catch (MessagingException e) {
+//                ctx.result(e.getMessage());
+//            }
+        ctx.render("payment-success");
     }
 }

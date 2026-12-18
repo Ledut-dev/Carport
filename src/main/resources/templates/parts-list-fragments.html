@@ -34,7 +34,7 @@
 
             <td><p th:text="${partline.material.id}">Varenummer</p></td>
             <td><p
-                    th:text="${partline.material.width} + 'x' + ${partline.material.height} + ' ' + ${partline.material.type}">
+                    th:text="|${partline.description}|">
                 Vare Beskrivelse</p>
             </td>
             <td><p th:text="${partline.quantity}">Antal</p></td>
