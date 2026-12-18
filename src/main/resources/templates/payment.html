@@ -14,8 +14,8 @@
 <h1 th:text="|Hej ${session.inquiry.customer.name}!|">Kundenavn</h1>
 <h2 th:text="|Du har modtaget nedenstående tilbud på ordre ${session.inquiry.id}|">Infotext</h2>
 
-<p th:text="|Pris uden moms: ${session.inquiry.price}|">Pris uden moms</p>
-<p th:text="|Pris med moms: ${session.inquiry.priceWithVat}|">Pris med moms</p>
+<p th:text="|Pris uden moms: ${#numbers.formatDecimal(session.inquiry.price, 1, 'POINT', 2, 'COMMA')}|">Pris uden moms</p>
+<p th:text="|Pris med moms: ${#numbers.formatDecimal(session.inquiry.priceWithVat, 1, 'POINT', 2, 'COMMA')}|">Pris med moms</p>
 
 <form th:action="@{/order/{id}/pay(id=${session.inquiry.id})}" method="post">
     <button type="submit">Betal</button>
