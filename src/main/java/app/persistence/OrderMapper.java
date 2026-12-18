@@ -65,10 +65,11 @@ public class OrderMapper {
 
 	//saveOrder called when creating a brand new order. Returns the orderId assigned to the newly generated order.
 	public int saveOrder(Order order) throws DatabaseException {
-		if (order.getCarport().getShed() != null) {
-			saveShed(order);
-		}
 		int orderId = insertOrder(order);
+
+		if (order.getCarport().getShed() != null) {
+			saveShed(order.getCarport().getShed(), orderId);
+		}
 
 		saveOrderLines(orderId, order.getCarport());
 
@@ -211,7 +212,7 @@ public class OrderMapper {
         }
     }
 
-	public int saveShed(Order order) throws DatabaseException {
+	public int saveShed(Shed shed, int orderId) throws DatabaseException {
 		int shedId = 0;
 
 		String query = """
@@ -221,9 +222,9 @@ public class OrderMapper {
 
 		try (Connection connection = connectionPool.getConnection();
 			 PreparedStatement stm = connection.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
-			stm.setInt(1, order.getCarport().getShed().getDepth());
-			stm.setDouble(2, order.getCarport().getShed().getWidthFactor());
-			stm.setInt(3, order.getId());
+			stm.setInt(1, shed.getDepth());
+			stm.setDouble(2, shed.getWidthFactor());
+			stm.setInt(3, orderId);
 
 			stm.executeUpdate();
 			try (ResultSet rs = stm.getGeneratedKeys()) {

@@ -40,7 +40,7 @@ public class OrderController {
         int height = Integer.parseInt(ctx.formParam("height"));
         int width = Integer.parseInt(ctx.formParam("width"));
         int depth = Integer.parseInt(ctx.formParam("depth"));
-        boolean hasShed = Objects.equals(ctx.formParam("hasShed"), "true");
+        boolean hasShed = ctx.formParam("has-shed") != null;
         String name = ctx.formParam("name");
         String address = ctx.formParam("address");
         String zip = ctx.formParam("zip");
