@@ -6,7 +6,7 @@ const buttons = box.querySelectorAll('.nav-option');
 /* tab-content er det indhold, vi kun vil se, hvis dets associerede tab er valgt */
 const contents = box.querySelectorAll('.tab-content');
 
-/* buttons er et NodeList, som har metoden forEach() som kalder dens callback funktion
+/* buttons er en NodeList, som har metoden forEach(), som kalder dens callback funktion
 1 gang for hver af listens elementer. Vi giver callback funktionen parameteret btn med,
 som repræsenterer det element i listen vi er nået til */
 buttons.forEach((btn) => {
@@ -16,15 +16,15 @@ buttons.forEach((btn) => {
         /* Vi definerer en streng, targetId, som sættes til en værdi fra btn's dataset.
         Den sættes i html med data-tab="" */
         const targetId = btn.dataset.tab;
-        /* Vi gennemgår alle knapperne og contents og fjerner active fra dens klasseliste
-        og sætter dens aria-selected-attribut til false, for at gøre klar til at sætte
-        den rigtige tab til active og selected */
+        /* Vi gennemgår alle knapper og contents for at fjerne active fra deres
+        klasselister og sætte dens aria-selected-attribut til false. Sådan gør vi klar
+        til at sætte den rigtige tab til active og selected */
         buttons.forEach((b) => {
             b.classList.remove('active');
             b.setAttribute('aria-selected', 'false');
         });
         contents.forEach((c) => c.classList.remove('active'));
-        /* Nu kan vi give klikkede knap active-klassen og gøre den selected */
+        /* Nu kan vi give den klikkede knap active-klassen og gøre den selected */
         btn.classList.add('active');
         btn.setAttribute('aria-selected', 'true');
         /* Her finder vi det content med id lig med targetId-variablen, så vi også
